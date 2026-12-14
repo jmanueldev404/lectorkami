@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b21" />
+    <title>Kami Studio — Panel de scan</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <aside class="rail">
+        <a class="brand" href="./index.html" aria-label="Kami Studio"><span class="brand-mark">K</span><span>Kami<span class="brand-light">Studio</span></span></a>
+        <div class="rail-caption">ESPACIO DE TRABAJO</div>
+        <div id="railGroup" class="rail-group">Inicia sesión para cargar tu equipo</div>
+        <div class="rail-footer"><span class="online-dot"></span> Área de equipos scan</div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div><div class="eyebrow">KAMI / STUDIO</div><div class="top-title">Administración de scan</div></div>
+          <div class="top-actions"><span id="sessionName" class="session-name"></span><button id="logoutButton" class="button button-quiet" type="button" hidden>Cerrar sesión</button></div>
+        </header>
+
+        <section id="loginView" class="login-wrap">
+          <div class="login-card">
+            <div class="eyebrow">ACCESO DEL EQUIPO</div>
+            <h1>Tu espacio de trabajo</h1>
+            <p>Inicia sesión con tu cuenta de LectorKami para administrar las obras y capítulos de tus scans.</p>
+            <form id="loginForm" class="form-grid">
+              <label for="loginName">Usuario o correo</label>
+              <input id="loginName" name="login" autocomplete="username" required />
+              <label for="loginPassword">Contraseña</label>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+              <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+              <button class="button button-primary" type="submit">Entrar al estudio <span aria-hidden="true">→</span></button>
+            </form>
+          </div>
+        </section>
+
+        <section id="workspaceView" hidden>
+          <div class="welcome-row">
+            <div><div class="eyebrow">PANEL DEL ESTUDIO</div><h1>Hola, <span id="welcomeName">equipo</span></h1><p>Organiza las obras y publica los capítulos de tu grupo.</p></div>
+            <div class="workspace-controls"><label class="group-picker">Equipo activo<select id="groupSelect" aria-label="Seleccionar equipo"></select></label><button id="editGroupButton" class="button button-secondary" type="button" hidden>Administrar equipo</button></div>
+          </div>
+          <div id="groupAdminArea" class="assign-work-area hidden"></div>
+
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div id="noGroups" class="empty-card" hidden><div class="empty-icon">◇</div><h2>Aún no tienes un equipo</h2><p>Para usar Kami Studio debes ser propietario o miembro de un equipo scanlation.</p></div>
+
+          <div id="studioContent" class="studio-content" hidden>
+            <div class="section-heading"><div><div class="eyebrow">CATÁLOGO DEL EQUIPO</div><h2>Obras asignadas</h2></div><div class="section-actions"><span id="worksCount" class="count-pill">0 obras</span><button id="assignWorkButton" class="button button-small" type="button">＋ Vincular obra</button></div></div>
+            <div id="assignWorkArea" class="assign-work-area hidden"></div>
+            <div class="work-layout">
+              <section class="work-list-panel"><div id="worksList" class="works-list"></div><div id="worksEmpty" class="empty-inline" hidden>Este equipo aún no tiene obras asignadas. Una obra aparece aquí cuando ya tiene un capítulo asociado a este scan.</div></section>
+              <section id="workPanel" class="detail-panel"><div class="select-prompt"><span class="prompt-icon">↖</span><h3>Selecciona una obra</h3><p>Desde aquí podrás revisar sus datos y administrar capítulos.</p></div></section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./studio.js"></script>
+  </body>
+</html>

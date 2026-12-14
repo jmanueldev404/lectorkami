@@ -1,0 +1,50 @@
+import { registerUser } from "../api/auth.api.js";
+import { initPageShell } from "../components/pageShell.js";
+import {
+  saveRefreshToken,
+  saveSessionUser,
+  saveToken,
+} from "../storage/sessionToken.js";
+import { getFriendlyErrorMessage } from "../utils/errors.js";
+import { initPasswordToggles } from "../components/passwordToggle.js";
+
+initPageShell();
+initPasswordToggles();
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("registerMessage");
+const submitButton = document.getElementById("registerSubmit");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message.textContent = "";
+  message.classList.remove("is-error", "is-success");
+
+  const formData = new FormData(form);
+  const password = formData.get("password");
+  if (password !== formData.get("password_confirm")) {
+    message.textContent = "Las contraseñas no coinciden.";
+    message.classList.add("is-error");
+    return;
+  }
+
+  submitButton.disabled = true;
+
+  try {
+    const result = await registerUser({
+      username: formData.get("username").trim(),
+      email: formData.get("email").trim(),
+      password,
+    });
+    saveToken(result.tokens.access_token);
+    saveRefreshToken(result.tokens.refresh_token);
+    saveSessionUser(result.user);
+    message.textContent = "Tu cuenta está lista. Abriendo la página de inicio...";
+    message.classList.add("is-success");
+    window.location.href = "./index.html";
+  } catch (error) {
+    message.textContent = getFriendlyErrorMessage(error);
+    message.classList.add("is-error");
+    submitButton.disabled = false;
+  }
+});

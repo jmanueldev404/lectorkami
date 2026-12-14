@@ -1,0 +1,61 @@
+/* Start from consistent browser defaults. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  background: var(--gradient-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-primary-strong) 28%, transparent);
+  color: var(--text-heading);
+}
+
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-mask) center / contain no-repeat;
+  mask: var(--icon-mask) center / contain no-repeat;
+}
+
+.icon--home { --icon-mask: url("../../assets/icons/home.svg"); }
+.icon--catalog { --icon-mask: url("../../assets/icons/catalog.svg"); }
+.icon--scanlations { --icon-mask: url("../../assets/icons/scanlations.svg"); }
+.icon--clock { --icon-mask: url("../../assets/icons/clock.svg"); }
+.icon--updates { --icon-mask: url("../../assets/icons/updates.svg"); }
+.icon--menu { --icon-mask: url("../../assets/icons/menu.svg"); }
+.icon--arrow-right { --icon-mask: url("../../assets/icons/arrow-right.svg"); }
+.icon--arrow-left { --icon-mask: url("../../assets/icons/arrow-outward.svg"); }
+.icon--star { --icon-mask: url("../../assets/icons/star.svg"); }
+.icon--bell { --icon-mask: url("../../assets/icons/bell.svg"); }
+
+:focus-visible {
+  outline-color: var(--accent-primary-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

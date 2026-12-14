@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Equipo — LectorKami</title>
+    <link rel="stylesheet" href="./css/base/variables.css" />
+    <link rel="stylesheet" href="./css/base/reset.css" />
+    <link rel="stylesheet" href="./css/layout/shell.css" />
+    <link rel="stylesheet" href="./css/components/buttons.css" />
+    <link rel="stylesheet" href="./css/pages/interior.css" />
+  </head>
+  <body>
+    <div id="appShell" class="app-shell sidebar-collapsed">
+      <aside class="app-sidebar">
+        <div class="sidebar-brand">
+          <a href="./index.html" class="brand-home-link"><span class="brand-title">Kami</span></a>
+          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
+            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
+          </button>
+        </div>
+        <nav id="appSidebar" class="sidebar-nav">
+          <div class="sidebar-group">
+            <span class="sidebar-section-label">Explorar</span>
+            <a href="./index.html" class="sidebar-link">
+              <span class="sidebar-icon icon icon--home" aria-hidden="true"></span>
+              <span class="nav-label">Inicio</span>
+            </a>
+            <a href="./works.html" class="sidebar-link">
+              <span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span>
+              <span class="nav-label">Catálogo</span>
+            </a>
+          </div>
+          <div class="sidebar-group">
+            <span class="sidebar-section-label">Comunidad</span>
+            <a href="./scans.html" class="sidebar-link">
+              <span class="sidebar-icon icon icon--scanlations" aria-hidden="true"></span>
+              <span class="nav-label">Scanlations</span>
+            </a>
+            <a href="./updates.html" class="sidebar-link">
+              <span class="sidebar-icon icon icon--updates" aria-hidden="true"></span>
+              <span class="nav-label">Novedades</span>
+            </a>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="sidebar-clock-icon sidebar-footer-text icon icon--clock" aria-hidden="true"></span>
+          <time id="colombiaClock" class="sidebar-clock-time" aria-label="Hora actual en Colombia" title="Hora de Colombia (America/Bogota)">
+            <span data-clock-part="hour">--</span>:<span data-clock-part="minute">--</span><span class="sidebar-clock-seconds">:<span data-clock-part="second">--</span></span>
+            <span data-clock-part="dayPeriod">AM</span>
+          </time>
+          <span class="sidebar-footer-text sidebar-clock-zone" aria-hidden="true">Colombia</span>
+        </div>
+      </aside>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+      <div class="app-main-wrapper">
+        <header class="app-header">
+          <button type="button" id="mobileSidebarToggleBtn" class="mobile-sidebar-toggle" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
+            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
+            <span>Menú</span>
+          </button>
+          <div class="header-left">
+            <input type="search" id="headerSearchInput" class="header-search" placeholder="Buscar títulos..." />
+          </div>
+          <div class="header-right" id="headerAuthActions">
+            <a href="./login.html" class="btn-outline-accent">Iniciar sesión</a>
+            <a href="./register.html" class="btn-solid-accent">Registrarse</a>
+          </div>
+        </header>
+        <main class="app-content interior-page">
+          <div class="page-container">
+            <a class="page-back-link" href="./scans.html">Volver a Scanlations</a>
+            <div id="scanGroupContent" aria-live="polite">
+              <p class="page-status">Cargando el equipo...</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script type="module" src="./js/pages/scanPage.js"></script>
+  </body>
+</html>
