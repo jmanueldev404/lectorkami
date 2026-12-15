@@ -1,0 +1,574 @@
+/* ==========================================================================
+   ARCHIVO: marco-menu-y-cabecera.css
+   QUÉ HACE: Controla el marco principal de LectorKami: barra lateral fija tipo
+             overlay en escritorio (80px -> 224px sin mover el contenido),
+             cabecera fija con logotipo torii, buscador global y cajón móvil.
+   SECCIONES:
+     1. Contenedor principal y desplazamiento fijo del contenido
+     2. Barra lateral fija superpuesta (.app-sidebar)
+     3. Ranura superior, enlaces, etiquetas y reloj del santuario
+     4. Cabecera fija, logotipo Kami y buscador global
+     5. Adaptación responsiva en pantallas pequeñas (<= 768px)
+   ========================================================================== */
+
+/* === SECCIÓN 1: CONTENEDOR PRINCIPAL === */
+.app-shell {
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--obsidian);
+}
+
+.app-main-wrapper {
+  display: flex;
+  min-height: 100dvh;
+  min-width: 0;
+  flex-direction: column;
+  padding-left: var(--sidebar-open);
+}
+
+.app-shell.has-sidebar-transition .app-main-wrapper {
+  transition: padding-left var(--transition-surface);
+}
+
+:root.sidebar-collapsed .app-main-wrapper,
+.app-shell.sidebar-collapsed .app-main-wrapper {
+  padding-left: var(--sidebar-closed);
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.app-content.interior-page {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.page-container {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+}
+
+/* === SECCIÓN 2: BARRA LATERAL FIJA SUPERPUESTA === */
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  width: var(--sidebar-open);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 0.5rem 1rem;
+  border-right: 1px solid var(--outline-variant);
+  background-color: var(--surface-container);
+}
+
+.app-shell.has-sidebar-transition .app-sidebar {
+  transition: width var(--transition-surface), transform var(--transition-surface);
+}
+
+:root.sidebar-collapsed .app-sidebar,
+.app-shell.sidebar-collapsed .app-sidebar {
+  width: var(--sidebar-closed);
+}
+
+.sidebar-top-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  flex: 1;
+}
+
+/* === SECCIÓN 3: RANURA SUPERIOR, ENLACES Y RELOJ === */
+.sidebar-brand {
+  display: flex;
+  height: var(--header-height);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.35rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+:root.sidebar-collapsed .sidebar-brand,
+.app-shell.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+}
+
+.sidebar-menu-heading {
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sidebar-toggle-btn {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--transition-state), color var(--transition-state);
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--turquoise);
+}
+
+.sidebar-toggle-btn .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sidebar-link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition-state), color var(--transition-state), border-color var(--transition-state);
+}
+
+:root.sidebar-collapsed .sidebar-link,
+.app-shell.sidebar-collapsed .sidebar-link {
+  justify-content: center;
+  padding: 0.65rem 0.5rem;
+}
+
+.sidebar-link:hover {
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.sidebar-link.is-current {
+  border-color: rgba(20, 184, 166, 0.3);
+  background-color: rgba(0, 55, 49, 0.6);
+  color: var(--on-turquoise-container);
+}
+
+.sidebar-link.is-current .sidebar-icon {
+  color: var(--turquoise);
+}
+
+.sidebar-icon {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+}
+
+:root.sidebar-collapsed .sidebar-label,
+.app-shell.sidebar-collapsed .sidebar-label {
+  display: none;
+}
+
+.sidebar-footer {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.sidebar-clock-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.25rem;
+  color: var(--on-surface);
+}
+
+.sidebar-clock-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--turquoise);
+}
+
+.sidebar-clock-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sidebar-clock-zone {
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+:root.sidebar-collapsed .sidebar-clock-seconds,
+.app-shell.sidebar-collapsed .sidebar-clock-seconds {
+  display: none;
+}
+
+:root.sidebar-collapsed .sidebar-clock-time,
+.app-shell.sidebar-collapsed .sidebar-clock-time {
+  font-size: 10px;
+}
+
+/* === SECCIÓN 4: CABECERA FIJA, MARCA KAMI Y BUSCADOR === */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--header-height);
+  padding: 0 clamp(0.75rem, 2.5vw, 1.75rem);
+  border-bottom: 1px solid var(--outline-variant);
+  background-color: rgba(10, 14, 23, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.app-header-inner {
+  display: flex;
+  width: 100%;
+  max-width: var(--content-max-width);
+  height: 100%;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.8vw, 1.25rem);
+}
+
+.header-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.brand-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: opacity var(--transition-state);
+}
+
+.brand-home-link:hover {
+  opacity: 0.92;
+}
+
+.brand-torii-logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1;
+}
+
+.brand-subtitle {
+  margin-top: 3px;
+  color: var(--turquoise);
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1;
+}
+
+.header-search-menu {
+  position: relative;
+}
+
+.header-search-popover {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 45;
+  width: min(340px, calc(100vw - 1.5rem));
+  padding: 0.5rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container-high);
+  box-shadow: var(--shadow-lg);
+}
+
+.header-search-form {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--obsidian);
+  transition: border-color var(--transition-state), box-shadow var(--transition-state);
+}
+
+.header-search-form:hover {
+  border-color: var(--outline);
+}
+
+.header-search-form:focus-within {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+}
+
+.header-search-leading {
+  width: 16px;
+  height: 16px;
+  color: var(--on-surface-variant);
+}
+
+.header-search-form:focus-within .header-search-leading {
+  color: var(--turquoise);
+}
+
+.header-search {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 14px;
+  outline: none;
+}
+
+.header-search::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.header-search-btn {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: color var(--transition-state), background-color var(--transition-state);
+}
+
+.header-search-btn:hover {
+  background-color: var(--surface-variant);
+  color: var(--turquoise);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.header-auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-icon-btn {
+  position: relative;
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: color var(--transition-state), background-color var(--transition-state);
+}
+
+.header-icon-btn:hover,
+.header-icon-btn[aria-expanded="true"] {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--on-surface);
+}
+
+.header-icon-btn.is-gold {
+  color: var(--gold);
+}
+
+.header-icon-btn.is-gold:hover,
+.header-icon-btn.is-gold[aria-expanded="true"] {
+  background-color: rgba(251, 191, 36, 0.1);
+  color: var(--gold);
+}
+
+.mobile-sidebar-toggle {
+  display: none;
+}
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background-color: rgba(10, 14, 23, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* === SECCIÓN 5: ADAPTACIÓN RESPONSIVA (TABLET Y MÓVIL) === */
+@media (max-width: 960px) {
+  .brand-subtitle {
+    display: none;
+  }
+
+  .header-auth-buttons .btn-outline-accent,
+  .header-auth-buttons .btn-solid-accent {
+    height: 38px;
+    padding: 0 0.85rem;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main-wrapper,
+  :root.sidebar-collapsed .app-main-wrapper,
+  .app-shell.sidebar-collapsed .app-main-wrapper {
+    padding-left: 0;
+  }
+
+  .app-sidebar {
+    width: 15.5rem !important;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.mobile-open .app-sidebar {
+    transform: translateX(0);
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-label,
+  :root.sidebar-collapsed .sidebar-label {
+    display: inline;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-brand,
+  :root.sidebar-collapsed .sidebar-brand {
+    justify-content: space-between;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-link,
+  :root.sidebar-collapsed .sidebar-link {
+    justify-content: flex-start;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-clock-seconds,
+  :root.sidebar-collapsed .sidebar-clock-seconds {
+    display: inline;
+  }
+
+  .mobile-sidebar-toggle {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--on-surface);
+    cursor: pointer;
+    transition: background-color var(--transition-state), color var(--transition-state);
+  }
+
+  .mobile-sidebar-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--turquoise);
+  }
+
+  .mobile-sidebar-toggle .ui-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-search-popover {
+    position: fixed;
+    top: calc(var(--header-height) + 0.5rem);
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+
+  .header-auth-buttons .btn-outline-accent {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-wordmark {
+    display: none;
+  }
+
+  .header-right {
+    gap: 0.4rem;
+  }
+
+  .header-icon-btn,
+  .mobile-sidebar-toggle {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .header-auth-buttons .btn-solid-accent {
+    height: 38px;
+    padding: 0 0.7rem;
+    font-size: 13px;
+  }
+}

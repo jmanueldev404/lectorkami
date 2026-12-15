@@ -1,72 +1,38 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- === SECCIÓN: METADATOS Y FUENTES === -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
     <title>Mi perfil — LectorKami</title>
-    <link rel="stylesheet" href="./css/base/variables.css" />
-    <link rel="stylesheet" href="./css/base/reset.css" />
-    <link rel="stylesheet" href="./css/layout/shell.css" />
-    <link rel="stylesheet" href="./css/components/buttons.css" />
-    <link rel="stylesheet" href="./css/pages/interior.css" />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y PERFIL === -->
+    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
+    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
+    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
+    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
+    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
+    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
+    <link rel="stylesheet" href="./css/paginas/pagina-perfil.css" />
   </head>
   <body>
+    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
     <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside class="app-sidebar">
-        <div class="sidebar-brand">
-          <a href="./index.html" class="brand-home-link"><span class="brand-title">Kami</span></a>
-          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-          </button>
-        </div>
-        <nav id="appSidebar" class="sidebar-nav">
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Explorar</span>
-            <a href="./index.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--home" aria-hidden="true"></span>
-              <span class="nav-label">Inicio</span>
-            </a>
-            <a href="./works.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span>
-              <span class="nav-label">Catálogo</span>
-            </a>
-          </div>
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Comunidad</span>
-            <a href="./scans.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--scanlations" aria-hidden="true"></span>
-              <span class="nav-label">Scanlations</span>
-            </a>
-            <a href="./updates.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--updates" aria-hidden="true"></span>
-              <span class="nav-label">Novedades</span>
-            </a>
-          </div>
-        </nav>
-        <div class="sidebar-footer">
-          <span class="sidebar-clock-icon sidebar-footer-text icon icon--clock" aria-hidden="true"></span>
-          <time id="colombiaClock" class="sidebar-clock-time" aria-label="Hora actual en Colombia" title="Hora de Colombia (America/Bogota)">
-            <span data-clock-part="hour">--</span>:<span data-clock-part="minute">--</span><span class="sidebar-clock-seconds">:<span data-clock-part="second">--</span></span>
-            <span data-clock-part="dayPeriod">AM</span>
-          </time>
-          <span class="sidebar-footer-text sidebar-clock-zone" aria-hidden="true">Colombia</span>
-        </div>
-      </aside>
+      <aside id="appSidebarMount" class="app-sidebar"></aside>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
       <div class="app-main-wrapper">
-        <header class="app-header">
-          <button type="button" id="mobileSidebarToggleBtn" class="mobile-sidebar-toggle" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-            <span>Menú</span>
-          </button>
-          <div class="header-left">
-            <input type="search" id="headerSearchInput" class="header-search" placeholder="Buscar títulos..." />
-          </div>
-          <div class="header-right" id="headerAuthActions">
-            <a href="./login.html" class="btn-outline-accent">Iniciar sesión</a>
-            <a href="./register.html" class="btn-solid-accent">Registrarse</a>
-          </div>
-        </header>
+        <header id="appHeaderMount" class="app-header"></header>
+
+        <!-- === SECCIÓN: PORTADA Y EDITOR DEL PERFIL === -->
         <main class="app-content interior-page profile-content-shell">
           <div class="page-container profile-container profile-page">
             <section class="profile-card" aria-label="Tu perfil de LectorKami">
@@ -76,7 +42,7 @@
                   <p class="profile-eyebrow">PERFIL DE LECTOR</p>
                   <h1 id="profileUsername">Cargando perfil...</h1>
                   <span id="profileVerified" class="profile-verified" hidden>
-                    <img src="./assets/icons/verified.svg" alt="" aria-hidden="true" />
+                    <span class="icon icon--verified" aria-hidden="true"></span>
                     <span>Cuenta verificada</span>
                   </span>
                   <span id="profileMemberSince" class="profile-member-since"></span>
@@ -94,12 +60,14 @@
                       <p>Actualiza las imágenes y la presentación que ven los demás lectores.</p>
                     </div>
                   </div>
+
                   <section class="profile-editor-section" aria-labelledby="profileImagesTitle">
                     <header class="profile-editor-section-heading">
                       <p class="profile-section-kicker">01 · Apariencia</p>
                       <h3 id="profileImagesTitle">Imágenes del perfil</h3>
                       <p>Elige una foto y una portada que representen tu espacio.</p>
                     </header>
+
                     <div class="profile-asset-forms">
                       <form id="avatarForm" class="page-form profile-asset-form">
                         <div class="profile-asset-form-heading">
@@ -109,10 +77,20 @@
                             <p>La imagen que acompaña tu nombre.</p>
                           </div>
                         </div>
-                        <input id="profileAvatarFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="profileAvatarHelp" required />
+                        <input
+                          id="profileAvatarFile"
+                          name="file"
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/avif"
+                          aria-describedby="profileAvatarHelp"
+                          required
+                        />
                         <p id="profileAvatarHelp" class="form-help">JPEG, PNG, WEBP o AVIF · máximo 5 MB.</p>
-                        <button id="avatarSubmit" class="btn-outline-accent" type="submit" disabled>Actualizar foto</button>
+                        <button id="avatarSubmit" class="btn-outline-accent" type="submit" disabled>
+                          Actualizar foto
+                        </button>
                       </form>
+
                       <form id="bannerForm" class="page-form profile-asset-form">
                         <div class="profile-asset-form-heading">
                           <span class="profile-asset-icon" aria-hidden="true">02</span>
@@ -121,32 +99,55 @@
                             <p>El fondo que enmarca tu perfil.</p>
                           </div>
                         </div>
-                        <input id="profileBannerFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="profileBannerHelp" required />
+                        <input
+                          id="profileBannerFile"
+                          name="file"
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/avif"
+                          aria-describedby="profileBannerHelp"
+                          required
+                        />
                         <p id="profileBannerHelp" class="form-help">Una imagen panorámica luce mejor · máximo 5 MB.</p>
-                        <button id="bannerSubmit" class="btn-outline-accent" type="submit" disabled>Actualizar portada</button>
+                        <button id="bannerSubmit" class="btn-outline-accent" type="submit" disabled>
+                          Actualizar portada
+                        </button>
                       </form>
                     </div>
                   </section>
+
                   <form id="profileForm" class="page-form profile-edit-form">
                     <div class="profile-editor-section-heading">
                       <p class="profile-section-kicker">02 · Presentación</p>
                       <label for="profileBio">Cuéntales sobre ti</label>
                       <p>Comparte tus gustos, géneros favoritos o lo que estás leyendo.</p>
                     </div>
-                    <textarea id="profileBio" name="bio" maxlength="1000" rows="4" placeholder="Cuéntales a otros lectores qué te gusta leer."></textarea>
+                    <textarea
+                      id="profileBio"
+                      name="bio"
+                      maxlength="1000"
+                      rows="4"
+                      placeholder="Cuéntales a otros lectores qué te gusta leer."
+                    ></textarea>
                     <div class="profile-bio-footer">
-                      <p class="form-help">Hasta 1000 caracteres. Tu presentación aparece en el banner.</p>
-                      <button id="profileSubmit" class="btn-solid-accent" type="submit" disabled>Guardar cambios</button>
+                      <p id="profileBioCounter" class="form-help">0 / 1000 caracteres</p>
+                      <button id="profileSubmit" class="btn-solid-accent" type="submit" disabled>
+                        Guardar cambios
+                      </button>
                     </div>
                   </form>
                 </div>
               </div>
+
               <p id="profileMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
             </section>
           </div>
         </main>
+
+        <footer id="appFooterMount" class="app-footer"></footer>
       </div>
     </div>
-    <script type="module" src="./js/pages/profilePage.js"></script>
+
+    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <script type="module" src="./js/paginas/controlador-perfil.js"></script>
   </body>
 </html>

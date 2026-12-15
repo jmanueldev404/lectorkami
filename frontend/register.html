@@ -1,107 +1,131 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- === SECCIÓN: METADATOS Y FUENTES === -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
     <title>Crear cuenta — LectorKami</title>
-    <link rel="stylesheet" href="./css/base/variables.css" />
-    <link rel="stylesheet" href="./css/base/reset.css" />
-    <link rel="stylesheet" href="./css/layout/shell.css" />
-    <link rel="stylesheet" href="./css/components/buttons.css" />
-    <link rel="stylesheet" href="./css/pages/interior.css" />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y AUTENTICACIÓN === -->
+    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
+    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
+    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
+    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
+    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
+    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
+    <link rel="stylesheet" href="./css/componentes/formularios-autenticacion.css" />
   </head>
   <body>
+    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
     <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside class="app-sidebar">
-        <div class="sidebar-brand">
-          <a href="./index.html" class="brand-home-link"><span class="brand-title">Kami</span></a>
-          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-          </button>
-        </div>
-        <nav id="appSidebar" class="sidebar-nav">
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Explorar</span>
-            <a href="./index.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--home" aria-hidden="true"></span>
-              <span class="nav-label">Inicio</span>
-            </a>
-            <a href="./works.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span>
-              <span class="nav-label">Catálogo</span>
-            </a>
-          </div>
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Comunidad</span>
-            <a href="./scans.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--scanlations" aria-hidden="true"></span>
-              <span class="nav-label">Scanlations</span>
-            </a>
-            <a href="./updates.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--updates" aria-hidden="true"></span>
-              <span class="nav-label">Novedades</span>
-            </a>
-          </div>
-        </nav>
-        <div class="sidebar-footer">
-          <span class="sidebar-clock-icon sidebar-footer-text icon icon--clock" aria-hidden="true"></span>
-          <time id="colombiaClock" class="sidebar-clock-time" aria-label="Hora actual en Colombia" title="Hora de Colombia (America/Bogota)">
-            <span data-clock-part="hour">--</span>:<span data-clock-part="minute">--</span><span class="sidebar-clock-seconds">:<span data-clock-part="second">--</span></span>
-            <span data-clock-part="dayPeriod">AM</span>
-          </time>
-          <span class="sidebar-footer-text sidebar-clock-zone" aria-hidden="true">Colombia</span>
-        </div>
-      </aside>
+      <aside id="appSidebarMount" class="app-sidebar"></aside>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
       <div class="app-main-wrapper">
-        <header class="app-header">
-          <button type="button" id="mobileSidebarToggleBtn" class="mobile-sidebar-toggle" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-            <span>Menú</span>
-          </button>
-          <div class="header-left">
-            <input type="search" id="headerSearchInput" class="header-search" placeholder="Buscar títulos..." />
-          </div>
-          <div class="header-right" id="headerAuthActions">
-            <a href="./login.html" class="btn-outline-accent">Iniciar sesión</a>
-            <a href="./register.html" class="btn-solid-accent">Registrarse</a>
-          </div>
-        </header>
+        <header id="appHeaderMount" class="app-header"></header>
+
+        <!-- === SECCIÓN: FORMULARIO DE REGISTRO === -->
         <main class="app-content interior-page">
           <div class="page-container auth-container">
             <header class="page-heading">
               <p class="page-kicker">Únete a la comunidad</p>
               <h1 class="page-title">Crear cuenta</h1>
-              <p class="page-intro">Regístrate para guardar tus historias favoritas.</p>
+              <p class="page-intro">Regístrate para guardar tus historias favoritas y tu progreso.</p>
             </header>
+
             <form id="registerForm" class="page-form">
               <label for="registerUsername">Nombre de usuario</label>
-              <input id="registerUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" pattern="[a-zA-Z0-9_.-]+" required />
+              <input
+                id="registerUsername"
+                name="username"
+                type="text"
+                autocomplete="username"
+                minlength="3"
+                maxlength="50"
+                pattern="[a-zA-Z0-9_.-]+"
+                required
+              />
+
               <label for="registerEmail">Correo electrónico</label>
-              <input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="255" required />
+              <input
+                id="registerEmail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="255"
+                required
+              />
+
               <label for="registerPassword">Contraseña</label>
               <div class="password-field">
-                <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
-                <button class="password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
-                  <img src="./assets/icons/eye.svg" alt="" aria-hidden="true" />
+                <input
+                  id="registerPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  maxlength="128"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-password-toggle="registerPassword"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                  title="Mostrar contraseña"
+                >
+                  <span class="icon icon--eye" aria-hidden="true"></span>
                 </button>
               </div>
+
               <label for="registerPasswordConfirm">Repite la contraseña</label>
               <div class="password-field">
-                <input id="registerPasswordConfirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
-                <button class="password-toggle" type="button" data-password-toggle="registerPasswordConfirm" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña">
-                  <img src="./assets/icons/eye.svg" alt="" aria-hidden="true" />
+                <input
+                  id="registerPasswordConfirm"
+                  name="password_confirm"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  maxlength="128"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-password-toggle="registerPasswordConfirm"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                  title="Mostrar contraseña"
+                >
+                  <span class="icon icon--eye" aria-hidden="true"></span>
                 </button>
               </div>
+
               <p class="form-help">Usa al menos 8 caracteres.</p>
               <p id="registerMessage" class="form-message" role="status" aria-live="polite"></p>
-              <button id="registerSubmit" class="btn-solid-accent form-submit" type="submit">Crear cuenta</button>
+              <button id="registerSubmit" class="btn-solid-accent form-submit" type="submit">
+                Crear cuenta
+              </button>
             </form>
+
             <p class="auth-switch">¿Ya tienes cuenta? <a href="./login.html">Iniciar sesión</a></p>
           </div>
         </main>
+
+        <footer id="appFooterMount" class="app-footer"></footer>
       </div>
     </div>
-    <script type="module" src="./js/pages/registerPage.js"></script>
+
+    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <script type="module" src="./js/paginas/controlador-registro.js"></script>
   </body>
 </html>

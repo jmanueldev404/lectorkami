@@ -1,0 +1,240 @@
+/* ==========================================================================
+   ARCHIVO: pagina-catalogo-y-scans.css
+   QUÉ HACE: Estiliza la barra de filtros del catálogo (works.html) y las
+             vistas de equipos scanlation (scans.html / scan.html) sobre
+             superficies sobrias #111827 y bordes #1E293B.
+   SECCIONES:
+     1. Barra de búsqueda y selectores del catálogo
+     2. Cuadrícula de tarjetas de equipos scanlation
+     3. Detalle de equipo scan e integrantes
+     4. Ajuste responsivo en móvil
+   ========================================================================== */
+
+/* === SECCIÓN 1: BARRA DE BÚSQUEDA Y FILTROS === */
+.catalog-toolbar {
+  padding: 1.15rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container);
+}
+
+.catalog-toolbar .page-search-form {
+  margin-bottom: 0;
+}
+
+.catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 820px) {
+  .catalog-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .catalog-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalog-filter {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.catalog-filter select {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--obsidian);
+  color: var(--on-surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition-state);
+}
+
+.catalog-filter select:focus {
+  outline: none;
+  border-color: var(--turquoise);
+}
+
+.catalog-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.catalog-status-bar .page-status {
+  margin: 0;
+}
+
+/* === SECCIÓN 2: TARJETAS DE SCANLATION === */
+.scan-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+.scan-group-card,
+.scan-group-detail {
+  padding: 1.25rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container);
+}
+
+.scan-group-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--transition-state), transform var(--transition-surface);
+}
+
+.scan-group-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--turquoise);
+}
+
+.scan-group-logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background-color: var(--surface-container-high);
+}
+
+.scan-group-placeholder {
+  padding: 0.75rem;
+  color: var(--turquoise);
+}
+
+.scan-group-name {
+  margin: 0;
+  color: var(--on-surface);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.scan-group-description {
+  margin: 0.4rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 1.5;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.verified-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  background-color: var(--turquoise-container);
+  color: var(--on-turquoise-container);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* === SECCIÓN 3: DETALLE DE EQUIPO E INTEGRANTES === */
+.scan-group-detail {
+  margin-top: 0.5rem;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+}
+
+.scan-group-banner {
+  width: 100%;
+  max-height: 280px;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.scan-group-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.scan-group-detail-heading .scan-group-logo {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+}
+
+.scan-group-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.scan-member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scan-member-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container-high);
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.scan-member-list li span:last-child {
+  color: var(--turquoise);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* === SECCIÓN 4: AJUSTE RESPONSIVO === */
+@media (max-width: 560px) {
+  .scan-group-detail-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .scan-groups-grid,
+  .scan-member-list {
+    grid-template-columns: 1fr;
+  }
+}

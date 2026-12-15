@@ -1,155 +1,83 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- === SECCIÓN: METADATOS Y FUENTE ÚNICA (SPACE GROTESK) === -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inicio — LectorKami</title>
-    <link rel="icon" type="image/x-icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="./css/base/variables.css" />
-    <link rel="stylesheet" href="./css/base/reset.css" />
-    <link rel="stylesheet" href="./css/layout/shell.css" />
-    <link rel="stylesheet" href="./css/components/buttons.css" />
-    <link rel="stylesheet" href="./css/components/cards.css" />
-    <link rel="stylesheet" href="./css/components/skeleton.css" />
-    <link rel="stylesheet" href="./css/pages/home.css" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>LectorKami — El Santuario de la Lectura</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y PORTADA === -->
+    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
+    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
+    <link rel="stylesheet" href="./css/base/animaciones-y-esqueletos.css" />
+    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
+    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
+    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
+    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
+    <link rel="stylesheet" href="./css/componentes/tarjetas-de-obras.css" />
+    <link rel="stylesheet" href="./css/paginas/pagina-inicio.css" />
   </head>
   <body>
-    <!-- Shared page layout; homePage.js fills the interactive areas. -->
+    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
     <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside class="app-sidebar">
-        <div class="sidebar-brand">
-          <a href="./index.html" class="brand-home-link">
-            <span class="brand-title">Kami</span>
-          </a>
-          <button
-            type="button"
-            id="sidebarToggleBtn"
-            class="sidebar-toggle-btn"
-            aria-label="Abrir o cerrar menú lateral"
-            aria-controls="appSidebar"
-            aria-expanded="false"
-          >
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-          </button>
-        </div>
-        <nav id="appSidebar" class="sidebar-nav">
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Explorar</span>
-            <a href="./index.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--home" aria-hidden="true"></span>
-              <span class="nav-label">Inicio</span>
-            </a>
-            <a href="./works.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span>
-              <span class="nav-label">Catálogo</span>
-            </a>
-          </div>
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Comunidad</span>
-            <a href="./scans.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--scanlations" aria-hidden="true"></span>
-              <span class="nav-label">Scanlations</span>
-            </a>
-            <a href="./updates.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--updates" aria-hidden="true"></span>
-              <span class="nav-label">Novedades</span>
-            </a>
-          </div>
-        </nav>
-        <div class="sidebar-footer">
-          <span class="sidebar-clock-icon sidebar-footer-text icon icon--clock" aria-hidden="true"></span>
-          <time
-            id="colombiaClock"
-            class="sidebar-clock-time"
-            aria-label="Hora actual en Colombia"
-            title="Hora de Colombia (America/Bogota)"
-          >
-            <span data-clock-part="hour">--</span>:<span data-clock-part="minute">--</span><span class="sidebar-clock-seconds">:<span data-clock-part="second">--</span></span>
-            <span data-clock-part="dayPeriod">AM</span>
-          </time>
-          <span class="sidebar-footer-text sidebar-clock-zone" aria-hidden="true">
-            Colombia
-          </span>
-        </div>
-      </aside>
-
+      <aside id="appSidebarMount" class="app-sidebar" aria-label="Menú lateral"></aside>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
 
       <div class="app-main-wrapper">
-        <header class="app-header">
-          <button
-            type="button"
-            id="mobileSidebarToggleBtn"
-            class="mobile-sidebar-toggle"
-            aria-label="Abrir o cerrar menú lateral"
-            aria-controls="appSidebar"
-            aria-expanded="false"
-          >
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-            <span>Menú</span>
-          </button>
-          <div class="header-left">
-            <input
-              type="search"
-              id="headerSearchInput"
-              class="header-search"
-              placeholder="Buscar títulos..."
-            />
-          </div>
-          <div class="header-right" id="headerAuthActions">
-            <a href="./login.html" class="btn-outline-accent">Iniciar sesión</a>
-            <a href="./register.html" class="btn-solid-accent">Registrarse</a>
-          </div>
-        </header>
+        <header id="appHeaderMount" class="app-header"></header>
+
+        <!-- === SECCIÓN: PORTADA HERO Y CAPÍTULOS RECIENTES === -->
         <main id="appContent" class="app-content home-page">
           <div class="home-container">
             <section
               id="popularWorksCarousel"
               class="popular-works-carousel"
-              aria-label="Carrusel de nuevos lanzamientos, obras populares y mejor valoradas"
+              aria-label="Carrusel de obras destacadas"
               aria-roledescription="carrusel"
             >
-              <div id="popularWorksSlide" aria-live="off"></div>
-              <div
-                id="popularWorksDots"
-                class="popular-works-dots"
-                role="group"
-                aria-label="Elegir obra del carrusel"
-              ></div>
+              <div id="popularWorksSlide" class="popular-works-slide-host" aria-live="off"></div>
+
+              <div class="popular-works-controls">
+                <div
+                  id="popularWorksDots"
+                  class="popular-works-dots"
+                  role="tablist"
+                  aria-label="Elegir obra destacada"
+                ></div>
+
+              </div>
             </section>
 
-            <div class="home-body-grid">
-              <section class="recent-updates-section" aria-labelledby="recentUpdatesTitle">
-                <div class="section-header">
-                  <h1 id="recentUpdatesTitle" class="section-title">Actualizaciones recientes</h1>
-                  <a href="./works.html?sort=latest" class="section-link">Ver todas las actualizaciones</a>
+            <section class="home-recent-section" aria-labelledby="recentUpdatesTitle">
+              <header class="home-section-header">
+                <div class="home-section-title-group">
+                  <span class="icon icon--catalog" style="width: 22px; height: 22px; color: var(--turquoise);" aria-hidden="true"></span>
+                  <h2 id="recentUpdatesTitle" class="home-section-title">Capítulos Recientes</h2>
                 </div>
-                <div class="recent-updates-carousel">
-                  <div
-                    id="worksContainer"
-                    class="recent-updates-track"
-                    role="region"
-                    aria-label="Arrastra o desliza para ver obras con capítulos actualizados recientemente"
-                    aria-roledescription="carrusel"
-                    tabindex="0"
-                  ></div>
-                </div>
-              </section>
+                <a href="./works.html?sort=latest" class="section-link">
+                  <span>Ver catálogo</span>
+                  <span class="icon icon--arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></span>
+                </a>
+              </header>
 
-              <aside class="ranking-panel">
-                <div class="ranking-header">
-                  <h2 class="ranking-title">Más populares</h2>
-                  <a href="./works.html?sort=popular" class="section-link">Ver todo</a>
-                </div>
-                <div id="rankingContainer"></div>
-              </aside>
-            </div>
+              <div id="worksContainer" class="recent-works-grid"></div>
+            </section>
           </div>
         </main>
+
+        <footer id="appFooterMount" class="app-footer"></footer>
       </div>
     </div>
 
-    <!-- Load the page controller as a native JavaScript module. -->
-    <script type="module" src="./js/pages/homePage.js"></script>
+    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <script type="module" src="./js/paginas/controlador-inicio.js"></script>
   </body>
 </html>

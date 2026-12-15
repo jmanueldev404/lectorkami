@@ -59,6 +59,14 @@ async def app_exception_handler(request: Request, exc: AppException) -> JSONResp
         content["error"]["details"] = exc.details
     return JSONResponse(status_code=exc.status_code, content=content)
 
+@app.get("/")
+def read_root():
+    return {"message": "LectorKami API is running.",
+            "status": "ok",
+            "version": "0.1.1",
+            "description": "API de la plataforma LectorKami"
+            }
+
 
 # Endpoint ligero de salud para monitoreo de base de datos y Redis.
 @app.get("/health", tags=["health"])

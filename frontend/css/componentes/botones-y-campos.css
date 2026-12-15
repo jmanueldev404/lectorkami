@@ -1,0 +1,269 @@
+/* ==========================================================================
+   ARCHIVO: botones-y-campos.css
+   QUÉ HACE: Define los controles reutilizables con estilo sobrio y limpio:
+             botones Turquesa/Superficie, encabezados de página, campos de texto
+             y mensajes de estado.
+   SECCIONES:
+     1. Botones principales, secundarios e iconográficos
+     2. Encabezados de página y enlaces de retorno
+     3. Campos de entrada, buscadores y mensajes de estado
+     4. Adaptación responsiva en móvil
+   ========================================================================== */
+
+/* === SECCIÓN 1: BOTONES PRINCIPALES, SECUNDARIOS E ICONOGRÁFICOS === */
+.btn-solid-accent,
+.btn-outline-accent {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity var(--transition-state),
+    border-color var(--transition-state),
+    color var(--transition-state),
+    background-color var(--transition-state);
+}
+
+.btn-solid-accent {
+  border: 1px solid var(--turquoise);
+  background-color: var(--turquoise);
+  color: var(--on-turquoise);
+}
+
+.btn-solid-accent:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-outline-accent {
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-high);
+  color: var(--on-surface-container-high);
+}
+
+.btn-outline-accent:hover:not(:disabled) {
+  border-color: var(--turquoise);
+  color: var(--on-surface);
+}
+
+.btn-solid-accent:disabled,
+.btn-outline-accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-icon-circle {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  background-color: rgba(10, 14, 23, 0.84);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: border-color var(--transition-state), color var(--transition-state), background-color var(--transition-state);
+}
+
+.btn-icon-circle:hover:not(:disabled) {
+  border-color: var(--turquoise);
+  color: var(--turquoise);
+}
+
+.btn-icon-circle:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* === SECCIÓN 2: ENCABEZADOS DE PÁGINA Y ENLACES === */
+.page-heading {
+  max-width: 720px;
+  margin-bottom: 1.75rem;
+}
+
+.page-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--turquoise);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--on-surface);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.25px;
+}
+
+.page-intro {
+  margin: 0.65rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.page-section {
+  margin-top: 2rem;
+}
+
+.page-section .section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-section > .section-title,
+.section-header .section-title {
+  margin: 0;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.page-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  color: var(--turquoise);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-back-link:hover {
+  text-decoration: underline;
+}
+
+.page-more-button {
+  display: flex;
+  margin: 1.75rem auto 0;
+}
+
+/* === SECCIÓN 3: CAMPOS DE ENTRADA Y MENSAJES DE ESTADO === */
+.page-search-form {
+  margin-bottom: 1rem;
+}
+
+.page-search-form label,
+.page-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.page-search-row {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.page-search-row input,
+.page-form input,
+.page-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  outline: none;
+  background-color: var(--obsidian);
+  color: var(--on-surface);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color var(--transition-state);
+}
+
+.page-search-row input,
+.page-form input {
+  height: 42px;
+  padding: 0 0.9rem;
+}
+
+.page-form textarea {
+  min-height: 120px;
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+}
+
+.page-search-row input::placeholder,
+.page-form input::placeholder,
+.page-form textarea::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.page-search-row input:focus,
+.page-form input:focus,
+.page-form textarea:focus {
+  border-color: var(--turquoise);
+}
+
+.page-search-row .btn-solid-accent {
+  height: 42px;
+}
+
+.page-status {
+  min-height: 1.25rem;
+  margin: 0.75rem 0;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+
+.form-help {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.form-message {
+  min-height: 1.25rem;
+  margin: 0.25rem 0;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+
+.page-status.is-error,
+.form-message.is-error {
+  color: var(--ruby);
+}
+
+.page-status.is-success,
+.form-message.is-success {
+  color: var(--on-turquoise-container);
+}
+
+/* === SECCIÓN 4: ADAPTACIÓN RESPONSIVA === */
+@media (max-width: 640px) {
+  .page-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-search-row .btn-solid-accent {
+    width: 100%;
+  }
+}

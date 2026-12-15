@@ -1,5 +1,5 @@
-import { logoutUser } from "../frontend/js/api/auth.api.js";
-import { apiRequest } from "../frontend/js/api/client.js";
+import { logoutUser } from "../frontend/js/servicios-api/api-autenticacion.js";
+import { apiRequest } from "../frontend/js/servicios-api/cliente-http.js";
 import {
   clearToken,
   getRefreshToken,
@@ -8,9 +8,9 @@ import {
   saveRefreshToken,
   saveSessionUser,
   saveToken,
-} from "../frontend/js/storage/sessionToken.js";
-import { escapeHtml, safeHttpUrl } from "../frontend/js/utils/dom.js";
-import { getFriendlyErrorMessage } from "../frontend/js/utils/errors.js";
+} from "../frontend/js/almacenamiento/sesion-local.js";
+import { escapeHtml, safeHttpUrl } from "../frontend/js/utilidades/ayuda-html-y-urls.js";
+import { getFriendlyErrorMessage } from "../frontend/js/utilidades/mensajes-de-error.js";
 
 const $ = (selector) => document.querySelector(selector);
 const loginView = $("#loginView");

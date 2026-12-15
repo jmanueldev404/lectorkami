@@ -1,86 +1,73 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- === SECCIÓN: METADATOS Y FUENTES === -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
     <title>Lectura — LectorKami</title>
-    <link rel="stylesheet" href="./css/base/variables.css" />
-    <link rel="stylesheet" href="./css/base/reset.css" />
-    <link rel="stylesheet" href="./css/layout/shell.css" />
-    <link rel="stylesheet" href="./css/components/buttons.css" />
-    <link rel="stylesheet" href="./css/pages/interior.css" />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y LECTOR === -->
+    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
+    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
+    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
+    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
+    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
+    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
+    <link rel="stylesheet" href="./css/paginas/pagina-lector.css" />
   </head>
   <body>
+    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
     <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside class="app-sidebar">
-        <div class="sidebar-brand">
-          <a href="./index.html" class="brand-home-link"><span class="brand-title">Kami</span></a>
-          <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-          </button>
-        </div>
-        <nav id="appSidebar" class="sidebar-nav">
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Explorar</span>
-            <a href="./index.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--home" aria-hidden="true"></span>
-              <span class="nav-label">Inicio</span>
-            </a>
-            <a href="./works.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span>
-              <span class="nav-label">Catálogo</span>
-            </a>
-          </div>
-          <div class="sidebar-group">
-            <span class="sidebar-section-label">Comunidad</span>
-            <a href="./scans.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--scanlations" aria-hidden="true"></span>
-              <span class="nav-label">Scanlations</span>
-            </a>
-            <a href="./updates.html" class="sidebar-link">
-              <span class="sidebar-icon icon icon--updates" aria-hidden="true"></span>
-              <span class="nav-label">Novedades</span>
-            </a>
-          </div>
-        </nav>
-        <div class="sidebar-footer">
-          <span class="sidebar-clock-icon sidebar-footer-text icon icon--clock" aria-hidden="true"></span>
-          <time id="colombiaClock" class="sidebar-clock-time" aria-label="Hora actual en Colombia" title="Hora de Colombia (America/Bogota)">
-            <span data-clock-part="hour">--</span>:<span data-clock-part="minute">--</span><span class="sidebar-clock-seconds">:<span data-clock-part="second">--</span></span>
-            <span data-clock-part="dayPeriod">AM</span>
-          </time>
-          <span class="sidebar-footer-text sidebar-clock-zone" aria-hidden="true">Colombia</span>
-        </div>
-      </aside>
+      <aside id="appSidebarMount" class="app-sidebar"></aside>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
       <div class="app-main-wrapper">
-        <header class="app-header">
-          <button type="button" id="mobileSidebarToggleBtn" class="mobile-sidebar-toggle" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false">
-            <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
-            <span>Menú</span>
-          </button>
-          <div class="header-left">
-            <input type="search" id="headerSearchInput" class="header-search" placeholder="Buscar títulos..." />
-          </div>
-          <div class="header-right" id="headerAuthActions">
-            <a href="./login.html" class="btn-outline-accent">Iniciar sesión</a>
-            <a href="./register.html" class="btn-solid-accent">Registrarse</a>
-          </div>
-        </header>
+        <header id="appHeaderMount" class="app-header"></header>
+
+        <!-- === SECCIÓN: CONTENIDO DEL LECTOR DE CAPÍTULOS === -->
         <main class="app-content interior-page">
           <div class="page-container reader-container">
-            <a id="backToWork" class="page-back-link" href="./works.html">Volver al catálogo</a>
+            <a id="backToWork" class="page-back-link" href="./works.html">← Volver a la obra</a>
+
             <header class="page-heading">
               <h1 id="chapterTitle" class="page-title">Cargando capítulo...</h1>
               <p id="chapterDetails" class="page-intro"></p>
             </header>
+
+            <div class="reader-toolbar" aria-label="Opciones de visualización">
+              <span class="form-help">Modo de lectura (teclas ← / → para cambiar capítulo)</span>
+              <div class="reader-mode-group" role="group" aria-label="Ancho y espaciado de páginas">
+                <button type="button" class="reader-mode-btn is-active" data-reader-mode="standard" aria-pressed="true">
+                  Estándar
+                </button>
+                <button type="button" class="reader-mode-btn" data-reader-mode="wide" aria-pressed="false">
+                  Amplio
+                </button>
+                <button type="button" class="reader-mode-btn" data-reader-mode="webtoon" aria-pressed="false">
+                  Webtoon
+                </button>
+              </div>
+            </div>
+
             <nav class="reader-nav" aria-label="Navegación entre capítulos" data-reader-nav hidden></nav>
             <div id="readerPages" class="reader-pages" aria-live="polite"></div>
             <nav class="reader-nav" aria-label="Navegación entre capítulos" data-reader-nav hidden></nav>
           </div>
         </main>
+
+        <footer id="appFooterMount" class="app-footer"></footer>
       </div>
     </div>
-    <script type="module" src="./js/pages/readerPage.js"></script>
+
+    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <script type="module" src="./js/paginas/controlador-lector.js"></script>
   </body>
 </html>
