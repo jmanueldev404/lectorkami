@@ -16,10 +16,14 @@ administren sus capítulos, páginas y publicaciones.
 
 3. Abre `http://localhost:5173/kami-studio/`.
 
-El panel reutiliza la configuración y el cliente HTTP de `../frontend/js/`, por lo que detecta automáticamente el host del backend en el puerto `8000` (o usa `LECTORKAMI_CONFIG` si se define).
+Kami Studio es un frontend independiente, organizado en `css/` y `js/`. Tiene su propia configuración, cliente HTTP, manejo de sesión y utilidades; solo comparte la API del backend. Por defecto se conecta al mismo host donde se abrió el estudio, en el puerto `8000`. Para indicar otra dirección, define `window.KAMI_STUDIO_CONFIG = { apiBaseUrl: "https://api.tudominio.com/api/v1" }` antes de cargar `js/app.js`. Si se publica en otro origen, ese origen debe estar permitido en `CORS_ORIGINS` del backend.
 
-La sesión de inicio se guarda en el almacenamiento local del navegador con las
-mismas claves que usa el frontend principal. El rol global `admin` puede ver
+La sesión del estudio se guarda con claves propias en el almacenamiento local
+del navegador. El rol global `admin` puede ver
 todos los equipos (incluidos los inactivos), editar sus datos y miembros, y
 gestionar las obras y capítulos de cada equipo. La API valida los permisos en
 cada operación.
+
+Las reglas de visibilidad de edición de la interfaz están separadas en
+`js/permissions.js`. Los permisos reales se validan en cada operación de
+la API; el frontend solo controla qué acciones presenta.

@@ -1,0 +1,228 @@
+/* Estilos del componente ranking drawer. */
+
+/* === SECCIÓN 4: CAJÓN LATERAL DERECHO DEL RANKING TOP 100 === */
+.ranking-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: rgba(10, 14, 23, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.ranking-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  width: min(28rem, 100vw);
+  flex-direction: column;
+  border-left: 1px solid var(--outline-variant);
+  background-color: var(--surface-container);
+  box-shadow: var(--shadow-lg);
+}
+
+.ranking-drawer-header {
+  display: flex;
+  height: var(--header-height);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--outline-variant);
+  background: linear-gradient(110deg, rgba(251, 191, 36, 0.07), transparent 55%), var(--obsidian);
+}
+
+.ranking-drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ranking-drawer-title-group h2 {
+  margin: 0;
+  color: var(--on-surface);
+  font-size: 16px;
+}
+
+.ranking-drawer-title-group p {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 12px;
+}
+
+.ranking-drawer-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--outline-variant);
+  background-color: var(--obsidian);
+}
+
+.ranking-drawer-tab {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.025);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-state), color var(--transition-state), background-color var(--transition-state);
+}
+
+.ranking-drawer-tab.is-active {
+  border-color: rgba(20, 184, 166, 0.35);
+  background-color: var(--turquoise-container);
+  color: var(--on-turquoise-container);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.08);
+}
+
+.ranking-drawer-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.45rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.85rem 1rem;
+}
+
+.ranking-drawer-list::-webkit-scrollbar {
+  display: none;
+}
+
+.ranking-drawer-row {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(168, 171, 183, 0.09);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.025), transparent 70%), var(--surface-container-high);
+  text-decoration: none;
+  transition: border-color var(--transition-state), background-color var(--transition-state), transform var(--transition-state);
+}
+
+.ranking-drawer-row:hover {
+  transform: translateX(-2px);
+  border-color: rgba(20, 184, 166, 0.45);
+  background-color: var(--surface-variant);
+}
+
+.ranking-drawer-row:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+.ranking-drawer-row:has(.ranking-drawer-pos.is-first) {
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+.ranking-drawer-row:has(.ranking-drawer-pos.is-second) {
+  border-color: rgba(203, 213, 225, 0.17);
+}
+
+.ranking-drawer-row:has(.ranking-drawer-pos.is-third) {
+  border-color: rgba(205, 127, 80, 0.2);
+}
+
+.ranking-drawer-left {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ranking-drawer-pos {
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background-color: rgba(10, 14, 23, 0.55);
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ranking-drawer-pos.is-first {
+  border-color: rgba(251, 191, 36, 0.38);
+  background-color: rgba(64, 45, 0, 0.58);
+  color: var(--gold);
+}
+.ranking-drawer-pos.is-second {
+  border-color: rgba(203, 213, 225, 0.3);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #d5deeb;
+}
+.ranking-drawer-pos.is-third {
+  border-color: rgba(205, 127, 80, 0.3);
+  background-color: rgba(124, 67, 36, 0.24);
+  color: #e0a77e;
+}
+
+.ranking-drawer-info {
+  min-width: 0;
+}
+
+.ranking-drawer-info strong {
+  display: block;
+  overflow: hidden;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-drawer-info span {
+  color: var(--on-surface-variant);
+  font-size: 11px;
+}
+
+.ranking-drawer-metrics {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ranking-drawer-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  color: var(--gold);
+}
+
+.ranking-drawer-views {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  color: var(--on-surface-variant);
+}
+
+.ranking-drawer-views .icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0.75;
+}

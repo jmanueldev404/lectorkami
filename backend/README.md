@@ -65,6 +65,11 @@ separacion evita que las rutas acumulen consultas y reglas de negocio.
 - **`service.py`**: reglas de negocio y operaciones con la base de datos.
 - **`app/models/`**: tablas y relaciones de SQLAlchemy.
 
+Las operaciones S3 reutilizables viven en `app/shared/storage_assets.py`; los
+módulos las ejecutan en un hilo de trabajo para no bloquear el ciclo asíncrono.
+Las reglas de acceso de equipos están en `app/modules/scans/permissions.py` y
+los conteos de consultas paginadas usan `app/shared/query.py`.
+
 Cuando agregues un modulo, copia este patron de un modulo existente. Despues
 registra su router en `app/api/v1.py`. Si agregas un modelo, incluyelo tambien
 en `app/models/__init__.py` para que la aplicacion pueda acceder a sus tablas.
@@ -86,16 +91,16 @@ Abre una terminal en esta carpeta (`backend/`).
    python -m pip install -r requirements.txt
    ```
 
-3. Si aun no tienes `backend/.env.local`, copia la plantilla:
+3. Si aún no tienes `backend/.env.local`, copia la plantilla y edítala con los
+   valores de tu entorno:
 
    ```bash
    cp .env.example .env.local
    ```
 
-   Edita `.env.local` con tus propios valores. Necesitas configurar PostgreSQL,
-   Redis y un servicio de almacenamiento compatible con S3. Reemplaza todos
-   los valores `USER`, `PASSWORD`, `DB_NAME` y `replace_*`; la plantilla no
-   contiene credenciales reales. No compartas ni subas `.env.local`.
+   Necesitas PostgreSQL, Redis y almacenamiento compatible con S3. La plantilla
+   contiene valores de ejemplo, no credenciales reales. No compartas ni subas
+   `.env.local`.
 
    Para habilitar la recuperación de contraseña por correo, configura además
    `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` y

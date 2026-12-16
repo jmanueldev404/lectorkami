@@ -10,18 +10,70 @@ from sqlalchemy.sql import Select
 
 from app.core.logging import get_logger
 from app.core.redis import get_redis
+from app.models.chapters import Chapter
 from app.models.community import WorkRating
 from app.models.works import Work, WorkGenre
 from app.modules.home.schemas import (
     FeaturedWorkCategory,
     FeaturedWorkRead,
     HomeFeedResponse,
+    RecentChapterRead,
+    RecentWorkRead,
 )
 from app.modules.works.service import _to_summary, get_latest_chapter_numbers
 from app.shared.serializers import build_storage_url
 
 logger = get_logger(__name__)
 HOME_FEED_CACHE_TTL_SECONDS = 60
+
+
+async def _get_recent_chapters(
+    db: AsyncSession,
+    work_ids: list[int],
+) -> dict[int, list[RecentChapterRead]]:
+    if not work_ids:
+        return {}
+
+    ranked_chapters = (
+        select(
+            Chapter.work_id.label("work_id"),
+            Chapter.id.label("id"),
+            Chapter.chapter_number.label("chapter_number"),
+            Chapter.title.label("title"),
+            Chapter.published_at.label("published_at"),
+            func.row_number()
+            .over(
+                partition_by=Chapter.work_id,
+                order_by=(Chapter.published_at.desc(), Chapter.id.desc()),
+            )
+            .label("chapter_rank"),
+        )
+        .where(Chapter.work_id.in_(work_ids), Chapter.is_published.is_(True))
+        .subquery()
+    )
+    rows = await db.execute(
+        select(
+            ranked_chapters.c.work_id,
+            ranked_chapters.c.id,
+            ranked_chapters.c.chapter_number,
+            ranked_chapters.c.title,
+            ranked_chapters.c.published_at,
+        )
+        .where(ranked_chapters.c.chapter_rank <= 3)
+        .order_by(ranked_chapters.c.work_id, ranked_chapters.c.chapter_rank)
+    )
+
+    result: dict[int, list[RecentChapterRead]] = {}
+    for work_id, chapter_id, number, title, published_at in rows.all():
+        result.setdefault(work_id, []).append(
+            RecentChapterRead(
+                id=chapter_id,
+                chapter_number=number,
+                title=title,
+                published_at=published_at,
+            )
+        )
+    return result
 
 
 # Gestiona la operación correspondiente del módulo de inicio.
@@ -47,7 +99,7 @@ async def get_home_feed(
     db: AsyncSession,
     *,
     include_nsfw: bool = False,
-    limit: int = 12,
+    limit: int = 16,
 ) -> HomeFeedResponse:
     cache_key = f"home:feed:nsfw:{int(include_nsfw)}:limit:{limit}"
     try:
@@ -67,12 +119,12 @@ async def get_home_feed(
         base_works.where(Work.latest_chapter_at.is_not(None))
         .options(eager_load)
         .order_by(Work.latest_chapter_at.desc().nullslast(), Work.id.desc())
-        .limit(min(limit, 12))
+        .limit(min(limit, 16))
     )
     popular_stmt = (
         base_works.options(eager_load)
         .order_by(Work.views_count.desc(), Work.id.desc())
-        .limit(limit)
+        .limit(min(limit, 12))
     )
 
     # Ordena esta sección por las valoraciones actualizadas en los últimos 90 días, no por los totales históricos.
@@ -130,6 +182,7 @@ async def get_home_feed(
         *[w.id for w in popular_works],
     ]
     latest_numbers = await get_latest_chapter_numbers(db, all_work_ids)
+    recent_chapters = await _get_recent_chapters(db, [work.id for work in latest_works])
 
     response = HomeFeedResponse(
         featured_works=[
@@ -137,7 +190,10 @@ async def get_home_feed(
             for category, w in featured_raw
         ],
         latest_works=[
-            _to_summary(w, latest_chapter_number=latest_numbers.get(w.id))
+            RecentWorkRead(
+                **_to_summary(w, latest_chapter_number=latest_numbers.get(w.id)).model_dump(),
+                recent_chapters=recent_chapters.get(w.id, []),
+            )
             for w in latest_works
         ],
         popular_works=[

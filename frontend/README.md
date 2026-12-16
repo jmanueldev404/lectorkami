@@ -37,47 +37,51 @@ Cada archivo sigue un formato uniforme con cabecera descriptiva y secciones nume
 
 ### Estilos CSS (`css/`)
 
-- `css/base/variables-y-paleta.css`: tokens globales de color, tipografía, medidas, radios y sombras.
-- `css/base/reinicio-e-iconos.css`: normalización base del navegador e iconos SVG por máscara CSS.
-- `css/base/animaciones-y-esqueletos.css`: animaciones y esqueletos de carga para tarjetas y ranking.
-- `css/estructura/marco-menu-y-cabecera.css`: barra lateral colapsable/móvil, cabecera fija y contenedor principal.
-- `css/estructura/menu-cuenta-y-notificaciones.css`: menús desplegables de cuenta y notificaciones con pestañas.
-- `css/estructura/pie-de-pagina.css`: pie de página global compartido.
-- `css/componentes/botones-y-campos.css`: botones, encabezados de página, campos y mensajes de estado.
-- `css/componentes/tarjetas-de-obras.css`: tarjeta reutilizable de obra y cuadrícula del catálogo.
-- `css/componentes/formularios-autenticacion.css`: tarjetas y campos de acceso, registro y recuperación.
-- `css/paginas/pagina-inicio.css`: carrusel hero, actualizaciones recientes y ranking lateral.
-- `css/paginas/pagina-catalogo-y-scans.css`: barra de filtros del catálogo y vistas de equipos scan.
-- `css/paginas/pagina-detalle-obra.css`: portada difuminada, ficha técnica y lista de capítulos.
-- `css/paginas/pagina-lector.css`: controles del lector, modos de visualización y páginas.
-- `css/paginas/pagina-perfil.css`: portada panorámica, avatar y editor de perfil.
-- `css/paginas/pagina-novedades.css`: tarjetas resumen, navegación fija e historial de versiones.
+- `css/base/variables-and-palette.css`: tokens globales de color, tipografía, medidas, radios y sombras.
+- `css/base/reset-and-icons.css`: normalización base del navegador e iconos SVG por máscara CSS.
+- `css/base/animations-and-skeletons.css`: animaciones y esqueletos de carga para tarjetas y ranking.
+- `css/layout/app-shell-and-header.css`: barra lateral colapsable/móvil, cabecera fija y contenedor principal.
+- `css/layout/account-and-notifications-menu.css`: punto de entrada y estilos móviles compartidos para los menús.
+- `css/layout/notifications-menu.css`: panel de notificaciones y sus acciones.
+- `css/layout/account-menu.css`: menú desplegable de cuenta.
+- `css/layout/ranking-drawer.css`: cajón lateral de clasificación.
+- `css/layout/footer.css`: pie de página global compartido.
+- `css/components/buttons-and-fields.css`: botones, encabezados de página, campos y mensajes de estado.
+- `css/components/work-cards.css`: tarjeta reutilizable de obra y cuadrícula del catálogo.
+- `css/components/auth-forms.css`: tarjetas y campos de acceso, registro y recuperación.
+- `css/pages/home-page.css`: carrusel hero, actualizaciones recientes y ranking lateral.
+- `css/pages/catalog-and-scans-page.css`: barra de filtros del catálogo y vistas de equipos scan.
+- `css/pages/work-detail-page.css`: portada difuminada, ficha técnica y lista de capítulos.
+- `css/pages/reader-page.css`: controles del lector, modos de visualización y páginas.
+- `css/pages/profile-page.css`: portada panorámica, avatar y editor de perfil.
+- `css/pages/updates-page.css`: tarjetas resumen, navegación fija e historial de versiones.
 
 ### Lógica JavaScript (`js/`)
 
-- `js/config.js`: URL base de la API y claves de almacenamiento local.
-- `js/almacenamiento/sesion-local.js`: lectura y limpieza de tokens, usuario en sesión y preferencia del lector.
-- `js/servicios-api/cliente-http.js`: cliente `fetch` con timeout, manejo de errores y renovación automática de tokens JWT.
-- `js/servicios-api/api-autenticacion.js`: login, registro, cierre de sesión, cuenta actual y recuperación.
-- `js/servicios-api/api-inicio.js`: feed completo de portada (`GET /home/feed`).
-- `js/servicios-api/api-obras.js`: búsqueda de catálogo, géneros y detalle de obra.
-- `js/servicios-api/api-capitulos.js`: capítulos por obra y páginas de un capítulo.
-- `js/servicios-api/api-lectura.js`: guardado y consulta de progreso de lectura.
-- `js/servicios-api/api-scans.js`: listado y detalle de equipos scanlation.
-- `js/servicios-api/api-ranking.js`: clasificación Top 100 por vistas, valoración y tendencia.
-- `js/servicios-api/api-usuarios.js`: perfil público, actualización de biografía y subida de avatar/portada.
-- `js/servicios-api/api-notificaciones.js`: bandeja, conteo de no leídas, marcar leídas y borrar todo.
-- `js/utilidades/ayuda-html-y-urls.js`: escape XSS, validación segura de URLs y esqueletos de carga.
-- `js/utilidades/mensajes-de-error.js`: mensajes amigables para errores de red o API.
-- `js/utilidades/etiquetas-de-obras.js`: etiquetas legibles para tipo, estado y demografía de obras.
-- `js/utilidades/gestos-carrusel.js`: arrastre con ratón y deslizamiento táctil reutilizable.
-- `js/componentes/marco-aplicacion.js`: monta el menú lateral overlay, cabecera con emblema Torii, cajón de ranking y pie compartidos.
-- `js/componentes/menu-lateral.js`: colapso/expansión superpuesta en escritorio, cajón móvil y enlace activo.
-- `js/componentes/barra-superior-y-busqueda.js`: buscador global y menú desplegable de la cuenta.
-- `js/componentes/menu-notificaciones.js`: campana de notificaciones, pestañas y acciones.
-- `js/componentes/cajon-ranking.js`: cajón lateral derecho del Ranking Top 100 con pestañas de clasificación.
-- `js/componentes/reloj-colombia.js`: reloj en tiempo real (`America/Bogota`).
-- `js/componentes/tarjeta-de-obra.js`: plantilla HTML de cada tarjeta de obra.
-- `js/componentes/carrusel-destacados.js`: carrusel hero de obras destacadas.
-- `js/componentes/alternador-contrasena.js`: mostrar/ocultar contraseña en formularios.
-- `js/paginas/controlador-*.js`: un controlador dedicado por cada página HTML.
+- `js/config.js`: URL base de la API, claves de almacenamiento y enlaces provisionales de comunidad.
+  Sustituye los destinos de Discord, Instagram, TikTok y correo en `communityLinks` cuando tengas los enlaces definitivos.
+- `js/storage/session-store.js`: lectura y limpieza de tokens, usuario en sesión y preferencia del lector.
+- `js/api/http-client.js`: cliente `fetch` con timeout, manejo de errores y renovación automática de tokens JWT.
+- `js/api/auth-api.js`: login, registro, cierre de sesión, cuenta actual y recuperación.
+- `js/api/home-api.js`: feed completo de portada (`GET /home/feed`).
+- `js/api/works-api.js`: búsqueda de catálogo, géneros y detalle de obra.
+- `js/api/chapters-api.js`: capítulos por obra y páginas de un capítulo.
+- `js/api/reading-api.js`: guardado y consulta de progreso de lectura.
+- `js/api/scans-api.js`: listado y detalle de equipos scanlation.
+- `js/api/ranking-api.js`: clasificación Top 100 por vistas, valoración y tendencia.
+- `js/api/users-api.js`: perfil público, actualización de biografía y subida de avatar/portada.
+- `js/api/notifications-api.js`: bandeja, conteo de no leídas, marcar y eliminar avisos individuales o toda la bandeja.
+- `js/utils/html-url-helpers.js`: escape XSS, validación segura de URLs y esqueletos de carga.
+- `js/utils/error-messages.js`: mensajes amigables para errores de red o API.
+- `js/utils/work-labels.js`: etiquetas legibles para tipo, estado y demografía de obras.
+- `js/utils/carousel-gestures.js`: arrastre con ratón y deslizamiento táctil reutilizable.
+- `js/components/app-shell.js`: monta el menú lateral overlay, cabecera con emblema Torii, cajón de ranking y pie compartidos.
+- `js/components/sidebar.js`: colapso/expansión superpuesta en escritorio, cajón móvil y enlace activo.
+- `js/components/topbar-search.js`: buscador global y menú desplegable de la cuenta.
+- `js/components/notifications-menu.js`: campana de notificaciones, pestañas y acciones.
+- `js/components/ranking-drawer.js`: cajón lateral derecho del Ranking Top 100 con pestañas de clasificación.
+- `js/components/colombia-clock.js`: reloj en tiempo real (`America/Bogota`).
+- `js/components/work-card.js`: plantilla HTML de cada tarjeta de obra.
+- `js/components/featured-carousel.js`: carrusel hero de obras destacadas.
+- `js/components/password-toggle.js`: mostrar/ocultar contraseña en formularios.
+- `js/pages/*-controller.js`: un controlador dedicado por cada página HTML.

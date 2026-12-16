@@ -13,6 +13,7 @@ from app.core.database import AsyncSessionLocal, engine
 from app.core.exceptions import AppException
 from app.core.logging import get_logger, setup_logging
 from app.core.redis import check_redis_health, close_redis, init_redis
+from app.core.version import VERSION
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.middleware.request_id import RequestIdMiddleware
 
@@ -38,7 +39,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="LectorKami",
     description="API para la plataforma LectorKami",
-    version="0.1.1",
+    version=VERSION,
     docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
@@ -63,7 +64,7 @@ async def app_exception_handler(request: Request, exc: AppException) -> JSONResp
 def read_root():
     return {"message": "LectorKami API is running.",
             "status": "ok",
-            "version": "0.1.1",
+            "version": VERSION,
             "description": "API de la plataforma LectorKami"
             }
 

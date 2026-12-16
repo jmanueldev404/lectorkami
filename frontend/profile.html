@@ -15,13 +15,13 @@
     />
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y PERFIL === -->
-    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
-    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
-    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
-    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
-    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
-    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
-    <link rel="stylesheet" href="./css/paginas/pagina-perfil.css" />
+    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/footer.css" />
+    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="./css/pages/profile-page.css" />
   </head>
   <body>
     <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
@@ -36,29 +36,78 @@
         <main class="app-content interior-page profile-content-shell">
           <div class="page-container profile-container profile-page">
             <section class="profile-card" aria-label="Tu perfil de LectorKami">
-              <section id="profileBanner" class="profile-banner" aria-label="Portada e identidad del perfil">
-                <div class="profile-banner-identity">
-                  <div id="profileAvatar" class="profile-avatar-large" aria-hidden="true"></div>
-                  <p class="profile-eyebrow">PERFIL DE LECTOR</p>
-                  <h1 id="profileUsername">Cargando perfil...</h1>
-                  <span id="profileVerified" class="profile-verified" hidden>
-                    <span class="icon icon--verified" aria-hidden="true"></span>
-                    <span>Cuenta verificada</span>
-                  </span>
-                  <span id="profileMemberSince" class="profile-member-since"></span>
-                  <p id="profileEmail" class="profile-email"></p>
-                  <p id="profileBioPreview" class="profile-bio-preview">Aún no has agregado una presentación.</p>
+              <section class="profile-hero" aria-label="Portada e identidad del perfil">
+                <div id="profileBanner" class="profile-banner">
+                  <div class="profile-hero-content">
+                    <div class="profile-hero-heading">
+                      <div class="profile-banner-identity">
+                        <div id="profileAvatar" class="profile-avatar-large" aria-hidden="true"></div>
+                        <div class="profile-identity-copy">
+                          <p class="profile-eyebrow">PERFIL DE LECTOR</p>
+                          <h1 id="profileUsername">Cargando perfil...</h1>
+                          <span id="profileVerified" class="profile-verified" hidden>
+                            <span class="icon icon--verified" aria-hidden="true"></span>
+                            <span>Cuenta verificada</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <button id="profileEditToggle" class="btn-outline-accent profile-edit-toggle" type="button" aria-controls="profileEditor" aria-expanded="false" hidden>
+                    <svg class="profile-edit-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                      <path d="m14 5 5 5M4 20l4.2-.9L19.2 8.1a2.12 2.12 0 0 0-3-3L5.2 16.1 4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Editar perfil
+                  </button>
                 </div>
               </section>
 
-              <div class="profile-content-grid">
-                <div id="profileEditor" class="profile-editor-panel" hidden>
+              <section class="profile-information-layout" aria-label="Información del lector">
+                <article class="profile-info-panel profile-about-panel" aria-labelledby="profileAboutTitle">
+                  <header class="profile-info-heading">
+                    <span class="icon icon--updates" aria-hidden="true"></span>
+                    <div>
+                      <p class="profile-section-kicker">PRESENTACIÓN</p>
+                      <h2 id="profileAboutTitle">Sobre este lector</h2>
+                    </div>
+                  </header>
+                  <p id="profileBioPreview" class="profile-bio-preview">Aún no has agregado una presentación.</p>
+                </article>
+
+                <aside class="profile-info-panel profile-details-panel" aria-labelledby="profileDetailsTitle">
+                  <header class="profile-info-heading">
+                    <span class="icon icon--catalog" aria-hidden="true"></span>
+                    <div>
+                      <p class="profile-section-kicker">CUENTA</p>
+                      <h2 id="profileDetailsTitle">Datos del perfil</h2>
+                    </div>
+                  </header>
+                  <dl class="profile-details-list">
+                    <div class="profile-detail-row">
+                      <dt>Miembro desde</dt>
+                      <dd id="profileMemberSince"></dd>
+                    </div>
+                    <div class="profile-detail-row" id="profileEmailRow" hidden>
+                      <dt>Correo</dt>
+                      <dd id="profileEmail"></dd>
+                    </div>
+                    <div id="profileUuidRow" class="profile-detail-row" hidden>
+                      <dt>ID de lector</dt>
+                      <dd id="profileUuid" class="profile-uuid" hidden></dd>
+                    </div>
+                  </dl>
+                </aside>
+              </section>
+
+              <dialog id="profileEditorModal" class="profile-editor-modal" aria-labelledby="profileEditorTitle">
+                <div id="profileEditor" class="profile-editor-panel">
                   <div class="profile-editor-heading">
                     <div>
                       <p class="profile-section-kicker">Personaliza tu espacio</p>
-                      <h2>Editar perfil</h2>
+                      <h2 id="profileEditorTitle">Editar perfil</h2>
                       <p>Actualiza las imágenes y la presentación que ven los demás lectores.</p>
                     </div>
+                    <button id="profileEditClose" class="profile-modal-close" type="button" aria-label="Cerrar editor">×</button>
                   </div>
 
                   <section class="profile-editor-section" aria-labelledby="profileImagesTitle">
@@ -136,9 +185,10 @@
                     </div>
                   </form>
                 </div>
-              </div>
+                <p id="profileMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
+              </dialog>
 
-              <p id="profileMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
+              <p id="profileLoadMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
             </section>
           </div>
         </main>
@@ -148,6 +198,6 @@
     </div>
 
     <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
-    <script type="module" src="./js/paginas/controlador-perfil.js"></script>
+    <script type="module" src="./js/pages/profile-controller.js"></script>
   </body>
 </html>

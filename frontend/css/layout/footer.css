@@ -1,0 +1,111 @@
+/* ==========================================================================
+   ARCHIVO: footer.css
+   QUÉ HACE: Reúne navegación, comunidad, redes sociales y datos de contacto
+             en el pie compartido del sitio.
+   SECCIONES:
+     1. Contenedor del pie y grilla de enlaces
+   ========================================================================== */
+
+/* === SECCIÓN 1: CONTENEDOR Y ENLACES DEL PIE === */
+.app-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--outline-variant);
+  background-color: var(--obsidian);
+}
+
+.app-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(120px, 0.7fr) minmax(220px, 1fr);
+  max-width: var(--content-max-width);
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+}
+
+.app-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.app-footer-wordmark {
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.app-footer-wordmark span {
+  color: var(--turquoise);
+}
+
+.app-footer-brand p {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.app-footer-links,
+.app-footer-community {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.app-footer-links strong,
+.app-footer-community > strong {
+  margin-bottom: 0.25rem;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 13px;
+}
+
+.app-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app-footer-links a,
+.app-footer-community a {
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color var(--transition-state);
+}
+
+.app-footer-links a:hover,
+.app-footer-community a:hover {
+  color: var(--turquoise);
+}
+
+.app-footer-community a span {
+  margin-left: 0.35rem;
+  color: var(--turquoise);
+  font-size: 11px;
+}
+
+.app-footer-bottom {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .app-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .app-footer-brand {
+    grid-column: 1 / -1;
+  }
+}

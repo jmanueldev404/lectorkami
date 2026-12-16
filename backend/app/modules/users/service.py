@@ -3,13 +3,12 @@ import anyio
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
 from app.core.exceptions import NotFoundException
 from app.core.logging import get_logger
-from app.core.storage import get_storage_client
 from app.models.auth import User
 from app.modules.users.schemas import PublicUserProfileRead, UserProfileUpdateRequest
 from app.shared.serializers import build_storage_url
+from app.shared.storage_assets import delete_storage_object, upload_storage_object
 from app.utils.files import build_asset_key, validate_image_upload
 
 logger = get_logger(__name__)
@@ -27,23 +26,6 @@ def _to_public_profile(user: User) -> PublicUserProfileRead:
         is_verified=user.is_verified,
         created_at=user.created_at,
     )
-
-
-# Gestiona la operación correspondiente del módulo de usuarios.
-def _upload_asset_sync(object_key: str, data: bytes, content_type: str) -> None:
-    client = get_storage_client()
-    client.put_object(
-        Bucket=settings.STORAGE_CONTAINER,
-        Key=object_key,
-        Body=data,
-        ContentType=content_type,
-    )
-
-
-def _delete_asset_sync(object_key: str) -> None:
-    if object_key.startswith(("http://", "https://")):
-        return
-    get_storage_client().delete_object(Bucket=settings.STORAGE_CONTAINER, Key=object_key)
 
 
 # Obtiene el registro solicitado.
@@ -86,7 +68,7 @@ async def upload_user_asset(
     old_key = user.avatar_url if asset_type == "avatar" else user.banner_url
 
     await anyio.to_thread.run_sync(
-        _upload_asset_sync,
+        upload_storage_object,
         object_key,
         content,
         content_type or "application/octet-stream",
@@ -102,14 +84,14 @@ async def upload_user_asset(
     except Exception:
         await db.rollback()
         try:
-            await anyio.to_thread.run_sync(_delete_asset_sync, object_key)
+            await anyio.to_thread.run_sync(delete_storage_object, object_key)
         except Exception:
             logger.exception("No se pudo limpiar el asset recién subido %s tras fallo de BD", object_key)
         raise
 
     if old_key and old_key != object_key:
         try:
-            await anyio.to_thread.run_sync(_delete_asset_sync, old_key)
+            await anyio.to_thread.run_sync(delete_storage_object, old_key)
         except Exception:
             logger.exception("No se pudo limpiar el asset anterior del usuario %s", user.id)
 

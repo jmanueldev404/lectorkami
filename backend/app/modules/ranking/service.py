@@ -14,6 +14,7 @@ from app.models.works import Work, WorkGenre
 from app.modules.ranking.schemas import DailyStatRead, RankingEntryRead, RankingMetric, RankingPeriod
 from app.modules.works.service import _to_summary, get_latest_chapter_numbers
 from app.shared.pagination import PaginatedResponse
+from app.shared.query import count_statement_rows
 
 logger = get_logger(__name__)
 RANKING_CACHE_TTL_SECONDS = 60
@@ -76,9 +77,7 @@ async def get_work_ranking(
         if not include_nsfw:
             base_stmt = base_stmt.where(Work.is_nsfw.is_(False))
 
-        total = int(
-            (await db.scalar(select(func.count()).select_from(base_stmt.subquery()))) or 0
-        )
+        total = await count_statement_rows(db, base_stmt)
 
         order_col = (
             (func.coalesce(agg_subq.c.p_views, 0) + func.coalesce(agg_subq.c.p_bookmarks, 0) * 5).desc()
@@ -112,9 +111,7 @@ async def get_work_ranking(
         if not include_nsfw:
             base_query = base_query.where(Work.is_nsfw.is_(False))
 
-        total = int(
-            (await db.scalar(select(func.count()).select_from(base_query.subquery()))) or 0
-        )
+        total = await count_statement_rows(db, base_query)
 
         if metric == "rating":
             order_clauses = [Work.rating_avg.desc(), Work.rating_count.desc(), Work.id.desc()]

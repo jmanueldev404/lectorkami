@@ -101,3 +101,22 @@ async def delete_all_notifications(
     )
     await db.commit()
     return DeleteNotificationsResponse(deleted_count=max(result.rowcount or 0, 0))
+
+
+# Elimina una notificación de la bandeja de su propietario.
+async def delete_notification(
+    db: AsyncSession,
+    user_id: int,
+    notification_id: int,
+) -> DeleteNotificationsResponse:
+    result = await db.execute(
+        delete(Notification).where(
+            Notification.id == notification_id,
+            Notification.user_id == user_id,
+        )
+    )
+    if not result.rowcount:
+        raise NotFoundException("Notificación no encontrada")
+
+    await db.commit()
+    return DeleteNotificationsResponse(deleted_count=1)
