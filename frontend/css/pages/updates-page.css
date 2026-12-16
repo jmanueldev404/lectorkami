@@ -1,0 +1,489 @@
+/* ==========================================================================
+   ARCHIVO: updates-page.css
+   QUÉ HACE: Estiliza el hilo de actualizaciones y registro de versiones
+             (updates.html) con la paleta Obsidiana, Turquesa, Rubí y Oro.
+   SECCIONES:
+     1. Tarjetas de resumen superior
+     2. Índice lateral fijo e hilo cronológico
+     3. Acordeones de versión y grupos de cambios
+     4. Ajuste responsivo en móvil
+   ========================================================================== */
+
+/* === SECCIÓN 1: TARJETAS DE RESUMEN === */
+.updates-container {
+  max-width: 1040px;
+}
+
+.updates-page-heading {
+  max-width: 760px;
+  margin-bottom: 1.75rem;
+}
+
+.changelog-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.changelog-stat-card {
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container);
+}
+
+.changelog-stat-card > span {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.changelog-stat-card > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.changelog-stat-card strong {
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 18px;
+}
+
+.changelog-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.changelog-pill.is-current {
+  border-color: transparent;
+  background-color: var(--turquoise-container);
+  color: var(--on-turquoise-container);
+}
+
+.changelog-pill.is-pending {
+  border-color: transparent;
+  background-color: var(--gold-container);
+  color: var(--on-gold-container);
+}
+
+/* === SECCIÓN 2: ÍNDICE LATERAL E HILO === */
+.changelog-history {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 2.25rem;
+}
+
+.changelog-history-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.changelog-history-heading h2 {
+  margin: 0;
+  color: var(--on-surface);
+  font-size: clamp(22px, 2.8vw, 26px);
+}
+
+.changelog-history-order {
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.changelog-history-layout {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+}
+
+.changelog-version-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+  display: grid;
+  max-height: calc(100dvh - var(--header-height) - 2rem);
+  gap: 0.35rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.35rem 0;
+}
+
+.changelog-version-nav-title {
+  margin-bottom: 0.35rem;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.changelog-version-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-md);
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  transition: background-color var(--transition-state), color var(--transition-state);
+}
+
+.changelog-version-nav a:hover,
+.changelog-version-nav a.is-active {
+  background-color: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.changelog-version-nav a > span:last-child {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.changelog-version-nav strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.changelog-version-nav small {
+  color: var(--on-surface-variant);
+  font-size: 11px;
+}
+
+.changelog-nav-marker {
+  display: grid;
+  flex: 0 0 1.65rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.changelog-nav-marker.is-pending {
+  background-color: var(--gold-container);
+  color: var(--on-gold-container);
+}
+
+.changelog-nav-marker .icon {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+/* === SECCIÓN 3: ACORDEONES DE VERSIÓN === */
+.changelog-thread {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  padding-left: 3.35rem;
+}
+
+.changelog-thread::before {
+  position: absolute;
+  top: 1.1rem;
+  bottom: 1.1rem;
+  left: 1.45rem;
+  width: 2px;
+  background-color: var(--outline-variant);
+  content: "";
+}
+
+.changelog-upcoming-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+}
+
+.changelog-upcoming-card::before {
+  position: absolute;
+  top: 1.18rem;
+  left: -2.2rem;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--obsidian);
+  border-radius: 50%;
+  background-color: var(--gold);
+  content: "";
+}
+
+.changelog-upcoming-indicator {
+  display: grid;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background-color: var(--gold-container);
+  color: var(--on-gold-container);
+}
+
+.changelog-upcoming-indicator .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.changelog-upcoming-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.changelog-version-label {
+  color: var(--gold);
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.changelog-upcoming-card p {
+  margin: 0.25rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.changelog-version-list {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.changelog-version {
+  position: relative;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.changelog-version > summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.4rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.changelog-version > summary::-webkit-details-marker {
+  display: none;
+}
+
+.changelog-node-marker {
+  position: absolute;
+  top: 0.15rem;
+  left: -2.9rem;
+  display: grid;
+  width: 1.95rem;
+  height: 1.95rem;
+  place-items: center;
+  border: 3px solid var(--obsidian);
+  border-radius: 50%;
+  background-color: var(--turquoise);
+  color: var(--on-turquoise);
+}
+
+.changelog-node-marker .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.changelog-node-marker .node-current-icon { display: none; }
+.changelog-version.is-current .changelog-node-marker {
+  background-color: var(--gold);
+  color: var(--on-gold);
+}
+.changelog-version.is-current .node-current-icon { display: block; }
+.changelog-version.is-current .node-history-icon { display: none; }
+
+.changelog-release-title {
+  grid-column: 1 / -1;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-weight: 600;
+}
+
+.changelog-release-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+}
+
+.changelog-version-badge {
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--turquoise-container);
+  color: var(--on-turquoise-container);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.changelog-version.is-current .changelog-version-badge {
+  padding-left: 0;
+  background-color: transparent;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.changelog-release-meta time {
+  flex-basis: 100%;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+}
+
+.changelog-release-lead {
+  grid-column: 1 / -1;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.changelog-toggle-label {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--turquoise);
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.changelog-toggle-label .when-open,
+.changelog-version[open] .changelog-toggle-label .when-closed { display: none; }
+.changelog-version[open] .changelog-toggle-label .when-open { display: inline; }
+
+.changelog-version-content {
+  padding: 0.4rem 0 1rem;
+}
+
+.changelog-change-group + .changelog-change-group {
+  margin-top: 1.35rem;
+}
+
+.changelog-change-group.is-new { --change-accent: var(--gold); }
+.changelog-change-group.is-improved { --change-accent: var(--turquoise); }
+.changelog-change-group.is-fixed { --change-accent: var(--ruby); }
+
+.changelog-change-group h3 {
+  margin: 0.65rem 0;
+  color: var(--change-accent, var(--on-surface));
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.changelog-feature-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.changelog-feature-list li {
+  position: relative;
+  padding: 0.15rem 0 0.15rem 0.95rem;
+}
+
+.changelog-feature-list li::before {
+  position: absolute;
+  top: 0.72em;
+  left: 0.1rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--change-accent, var(--gold));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--change-accent, var(--gold)) 42%, transparent);
+  content: "";
+}
+
+.changelog-feature-list strong {
+  color: var(--on-surface);
+}
+
+/* === SECCIÓN 4: AJUSTE RESPONSIVO === */
+@media (max-width: 720px) {
+  .changelog-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .changelog-history-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .changelog-version-nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-container);
+  }
+
+  .changelog-version-nav-title {
+    margin: 0 0.35rem;
+    white-space: nowrap;
+  }
+
+  .changelog-version-nav a {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.55rem;
+    white-space: nowrap;
+  }
+
+  .changelog-thread {
+    padding-left: 2.5rem;
+  }
+
+  .changelog-thread::before {
+    left: 1rem;
+  }
+
+  .changelog-upcoming-card::before {
+    left: -1.78rem;
+  }
+
+  .changelog-node-marker {
+    left: -2.45rem;
+  }
+
+  .changelog-upcoming-card {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}

@@ -13,6 +13,14 @@ from app.shared.dependencies import get_client_ip
 
 logger = get_logger(__name__)
 
+_INCREMENT_WITH_EXPIRY = """
+local count = redis.call('INCR', KEYS[1])
+if count == 1 then
+  redis.call('EXPIRE', KEYS[1], ARGV[1])
+end
+return count
+"""
+
 
 @dataclass(frozen=True, slots=True)
 class RateRule:
@@ -65,9 +73,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         key = f"rl:{rule.bucket}:{client_ip}"
         try:
             redis = await get_redis()
-            count = await redis.incr(key)
-            if count == 1:
-                await redis.expire(key, rule.window_seconds)
+            count = int(await redis.eval(_INCREMENT_WITH_EXPIRY, 1, key, rule.window_seconds))
             if count > rule.limit:
                 ttl = await redis.ttl(key)
                 retry_after = max(int(ttl or rule.window_seconds), 1)

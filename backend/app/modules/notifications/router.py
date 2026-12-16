@@ -13,6 +13,7 @@ from app.modules.notifications.schemas import (
 )
 from app.modules.notifications.service import (
     delete_all_notifications,
+    delete_notification,
     get_unread_count,
     list_notifications,
     mark_all_read,
@@ -67,6 +68,16 @@ async def read_all_notifications(
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
     return await mark_all_read(db, current_user.id)
+
+
+# Elimina un aviso leído de la bandeja del usuario actual.
+@router.delete("/{notification_id}", response_model=DeleteNotificationsResponse)
+async def delete_my_notification(
+    notification_id: int,
+    current_user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    return await delete_notification(db, current_user.id, notification_id)
 
 
 # Elimina el registro indicado.

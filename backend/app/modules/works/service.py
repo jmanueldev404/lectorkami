@@ -8,10 +8,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.config import settings
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException
 from app.core.logging import get_logger
-from app.core.storage import get_storage_client
 from app.models.auth import User
 from app.models.chapters import Chapter
 from app.models.scans import ScanGroup
@@ -25,7 +23,13 @@ from app.modules.works.schemas import (
     WorkUpdateRequest,
 )
 from app.shared.pagination import PaginatedResponse
+from app.shared.query import count_statement_rows
 from app.shared.serializers import build_storage_url
+from app.shared.storage_assets import (
+    delete_storage_object,
+    list_storage_objects,
+    upload_storage_object,
+)
 from app.modules.scans.service import (
     ensure_scan_asset_manager,
     ensure_scan_group_member,
@@ -215,8 +219,7 @@ async def list_works(
             )
         )
 
-    count_query = select(func.count()).select_from(base_query.subquery())
-    total = int((await db.scalar(count_query)) or 0)
+    total = await count_statement_rows(db, base_query)
 
     order_map = {
         "latest": Work.latest_chapter_at.desc().nullslast(),
@@ -350,16 +353,6 @@ async def update_work(
     return _to_detail(refreshed, latest_chapter_number=latest_numbers.get(refreshed.id))
 
 
-# Gestiona la operación correspondiente del módulo de obras.
-def _list_storage_objects(prefix: str, max_keys: int) -> list[dict]:
-    result = get_storage_client().list_objects_v2(
-        Bucket=settings.STORAGE_CONTAINER,
-        Prefix=prefix,
-        MaxKeys=max_keys,
-    )
-    return result.get("Contents", [])
-
-
 # Lista los registros disponibles.
 async def list_storage_assets(
     db: AsyncSession,
@@ -373,7 +366,7 @@ async def list_storage_assets(
     if not clean_prefix.startswith("obra/") or ".." in PurePosixPath(clean_prefix).parts:
         raise BadRequestException("Solo puedes explorar assets dentro de obra/")
 
-    objects = await anyio.to_thread.run_sync(_list_storage_objects, clean_prefix, limit)
+    objects = await anyio.to_thread.run_sync(list_storage_objects, clean_prefix, limit)
     allowed_extensions = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
     results = []
     for item in objects:
@@ -419,21 +412,6 @@ async def list_scan_group_works(
     ]
 
 
-# Gestiona la operación correspondiente del módulo de obras.
-def _upload_work_asset_sync(key: str, content: bytes, content_type: str) -> None:
-    get_storage_client().put_object(
-        Bucket=settings.STORAGE_CONTAINER,
-        Key=key,
-        Body=content,
-        ContentType=content_type,
-    )
-
-
-# Gestiona la operación correspondiente del módulo de obras.
-def _delete_work_asset_sync(key: str) -> None:
-    get_storage_client().delete_object(Bucket=settings.STORAGE_CONTAINER, Key=key)
-
-
 # Carga el recurso indicado.
 async def upload_work_asset(
     db: AsyncSession,
@@ -459,7 +437,7 @@ async def upload_work_asset(
         PurePosixPath("obra") / work.work_type / work.slug / folder / filename
     )
     await anyio.to_thread.run_sync(
-        _upload_work_asset_sync,
+        upload_storage_object,
         object_key,
         content,
         content_type or "application/octet-stream",
@@ -474,14 +452,14 @@ async def upload_work_asset(
         await db.rollback()
         if object_key != old_key:
             try:
-                await anyio.to_thread.run_sync(_delete_work_asset_sync, object_key)
+                await anyio.to_thread.run_sync(delete_storage_object, object_key)
             except Exception:
                 logger.exception("No se pudo limpiar el asset recién subido %s tras fallo de BD", object_key)
         raise
 
     if old_key and old_key != object_key and not old_key.startswith(("http://", "https://")):
         try:
-            await anyio.to_thread.run_sync(_delete_work_asset_sync, old_key)
+            await anyio.to_thread.run_sync(delete_storage_object, old_key)
         except Exception:
             logger.exception("No se pudo limpiar el asset anterior de la obra %s", work_id)
     refreshed = await _load_work(db, work_id)

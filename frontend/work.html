@@ -15,13 +15,13 @@
     />
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y DETALLE DE OBRA === -->
-    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
-    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
-    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
-    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
-    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
-    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
-    <link rel="stylesheet" href="./css/paginas/pagina-detalle-obra.css" />
+    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/footer.css" />
+    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="./css/pages/work-detail-page.css" />
   </head>
   <body>
     <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
@@ -33,23 +33,35 @@
         <header id="appHeaderMount" class="app-header"></header>
 
         <!-- === SECCIÓN: CONTENIDO DE DETALLE Y CAPÍTULOS === -->
-        <main class="app-content interior-page">
-          <div class="page-container">
-            <a class="page-back-link" href="./works.html">← Volver al catálogo</a>
-            <div id="workContent" aria-live="polite">
-              <p class="page-status">Cargando la historia...</p>
+        <main class="app-content interior-page work-detail-page">
+          <div id="workContent" aria-live="polite">
+            <p class="page-status work-loading">Cargando la historia...</p>
+          </div>
+
+          <div id="workDetailLayout" class="work-detail-layout" hidden>
+            <div class="work-detail-main-column">
+              <section id="workSynopsisPanel" class="work-panel" aria-labelledby="workSynopsisTitle"></section>
+
+              <section class="work-panel work-chapters-section" aria-labelledby="chaptersTitle">
+                <div class="work-panel-heading chapter-panel-heading">
+                  <div class="work-panel-title-group">
+                    <span class="icon icon--catalog" aria-hidden="true"></span>
+                    <h2 id="chaptersTitle">Capítulos</h2>
+                    <span id="chapterCount" class="chapter-count-badge">—</span>
+                  </div>
+                  <button id="chapterSortToggle" class="chapter-sort-toggle" type="button" aria-label="Ordenar capítulos más antiguos primero">
+                    <span class="icon icon--chevron-down" aria-hidden="true"></span>
+                    <span>Más recientes</span>
+                  </button>
+                </div>
+                <div id="chapterList" class="chapter-list" aria-live="polite"></div>
+                <button id="loadMoreChapters" class="btn-outline-accent page-more-button" type="button" hidden>
+                  Mostrar más capítulos
+                </button>
+              </section>
             </div>
 
-            <section class="page-section">
-              <div class="section-header">
-                <h2 class="section-title">Capítulos</h2>
-                <span id="chapterCount" class="page-status"></span>
-              </div>
-              <div id="chapterList" class="chapter-list"></div>
-              <button id="loadMoreChapters" class="btn-outline-accent page-more-button" type="button" hidden>
-                Mostrar más capítulos
-              </button>
-            </section>
+            <aside id="workInfoSidebar" class="work-detail-sidebar" aria-label="Estadísticas y ficha de la obra"></aside>
           </div>
         </main>
 
@@ -58,6 +70,6 @@
     </div>
 
     <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
-    <script type="module" src="./js/paginas/controlador-detalle-obra.js"></script>
+    <script type="module" src="./js/pages/work-detail-controller.js"></script>
   </body>
 </html>

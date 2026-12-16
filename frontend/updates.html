@@ -15,13 +15,13 @@
     />
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y NOVEDADES === -->
-    <link rel="stylesheet" href="./css/base/variables-y-paleta.css" />
-    <link rel="stylesheet" href="./css/base/reinicio-e-iconos.css" />
-    <link rel="stylesheet" href="./css/estructura/marco-menu-y-cabecera.css" />
-    <link rel="stylesheet" href="./css/estructura/menu-cuenta-y-notificaciones.css" />
-    <link rel="stylesheet" href="./css/estructura/pie-de-pagina.css" />
-    <link rel="stylesheet" href="./css/componentes/botones-y-campos.css" />
-    <link rel="stylesheet" href="./css/paginas/pagina-novedades.css" />
+    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/footer.css" />
+    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="./css/pages/updates-page.css" />
   </head>
   <body>
     <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
@@ -46,11 +46,11 @@
             <section class="changelog-overview" aria-label="Resumen de versiones">
               <article class="changelog-stat-card">
                 <span>PLATAFORMA WEB</span>
-                <div><strong>0.1.1</strong><small class="changelog-pill is-current">Versión local</small></div>
+                <div><strong id="currentReleaseVersion">0.1.3</strong><small class="changelog-pill is-current">Versión actual</small></div>
               </article>
               <article class="changelog-stat-card">
                 <span>TRAYECTORIA</span>
-                <div><strong>2 versiones</strong><small class="changelog-pill">Desde 2026</small></div>
+                <div><strong id="releaseCount">2 versiones</strong><small id="releaseStartYear" class="changelog-pill">Desde 2026</small></div>
               </article>
               <article class="changelog-stat-card">
                 <span>PRÓXIMA ACTUALIZACIÓN</span>
@@ -68,25 +68,13 @@
               </header>
 
               <div class="changelog-history-layout">
-                <nav class="changelog-version-nav" aria-label="Saltar a una versión">
+                <nav id="changelogVersionNav" class="changelog-version-nav" aria-label="Saltar a una versión">
                   <span class="changelog-version-nav-title">EN ESTE HILO</span>
                   <a href="#upcoming-update">
                     <span class="changelog-nav-marker is-pending" aria-hidden="true">
                       <span class="icon icon--updates" aria-hidden="true"></span>
                     </span>
                     <span><strong>Próxima</strong><small>Por anunciar</small></span>
-                  </a>
-                  <a href="#version-0-1-1" class="is-active" aria-current="location">
-                    <span class="changelog-nav-marker" aria-hidden="true">
-                      <span class="icon icon--rocket" aria-hidden="true"></span>
-                    </span>
-                    <span><strong>v0.1.1</strong><small>Actual</small></span>
-                  </a>
-                  <a href="#version-0-1-0">
-                    <span class="changelog-nav-marker" aria-hidden="true">
-                      <span class="icon icon--check" aria-hidden="true"></span>
-                    </span>
-                    <span><strong>v0.1.0</strong><small>7 dic 2026</small></span>
                   </a>
                 </nav>
 
@@ -102,99 +90,7 @@
                     <span class="changelog-pill is-pending">Por definir</span>
                   </aside>
 
-                  <div class="changelog-version-list" aria-label="Historial de versiones">
-                    <details id="version-0-1-1" class="changelog-version is-current" open>
-                      <summary>
-                        <span class="changelog-node-marker" aria-hidden="true">
-                          <span class="icon icon--rocket node-current-icon" aria-hidden="true"></span>
-                          <span class="icon icon--check node-history-icon" aria-hidden="true"></span>
-                        </span>
-                        <span class="changelog-release-title">Mejoras del estudio, lectura y acceso</span>
-                        <span class="changelog-release-meta">
-                          <span class="changelog-version-badge">v0.1.1</span>
-                          <small class="changelog-pill is-current">ACTUAL</small>
-                          <time datetime="2026-12-09">9 de diciembre de 2026</time>
-                        </span>
-                        <span class="changelog-release-lead">
-                          Una actualización menor que amplía las herramientas de administración y pule el flujo de lectura.
-                        </span>
-                        <span class="changelog-toggle-label">
-                          <span class="when-closed">Ver cambios</span>
-                          <span class="when-open">Ocultar</span>
-                        </span>
-                      </summary>
-
-                      <div class="changelog-version-content">
-                        <section class="changelog-change-group is-new" aria-labelledby="changes-v011-new">
-                          <h3 id="changes-v011-new">Nuevas funciones</h3>
-                          <ul class="changelog-feature-list">
-                            <li><strong>Recuperación de contraseña:</strong> solicita un enlace por correo para recuperar el acceso a tu cuenta.</li>
-                            <li><strong>Kami Studio:</strong> los administradores pueden gestionar equipos, obras, portadas, banners y capítulos desde un mismo espacio.</li>
-                          </ul>
-                        </section>
-                        <section class="changelog-change-group is-improved" aria-labelledby="changes-v011-improved">
-                          <h3 id="changes-v011-improved">Mejoras</h3>
-                          <ul class="changelog-feature-list">
-                            <li><strong>Acceso a la cuenta:</strong> inicia sesión con tu nombre de usuario o correo.</li>
-                            <li><strong>Capítulos:</strong> los equipos pueden incorporar obras, subir páginas y publicar capítulos desde Kami Studio.</li>
-                          </ul>
-                        </section>
-                        <section class="changelog-change-group is-fixed" aria-labelledby="changes-v011-fixed">
-                          <h3 id="changes-v011-fixed">Correcciones</h3>
-                          <ul class="changelog-feature-list">
-                            <li><strong>Registro:</strong> se evita repetir nombres de usuario o correos, incluso si cambian mayúsculas y minúsculas.</li>
-                            <li><strong>Imágenes:</strong> al reemplazar una portada, un banner o una página, se muestra la versión nueva sin acumular copias anteriores.</li>
-                          </ul>
-                        </section>
-                      </div>
-                    </details>
-
-                    <details id="version-0-1-0" class="changelog-version">
-                      <summary>
-                        <span class="changelog-node-marker" aria-hidden="true">
-                          <span class="icon icon--rocket node-current-icon" aria-hidden="true"></span>
-                          <span class="icon icon--check node-history-icon" aria-hidden="true"></span>
-                        </span>
-                        <span class="changelog-release-title">La experiencia base de LectorKami</span>
-                        <span class="changelog-release-meta">
-                          <span class="changelog-version-badge">v0.1.0</span>
-                          <small class="changelog-pill">HISTORIAL</small>
-                          <time datetime="2026-12-07">7 de diciembre de 2026</time>
-                        </span>
-                        <span class="changelog-release-lead">
-                          Catálogo, lectura y herramientas de comunidad reunidos en una plataforma.
-                        </span>
-                        <span class="changelog-toggle-label">
-                          <span class="when-closed">Ver cambios</span>
-                          <span class="when-open">Ocultar</span>
-                        </span>
-                      </summary>
-
-                      <div class="changelog-version-content">
-                        <section class="changelog-change-group is-new" aria-labelledby="changes-new">
-                          <h3 id="changes-new">Nuevas funciones</h3>
-                          <ul class="changelog-feature-list">
-                            <li><strong>Notificaciones:</strong> separa avisos del sistema y actividad, con acciones para marcar como leídos o borrar.</li>
-                            <li><strong>Contraseña:</strong> puedes mostrarla u ocultarla al iniciar sesión o crear una cuenta.</li>
-                          </ul>
-                        </section>
-                        <section class="changelog-change-group is-improved" aria-labelledby="changes-improved">
-                          <h3 id="changes-improved">Mejoras</h3>
-                          <ul class="changelog-feature-list">
-                            <li><strong>Perfil:</strong> reúne avatar, nombre, verificación, antigüedad y presentación en el banner.</li>
-                            <li><strong>Edición del perfil:</strong> organiza los campos y muestra una vista previa de las imágenes.</li>
-                            <li><strong>Navegación:</strong> el estado activo del menú lateral se distingue mejor y el menú móvil muestra su icono.</li>
-                          </ul>
-                        </section>
-                        <section class="changelog-change-group is-fixed" aria-labelledby="changes-fixed">
-                          <h3 id="changes-fixed">Correcciones</h3>
-                          <ul class="changelog-feature-list">
-                            <li><strong>Foto de perfil:</strong> vuelve a mostrarse dentro del banner; si no carga, se conserva el avatar alternativo.</li>
-                          </ul>
-                        </section>
-                      </div>
-                    </details>
-                  </div>
+                  <div id="changelogVersionList" class="changelog-version-list" aria-label="Historial de versiones"></div>
                 </div>
               </div>
             </section>
@@ -206,6 +102,6 @@
     </div>
 
     <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
-    <script type="module" src="./js/paginas/controlador-novedades.js"></script>
+    <script type="module" src="./js/pages/updates-controller.js"></script>
   </body>
 </html>

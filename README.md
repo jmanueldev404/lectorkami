@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VERSI%C3%93N-0.1.1-C9A45C?style=flat-square" alt="Versión 0.1.1">
+  <img src="https://img.shields.io/badge/VERSI%C3%93N-0.1.3-C9A45C?style=flat-square" alt="Versión 0.1.3">
   <img src="https://img.shields.io/badge/ESTADO-EN%20DESARROLLO-D28B48?style=flat-square" alt="En desarrollo">
   <img src="https://img.shields.io/badge/FRONTEND-JAVASCRIPT%20%2B%20CSS-7865A8?style=flat-square" alt="Frontend JavaScript y CSS">
   <img src="https://img.shields.io/badge/API-FASTAPI-438F83?style=flat-square" alt="API FastAPI">
@@ -154,5 +154,5 @@ Para acceder desde otro dispositivo de la red, usa la IP local de tu equipo y ag
   <a href="backend/README.md">Backend</a> ·
   <a href="backend/docs/base-de-datos.md">Base de datos</a> ·
   <a href="kami-studio/README.md">Kami Studio</a> ·
-  <a href="frontend/updates.html">Historial v0.1.1</a>
+  <a href="frontend/updates.html">Historial v0.1.3</a>
 </p>

@@ -8,10 +8,16 @@
 
 // === SECCIÓN 1: CONFIGURACIÓN PRINCIPAL ===
 export const APP_CONFIG = Object.freeze({
-  apiBaseUrl: "http://192.168.1.36:8000/api/v1",
+  apiBaseUrl: "http://192.168.1.38:8000/api/v1",
   tokenStorageKey: "lectorkami_access_token",
   refreshTokenStorageKey: "lectorkami_refresh_token",
   userStorageKey: "lectorkami_session_user",
+  communityLinks: Object.freeze({
+    discord: "https://discord.gg/INVITACION-PENDIENTE",
+    instagram: "https://www.instagram.com/lector_kami_pendiente/",
+    tiktok: "https://www.tiktok.com/@lector_kami_pendiente",
+    email: "contacto@lectorkami.example",
+  }),
   sidebarStorageKey: "lectorkami_sidebar_collapsed",
   readerModeStorageKey: "lectorkami_reader_mode",
 });

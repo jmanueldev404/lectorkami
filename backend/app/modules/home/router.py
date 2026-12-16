@@ -16,6 +16,6 @@ router = APIRouter()
 async def home_feed(
     db: Annotated[AsyncSession, Depends(get_db)],
     include_nsfw: bool = Query(default=False),
-    limit: int = Query(default=12, ge=1, le=30),
+    limit: int = Query(default=16, ge=1, le=30),
 ):
     return await get_home_feed(db, include_nsfw=include_nsfw, limit=limit)

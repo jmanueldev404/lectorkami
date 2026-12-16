@@ -7,10 +7,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.config import settings
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException
 from app.core.logging import get_logger
-from app.core.storage import get_storage_client
 from app.models.chapters import Chapter, ChapterPage
 from app.models.scans import ScanGroup
 from app.models.works import Work
@@ -24,6 +22,7 @@ from app.modules.chapters.schemas import (
 )
 from app.shared.pagination import PaginatedResponse
 from app.shared.serializers import build_storage_url
+from app.shared.storage_assets import delete_storage_object, upload_storage_object
 from app.utils.files import (
     build_chapter_page_key,
     extract_image_dimensions,
@@ -137,28 +136,6 @@ async def ensure_chapter_upload_access(
         if exists is None:
             raise NotFoundException("Capítulo no encontrado")
     await ensure_scan_upload_access(db, scan_group_id, current_user)
-
-
-# Gestiona la operación correspondiente del módulo de capítulos.
-def _upload_bytes_to_s3(object_key: str, content: bytes, content_type: str) -> None:
-    client = get_storage_client()
-    client.put_object(
-        Bucket=settings.STORAGE_CONTAINER,
-        Key=object_key,
-        Body=content,
-        ContentType=content_type,
-    )
-
-
-# Gestiona la operación correspondiente del módulo de capítulos.
-def _delete_object_from_s3(object_key: str) -> None:
-    if object_key.startswith(("http://", "https://")):
-        return
-    client = get_storage_client()
-    client.delete_object(
-        Bucket=settings.STORAGE_CONTAINER,
-        Key=object_key,
-    )
 
 
 # Lista los registros disponibles.
@@ -402,7 +379,7 @@ async def delete_chapter(db: AsyncSession, chapter_id: int, current_user: User) 
     # La limpieza del almacenamiento es secundaria; si falla la eliminación del archivo, no se restaura el capítulo.
     for key in page_keys:
         try:
-            await anyio.to_thread.run_sync(_delete_object_from_s3, key)
+            await anyio.to_thread.run_sync(delete_storage_object, key)
         except Exception:
             pass
 
@@ -444,7 +421,7 @@ async def upload_chapter_pages(
                 category=work.work_type,
             )
             await anyio.to_thread.run_sync(
-                _upload_bytes_to_s3,
+                upload_storage_object,
                 object_key,
                 raw_bytes,
                 content_type or "application/octet-stream",
@@ -474,14 +451,14 @@ async def upload_chapter_pages(
         await db.rollback()
         for key in uploaded_keys:
             try:
-                await anyio.to_thread.run_sync(_delete_object_from_s3, key)
+                await anyio.to_thread.run_sync(delete_storage_object, key)
             except Exception:
                 logger.exception("No se pudo limpiar la página %s tras fallo de subida", key)
         raise
 
     for old_key in old_keys_to_delete:
         try:
-            await anyio.to_thread.run_sync(_delete_object_from_s3, old_key)
+            await anyio.to_thread.run_sync(delete_storage_object, old_key)
         except Exception:
             logger.exception("No se pudo limpiar el objeto anterior %s", old_key)
 

@@ -1,0 +1,48 @@
+/* Estilos responsivos compartidos por los menús de cabecera. */
+@import url("./notifications-menu.css");
+@import url("./account-menu.css");
+@import url("./ranking-drawer.css");
+
+/* === SECCIÓN 5: AJUSTE RESPONSIVO === */
+@media (max-width: 640px) {
+  .notification-panel {
+    position: fixed;
+    top: calc(var(--header-height) + 0.5rem);
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height) - 1rem);
+  }
+
+  .notification-panel-header {
+    padding-inline: 0.8rem;
+  }
+
+  .notification-panel-actions {
+    gap: 0.1rem;
+  }
+
+  .notification-panel-actions button {
+    font-size: 10px;
+  }
+
+  .notification-item {
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+  }
+
+  .notification-item-main {
+    gap: 0.5rem;
+  }
+
+  .notification-item-actions {
+    gap: 0.2rem;
+  }
+
+  .notification-mark-read,
+  .notification-delete-one {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+}
