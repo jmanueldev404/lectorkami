@@ -418,7 +418,7 @@
   gap: 1rem;
   padding: 0 1.25rem;
   border-bottom: 1px solid var(--outline-variant);
-  background-color: var(--obsidian);
+  background: linear-gradient(110deg, rgba(251, 191, 36, 0.07), transparent 55%), var(--obsidian);
 }
 
 .ranking-drawer-title-group {
@@ -450,10 +450,10 @@
 }
 
 .ranking-drawer-tab {
-  height: 32px;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-container);
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.025);
   color: var(--on-surface-variant);
   font-family: var(--font-label);
   font-size: 12px;
@@ -463,9 +463,10 @@
 }
 
 .ranking-drawer-tab.is-active {
-  border-color: var(--turquoise);
+  border-color: rgba(20, 184, 166, 0.35);
   background-color: var(--turquoise-container);
   color: var(--on-turquoise-container);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.08);
 }
 
 .ranking-drawer-list {
@@ -474,24 +475,51 @@
   flex-direction: column;
   gap: 0.45rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   padding: 0.85rem 1rem;
+}
+
+.ranking-drawer-list::-webkit-scrollbar {
+  display: none;
 }
 
 .ranking-drawer-row {
   display: flex;
+  min-height: 68px;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-container-high);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(168, 171, 183, 0.09);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.025), transparent 70%), var(--surface-container-high);
   text-decoration: none;
-  transition: border-color var(--transition-state);
+  transition: border-color var(--transition-state), background-color var(--transition-state), transform var(--transition-state);
 }
 
 .ranking-drawer-row:hover {
-  border-color: var(--turquoise);
+  transform: translateX(-2px);
+  border-color: rgba(20, 184, 166, 0.45);
+  background-color: var(--surface-variant);
+}
+
+.ranking-drawer-row:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+.ranking-drawer-row:has(.ranking-drawer-pos.is-first) {
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+.ranking-drawer-row:has(.ranking-drawer-pos.is-second) {
+  border-color: rgba(203, 213, 225, 0.17);
+}
+
+.ranking-drawer-row:has(.ranking-drawer-pos.is-third) {
+  border-color: rgba(205, 127, 80, 0.2);
 }
 
 .ranking-drawer-left {
@@ -502,8 +530,14 @@
 }
 
 .ranking-drawer-pos {
-  width: 2.3rem;
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
   flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background-color: rgba(10, 14, 23, 0.55);
   color: var(--on-surface-variant);
   font-family: var(--font-mono);
   font-size: 13px;
@@ -512,12 +546,20 @@
   text-align: center;
 }
 
-.ranking-drawer-pos.is-first { color: var(--gold); }
-.ranking-drawer-pos.is-second { color: var(--turquoise); }
+.ranking-drawer-pos.is-first {
+  border-color: rgba(251, 191, 36, 0.38);
+  background-color: rgba(64, 45, 0, 0.58);
+  color: var(--gold);
+}
+.ranking-drawer-pos.is-second {
+  border-color: rgba(203, 213, 225, 0.3);
+  background-color: rgba(148, 163, 184, 0.12);
+  color: #d5deeb;
+}
 .ranking-drawer-pos.is-third {
-  border-radius: var(--radius-sm);
-  background-color: var(--violet-container);
-  color: var(--on-violet-container);
+  border-color: rgba(205, 127, 80, 0.3);
+  background-color: rgba(124, 67, 36, 0.24);
+  color: #e0a77e;
 }
 
 .ranking-drawer-info {
@@ -529,7 +571,7 @@
   overflow: hidden;
   color: var(--on-surface);
   font-family: var(--font-headline);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -537,7 +579,7 @@
 
 .ranking-drawer-info span {
   color: var(--on-surface-variant);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .ranking-drawer-metrics {
@@ -558,7 +600,17 @@
 }
 
 .ranking-drawer-views {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
   color: var(--on-surface-variant);
+}
+
+.ranking-drawer-views .icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0.75;
 }
 
 /* === SECCIÓN 5: AJUSTE RESPONSIVO === */

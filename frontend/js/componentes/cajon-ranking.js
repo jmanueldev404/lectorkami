@@ -4,7 +4,7 @@
 //           desde el botón de trofeo en la cabecera de cualquier página.
 // SECCIONES:
 //   1. Construcción HTML del cajón y su fondo oscuro
-//   2. Carga en vivo desde /ranking/works con cambio de métrica
+//   2. Carga del ranking al abrir el panel o cambiar de métrica
 //   3. Eventos de apertura, cierre y teclado (Escape)
 // ============================================================================
 
@@ -73,7 +73,8 @@ export function initRankingDrawer() {
 
   let activeMetric = "views";
   let loadedMetrics = new Map();
-  let isFetching = false;
+  const inFlightMetrics = new Map();
+  let bodyOverflowBeforeOpen = "";
 
   // === SECCIÓN 2: CARGA Y RENDERIZADO DESDE LA API ===
   function formatCompactViews(count) {
@@ -118,7 +119,10 @@ export function initRankingDrawer() {
                 <span class="icon icon--star" style="width: 12px; height: 12px;" aria-hidden="true"></span>
                 <span>${rating}</span>
               </div>
-              <div class="ranking-drawer-views">${escapeHtml(views)}</div>
+              <div class="ranking-drawer-views" aria-label="${escapeHtml(views)} vistas">
+                <span class="icon icon--eye" aria-hidden="true"></span>
+                <span>${escapeHtml(views)}</span>
+              </div>
             </div>
           </a>
         `;
@@ -127,33 +131,42 @@ export function initRankingDrawer() {
   }
 
   async function loadRanking(metric) {
-    if (loadedMetrics.has(metric)) {
-      renderEntries(loadedMetrics.get(metric));
-      return;
+    const cached = loadedMetrics.get(metric);
+
+    if (cached) {
+      renderEntries(cached);
     }
-    if (isFetching) return;
+    if (inFlightMetrics.has(metric)) return inFlightMetrics.get(metric);
 
-    isFetching = true;
-    listEl.innerHTML = createRankingSkeletonHtml(8);
+    if (!cached) listEl.innerHTML = createRankingSkeletonHtml(8);
 
-    try {
-      const response = await fetchRankingWorks({ metric, period: "all", page: 1, pageSize: 100 });
-      const items = response?.items || [];
-      loadedMetrics.set(metric, items);
-      if (activeMetric === metric) renderEntries(items);
-    } catch (error) {
-      if (activeMetric === metric) {
-        listEl.innerHTML = `<p class="page-status is-error">${escapeHtml(getFriendlyErrorMessage(error))}</p>`;
+    const request = (async () => {
+      try {
+        const response = await fetchRankingWorks({ metric, period: "all", page: 1, pageSize: 100 });
+        const items = response?.items || [];
+        loadedMetrics.set(metric, items);
+        if (activeMetric === metric) renderEntries(items);
+      } catch (error) {
+        if (activeMetric === metric && !cached) {
+          listEl.innerHTML = `<p class="page-status is-error">${escapeHtml(getFriendlyErrorMessage(error))}</p>`;
+        }
+      } finally {
+        inFlightMetrics.delete(metric);
       }
-    } finally {
-      isFetching = false;
-    }
+    })();
+    inFlightMetrics.set(metric, request);
+    return request;
   }
 
   // === SECCIÓN 3: APERTURA, CIERRE Y PESTAÑAS ===
   function setOpen(open) {
+    const wasOpen = !drawer.hidden;
     if (open) {
       window.dispatchEvent(new CustomEvent("lectorkami:close-popovers", { detail: "ranking" }));
+      if (!wasOpen) {
+        bodyOverflowBeforeOpen = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+      }
     }
     drawer.hidden = !open;
     backdrop.hidden = !open;
@@ -161,6 +174,8 @@ export function initRankingDrawer() {
     if (open) {
       loadRanking(activeMetric);
       closeBtn.focus();
+    } else if (wasOpen) {
+      document.body.style.overflow = bodyOverflowBeforeOpen;
     }
   }
 

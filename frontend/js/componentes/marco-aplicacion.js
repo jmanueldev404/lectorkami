@@ -12,6 +12,7 @@ import { initColombiaClock } from "./reloj-colombia.js";
 import { initHeader } from "./barra-superior-y-busqueda.js";
 import { initSidebar } from "./menu-lateral.js";
 import { initRankingDrawer } from "./cajon-ranking.js";
+import { CURRENT_RELEASE } from "../datos/versiones.js";
 
 // === SECCIÓN 1: PLANTILLAS DEL MARCO COMPARTIDO ===
 function buildSidebarHtml() {
@@ -33,9 +34,9 @@ function buildSidebarHtml() {
       </div>
 
       <nav id="appSidebar" class="sidebar-nav" aria-label="Navegación principal">
-        <a href="./index.html" class="sidebar-link" title="Santuario">
+        <a href="./index.html" class="sidebar-link" title="Inicio">
           <span class="sidebar-icon icon icon--home" aria-hidden="true"></span>
-          <span class="sidebar-label">Santuario</span>
+          <span class="sidebar-label">Inicio</span>
         </a>
         <a href="./works.html" class="sidebar-link" title="Catálogo">
           <span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span>
@@ -150,10 +151,10 @@ function buildFooterHtml() {
         <span>El santuario de la lectura</span>
       </div>
       <nav class="app-footer-links" aria-label="Enlaces del pie de página">
-        <a href="./index.html">Santuario</a>
+        <a href="./index.html">Inicio</a>
         <a href="./works.html">Catálogo</a>
         <a href="./scans.html">Scanlations</a>
-        <a href="./updates.html">Novedades v0.1.1</a>
+        <a href="./updates.html">Novedades v${CURRENT_RELEASE.version}</a>
       </nav>
     </div>
   `;
