@@ -8,14 +8,14 @@
 
 .notification-unread-badge {
   position: absolute;
-  top: 1px;
-  right: 1px;
+  top: 2px;
+  right: 2px;
   display: inline-flex;
-  min-width: 17px;
-  height: 17px;
+  min-width: 18px;
+  height: 18px;
   align-items: center;
   justify-content: center;
-  padding: 0 4px;
+  padding: 0 3px;
   border-radius: var(--radius-full);
   background-color: var(--ruby);
   color: var(--on-ruby);
@@ -28,99 +28,75 @@
 /* === SECCIÓN 2: PANEL DE NOTIFICACIONES === */
 .notification-panel {
   position: absolute;
-  top: calc(100% + 0.6rem);
+  top: calc(100% + 0.55rem);
   right: 0;
   z-index: 45;
   display: flex;
-  width: min(440px, calc(100vw - 1.5rem));
-  max-height: min(680px, calc(100dvh - var(--header-height) - 1.25rem));
+  width: min(380px, calc(100vw - 1.5rem));
+  max-height: min(650px, calc(100dvh - var(--header-height) - 1.2rem));
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  background: linear-gradient(155deg, var(--surface-container-high), var(--surface-container));
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
 .notification-panel-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.9rem 1rem 0.8rem;
+  padding: 0.9rem 1rem;
   border-bottom: 1px solid var(--outline-variant);
-  background:
-    radial-gradient(ellipse at 0 0, rgba(20, 184, 166, 0.09), transparent 58%),
-    var(--surface-container);
 }
 
 .notification-panel-title {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.6rem;
 }
 
 .notification-panel-icon {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  place-items: center;
-  border: 1px solid rgba(20, 184, 166, 0.24);
-  border-radius: var(--radius-md);
-  background: var(--turquoise-container);
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
   color: var(--turquoise);
-}
-
-.notification-panel-icon .icon {
-  width: 19px;
-  height: 19px;
-}
-
-.notification-panel-eyebrow {
-  margin: 0 0 0.12rem !important;
-  color: var(--turquoise) !important;
-  font-family: var(--font-label);
-  font-size: 9px !important;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.notification-panel-title h2 {
-  font-size: 16px;
 }
 
 .notification-panel-header h2 {
   margin: 0;
   color: var(--on-surface);
-  font-size: 15px;
-}
-
-.notification-panel-header p {
-  margin: 0.2rem 0 0;
-  color: var(--on-surface-variant);
-  font-size: 12px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .notification-panel-actions {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-direction: row;
+  align-items: center;
   gap: 0.2rem;
 }
 
+@media (max-width: 480px) {
+  .notification-panel-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
 .notification-panel-actions button {
-  padding: 0.2rem 0.25rem;
+  padding: 0.25rem 0.35rem;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--turquoise);
+  color: var(--on-surface-variant);
   font: inherit;
   font-size: 11px;
-  font-weight: 600;
-  text-align: right;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--transition-state), color var(--transition-state);
@@ -129,7 +105,7 @@
 .notification-panel-actions button:hover:not(:disabled),
 .notification-panel-actions button:focus-visible {
   outline: none;
-  background: var(--surface-container-high);
+  background-color: transparent;
   color: var(--on-surface);
 }
 
@@ -139,52 +115,63 @@
 
 .notification-panel-actions button.is-destructive:hover:not(:disabled),
 .notification-panel-actions button.is-destructive:focus-visible {
-  background: rgba(64, 0, 13, 0.55);
-  color: #ff8b9e;
+  background-color: transparent;
+  color: var(--ruby);
 }
 
 .notification-panel-actions button:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: default;
 }
 
+/* === SECCIÓN 3: PESTAÑAS === */
 .notification-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-  padding: 0.55rem 0.85rem;
+  gap: 0.75rem;
+  padding: 0 1rem;
   border-bottom: 1px solid var(--outline-variant);
 }
 
 .notification-tabs button {
   display: flex;
-  min-width: 0;
-  min-height: 38px;
+  position: relative;
+  width: 100%;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.5rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  padding: 0 0.1rem;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--on-surface-variant);
   font-family: var(--font-label);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
+  transition: color var(--transition-state);
 }
 
 .notification-tabs button[aria-selected="true"] {
-  border-color: var(--outline-variant);
-  background-color: var(--surface-container);
-  color: var(--turquoise);
+  color: var(--on-surface);
+}
+
+.notification-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background-color: var(--turquoise);
+  content: "";
 }
 
 .notification-tabs button:hover,
 .notification-tabs button:focus-visible {
-  border-color: rgba(20, 184, 166, 0.3);
   outline: none;
-  color: var(--turquoise);
+  color: var(--on-surface);
+  background-color: transparent;
 }
 
 .notification-tabs button span {
@@ -193,44 +180,45 @@
   height: 18px;
   align-items: center;
   justify-content: center;
-  padding: 0 5px;
+  padding: 0 4px;
   border-radius: var(--radius-full);
-  background-color: var(--turquoise-container);
-  color: var(--on-turquoise-container);
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--on-surface);
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 600;
 }
 
+/* === SECCIÓN 4: LISTA DE NOTIFICACIONES === */
 .notification-list {
   display: grid;
   min-height: 0;
-  gap: 0.35rem;
+  gap: 0;
   overflow-y: auto;
-  padding: 0.4rem;
+  padding: 0.2rem 0.85rem;
   overscroll-behavior: contain;
-  scrollbar-color: var(--outline) transparent;
 }
 
 .notification-item {
+  position: relative;
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.7rem;
-  border: 1px solid transparent;
-  border-bottom-color: var(--outline-variant);
-  border-radius: var(--radius-md);
-  background: transparent;
+  gap: 0.6rem;
+  padding: 0.8rem 0.15rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 0;
+  background-color: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   text-decoration: none;
-  transition: background-color var(--transition-state);
+  transition: background-color var(--transition-state), border-color var(--transition-state);
 }
 
 .notification-item:hover {
-  border-color: rgba(168, 171, 183, 0.14);
-  background-color: rgba(22, 31, 48, 0.72);
+  background-color: rgba(255, 255, 255, 0.025);
 }
 
 .notification-item:focus-visible {
@@ -238,6 +226,10 @@
   z-index: 1;
   outline: 2px solid var(--turquoise);
   outline-offset: -2px;
+}
+
+.notification-item.is-unread {
+  background-color: transparent;
 }
 
 .notification-item-main {
@@ -260,118 +252,112 @@
   outline-offset: 2px;
 }
 
-.notification-item.is-unread {
-  border-color: var(--outline-variant);
-  background-color: var(--surface-container);
-  box-shadow: none;
-}
-
 .notification-item-mark {
   display: grid;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
   place-items: center;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-container-high);
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
   color: var(--on-surface-variant);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .notification-item-mark .icon {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .notification-item-copy {
   display: grid;
   min-width: 0;
   flex: 1;
-  gap: 0.2rem;
+  gap: 0.15rem;
 }
 
 .notification-mark-read {
   display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(20, 184, 166, 0.18);
-  border-radius: var(--radius-md);
-  background: rgba(0, 55, 49, 0.28);
-  color: var(--turquoise);
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--on-surface-variant);
   font: inherit;
   cursor: pointer;
-  transition: border-color var(--transition-state), background-color var(--transition-state), color var(--transition-state);
+  transition: color var(--transition-state), background-color var(--transition-state);
 }
 
-.notification-mark-read svg,
-.notification-delete-one svg {
-  width: 15px;
-  height: 15px;
+.notification-mark-read .icon,
+.notification-delete-one .icon {
+  width: 13px;
+  height: 13px;
 }
 
 .notification-mark-read:hover,
 .notification-mark-read:focus-visible {
-  border-color: var(--turquoise);
   outline: none;
-  background: var(--turquoise-container);
-  color: var(--on-turquoise-container);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--turquoise);
 }
 
 .notification-item-actions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.2rem;
 }
 
 .notification-read-label {
-  padding: 0.25rem 0.35rem;
-  border-radius: var(--radius-full);
-  background: var(--surface-container);
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
   color: var(--on-surface-variant);
   font-family: var(--font-label);
   font-size: 9px;
+  letter-spacing: 0.2px;
 }
 
 .notification-delete-one {
   display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
   place-items: center;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: var(--surface-container);
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
   color: var(--on-surface-variant);
   font: inherit;
   cursor: pointer;
-  transition: border-color var(--transition-state), background-color var(--transition-state), color var(--transition-state);
+  transition: color var(--transition-state), background-color var(--transition-state);
 }
 
 .notification-delete-one:hover,
 .notification-delete-one:focus-visible {
-  border-color: rgba(244, 63, 94, 0.3);
   outline: none;
-  background: rgba(64, 0, 13, 0.3);
+  background-color: rgba(244, 63, 94, 0.06);
   color: var(--ruby);
 }
 
 .notification-item-copy strong {
   color: var(--on-surface);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
 }
 
 .notification-item-copy > span {
   color: var(--on-surface-variant);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.45;
 }
 
@@ -379,46 +365,38 @@
   color: var(--on-surface-variant);
   font-family: var(--font-mono);
   font-size: 11px;
+  opacity: 0.8;
 }
 
 .notification-unread-dot {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  margin-top: 0.35rem;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
   border-radius: 50%;
   background-color: var(--turquoise);
 }
 
+/* === SECCIÓN 5: ESTADO VACÍO === */
 .notification-empty-state {
   display: flex;
   min-height: 140px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
   margin: 0;
-  padding: 1.5rem;
+  padding: 1.25rem 1rem;
   color: var(--on-surface-variant);
-  font-size: 13px;
+  font-size: 12.5px;
   text-align: center;
 }
 
 .notification-empty-state .icon {
-  width: 24px;
-  height: 24px;
-  opacity: 0.7;
+  width: 18px;
+  height: 18px;
+  opacity: 0.65;
 }
 
 .notification-empty-state.is-error {
   color: var(--ruby);
-}
-
-.notification-panel-footer {
-  padding: 0.7rem 1rem;
-  border-top: 1px solid var(--outline-variant);
-  background-color: var(--surface-container);
-  color: var(--on-surface-variant);
-  font-size: 11px;
-  text-align: center;
 }

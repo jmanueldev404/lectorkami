@@ -64,6 +64,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
+  overflow-x: hidden;
   padding: 0 0.5rem 1rem;
   border-right: 1px solid var(--outline-variant);
   background-color: var(--surface-container);
@@ -136,13 +137,16 @@
 
 .sidebar-nav {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 0.25rem;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .sidebar-link {
+  position: relative;
   display: flex;
   width: 100%;
   align-items: center;
@@ -171,10 +175,29 @@
   color: var(--on-surface);
 }
 
+.sidebar-link::before {
+  position: absolute;
+  top: 50%;
+  left: 0.35rem;
+  width: 2px;
+  height: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--turquoise);
+  content: "";
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: height var(--transition-state), opacity var(--transition-state);
+}
+
 .sidebar-link.is-current {
-  border-color: rgba(20, 184, 166, 0.3);
-  background-color: rgba(0, 55, 49, 0.6);
-  color: var(--on-turquoise-container);
+  border-color: transparent;
+  background-color: rgba(20, 184, 166, 0.055);
+  color: var(--on-surface);
+}
+
+.sidebar-link.is-current::before {
+  height: 16px;
+  opacity: 1;
 }
 
 .sidebar-link.is-current .sidebar-icon {

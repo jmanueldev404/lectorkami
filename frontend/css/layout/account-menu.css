@@ -1,196 +1,318 @@
-/* Estilos del componente account menu. */
+/* Menú de cuenta */
+.account-menu,
+.notification-menu {
+  position: relative;
+}
 
-/* === SECCIÓN 3: AVATAR Y MENÚ DE CUENTA === */
 .account-menu-button {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  transition: box-shadow var(--transition-state), opacity var(--transition-state);
 }
 
-.account-menu-button:hover,
-.account-menu-button:focus-visible,
-.account-menu-button[aria-expanded="true"] {
-  box-shadow: 0 0 0 2px var(--turquoise);
-  outline: none;
+.account-menu-button:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 3px;
 }
 
 .account-avatar {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
+  display: block;
+  width: 36px;
+  height: 36px;
   overflow: hidden;
+  border: 1px solid var(--surface-container);
   border-radius: 50%;
+  outline: 1px solid var(--turquoise);
+  outline-offset: 1px;
+  background: var(--surface-container);
+  transition: outline-color var(--transition-state);
 }
 
-.account-avatar-image {
+.account-menu-button:hover .account-avatar,
+.account-menu-button[aria-expanded="true"] .account-avatar {
+  outline-color: #2dd4bf;
+}
+
+.pm-avatar {
   display: block;
   width: 100%;
   height: 100%;
+  border: 0;
+  border-radius: 50%;
   object-fit: cover;
 }
 
-.account-avatar-initial {
+.pm-avatar-fallback {
   display: grid;
-  width: 100%;
-  height: 100%;
   place-items: center;
-  background-color: var(--turquoise-container);
+  background: var(--turquoise-container);
   color: var(--on-turquoise-container);
-  font-family: var(--font-headline);
-  font-size: 13px;
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
 .account-menu-panel {
   position: absolute;
-  top: calc(100% + 0.55rem);
+  top: calc(100% + 0.65rem);
   right: 0;
   z-index: 45;
-  width: min(292px, calc(100vw - 1.5rem));
-  padding: 0.35rem 0;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-container-high);
-  box-shadow: var(--shadow-lg);
+  width: min(340px, calc(100vw - 1.5rem));
+  max-height: min(600px, calc(100dvh - var(--header-height) - 1rem));
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background-color: #0f131c;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  color: #f4f4f5;
 }
 
-.account-menu-summary {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  align-items: center;
-  gap: 0.15rem 0.7rem;
-  padding: 0.75rem 0.9rem;
-  border-bottom: 1px solid var(--outline-variant);
-  color: var(--on-surface);
-  overflow-wrap: anywhere;
+.pm-body {
+  padding: 18px 20px;
 }
 
-.account-menu-avatar,
-.account-menu-avatar-fallback {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  grid-row: span 1;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--outline-variant);
-  border-radius: 50%;
-  background: var(--surface-container);
-}
-
-.account-menu-avatar .account-avatar-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.account-menu-avatar-fallback {
-  background: var(--turquoise-container);
-  color: var(--on-turquoise-container);
-  font-weight: 700;
-}
-
-.account-menu-identity {
-  display: grid;
-  min-width: 0;
-  gap: 0.14rem;
-}
-
-.account-menu-summary strong {
+.pm-header {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
-  font-family: var(--font-headline);
-  font-size: 14px;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 18px;
 }
 
-.account-menu-summary .account-menu-email,
-.account-menu-member,
-.account-menu-status {
-  color: var(--on-surface-variant);
-  font-size: 11px;
+.pm-avatar-wrap {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--turquoise);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
 }
 
-.account-menu-verified {
+.pm-identity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pm-name-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.pm-username {
+  overflow: hidden;
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-verified {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+
+.pm-email {
+  overflow: hidden;
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-since {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  color: rgba(148, 163, 184, 0.72);
+  font-size: 0.7rem;
+}
+
+.pm-since .icon {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+}
+
+.pm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.pm-label {
+  color: rgba(148, 163, 184, 0.72);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pm-id-box {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: #232b3a;
+  color: rgba(226, 232, 240, 0.9);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-state), border-color var(--transition-state);
+}
+
+.pm-id-box:hover,
+.pm-id-box:focus-visible {
+  border-color: rgba(20, 184, 166, 0.38);
+  outline: none;
+  background: #2b3445;
+}
+
+.pm-id-box code {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.pm-copy-icon {
   width: 14px;
   height: 14px;
-  color: var(--turquoise);
+  flex: 0 0 14px;
+  color: rgba(148, 163, 184, 0.75);
+  transition: color var(--transition-state);
 }
 
-.account-menu-bio {
+.pm-since .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.pm-action-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+}
+
+.pm-id-box.is-copied {
+  border-color: rgba(20, 184, 166, 0.5);
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.pm-id-box.is-copied .pm-copy-icon {
+  color: #2dd4bf;
+}
+
+.pm-copy-status {
+  min-height: 1rem;
+  margin: -0.4rem 0 0;
+  color: #2dd4bf;
+  font-size: 0.68rem;
+}
+
+.pm-bio {
   display: -webkit-box;
-  grid-column: 1 / -1;
-  margin: 0.35rem 0 0;
+  margin: 0;
   overflow: hidden;
-  color: var(--on-surface-variant);
-  font-size: 11px;
-  line-height: 1.45;
+  color: rgba(203, 213, 225, 0.82);
+  font-size: 0.78rem;
+  line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
-.account-menu-id {
+.pm-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pm-actions {
   display: flex;
-  grid-column: 1 / -1;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.2rem;
-  color: var(--on-surface-variant);
-  font-size: 10px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
 }
 
-.account-menu-id code {
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  overflow-wrap: anywhere;
-  text-align: right;
-}
-
-.account-menu-status {
-  margin: 0;
-  padding: 0.65rem 0.9rem;
-}
-
-.account-menu-link {
+.pm-action {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.55rem 0.9rem;
+  gap: 10px;
+  padding: 10px 12px;
   border: 0;
+  border-radius: 10px;
   background: transparent;
-  color: var(--on-surface);
+  color: rgba(241, 245, 249, 0.9);
   font: inherit;
-  font-size: 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--transition-state), color var(--transition-state);
 }
 
-.account-menu-link:hover,
-.account-menu-link:focus-visible {
+.pm-action svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  opacity: 0.78;
+}
+
+.pm-action:hover,
+.pm-action:focus-visible {
   outline: none;
-  background-color: var(--surface-container);
-  color: var(--turquoise);
+  background: rgba(255, 255, 255, 0.055);
+  color: #f8fafc;
 }
 
-.account-menu-logout {
-  border-top: 1px solid var(--outline-variant);
-  margin-top: 0.25rem;
-  color: var(--ruby);
+.pm-logout {
+  color: #fb7185;
 }
 
-.account-menu-logout:hover {
-  color: var(--ruby);
+.pm-logout:hover,
+.pm-logout:focus-visible {
+  background: rgba(244, 63, 94, 0.1);
+  color: #fda4af;
+}
+
+.pm-status {
+  margin: 0;
+  padding: 1rem 20px;
+  color: rgba(203, 213, 225, 0.78);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 400px) {
+  .account-menu-panel {
+    width: min(340px, calc(100vw - 1rem));
+  }
+
+  .pm-body {
+    padding-inline: 16px;
+  }
 }

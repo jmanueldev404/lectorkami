@@ -86,6 +86,24 @@ export function initHeader() {
 }
 
 // === SECCIÓN 2: MENÚ DESPLEGABLE DE CUENTA ===
+async function copyTextToClipboard(value) {
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+
+  const input = document.createElement("textarea");
+  input.value = value;
+  input.setAttribute("readonly", "");
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.append(input);
+  input.select();
+  const copied = document.execCommand("copy");
+  input.remove();
+  if (!copied) throw new Error("No se pudo copiar el ID");
+}
+
 function initAccountMenu(container) {
   container.innerHTML = `
     <div class="account-menu">
@@ -128,11 +146,11 @@ function initAccountMenu(container) {
       .toLocaleUpperCase("es-CO");
     const safeAvatar = safeHttpUrl(user?.avatar_url);
     const avatar = safeAvatar
-      ? `<img class="account-avatar-image" src="${escapeHtml(safeAvatar)}" alt="" />`
-      : `<span class="account-avatar-initial">${escapeHtml(initial)}</span>`;
+      ? `<img class="pm-avatar" src="${escapeHtml(safeAvatar)}" alt="" />`
+      : `<span class="pm-avatar pm-avatar-fallback" aria-hidden="true">${escapeHtml(initial)}</span>`;
     const createdAt = user?.created_at ? new Date(user.created_at) : null;
     const memberSince = createdAt && !Number.isNaN(createdAt.getTime())
-      ? createdAt.toLocaleDateString("es-CO", { month: "long", year: "numeric" })
+      ? createdAt.toLocaleDateString("es-CO", { month: "short", year: "numeric" })
       : "";
     const bio = user?.bio?.trim() || "";
     const accountId = user?.uuid || "";
@@ -145,32 +163,53 @@ function initAccountMenu(container) {
     panel.innerHTML = `
       ${
         user
-          ? `<div class="account-menu-summary">
-               <span class="account-menu-avatar">${avatar}</span>
-               <div class="account-menu-identity">
-                 <strong>${escapeHtml(username ? `@${username}` : "Mi cuenta")}${user.is_verified ? '<span class="icon icon--verified account-menu-verified" aria-label="Cuenta verificada"></span>' : ""}</strong>
-                 ${user.email ? `<span class="account-menu-email">${escapeHtml(user.email)}</span>` : ""}
-                 ${memberSince ? `<span class="account-menu-member">En LectorKami desde ${escapeHtml(memberSince)}</span>` : ""}
+          ? `<div class="pm-body">
+               <div class="pm-header">
+                 <div class="pm-avatar-wrap">${avatar}</div>
+                 <div class="pm-identity">
+                   <div class="pm-name-row">
+                     <span class="pm-username" title="${escapeHtml(username ? `@${username}` : "Mi cuenta")}">${escapeHtml(username ? `@${username}` : "Mi cuenta")}</span>
+                     ${user.is_verified ? '<img class="verified-badge-icon pm-verified" src="./assets/icons/account/verified.svg" alt="Cuenta verificada" />' : ""}
+                   </div>
+                   ${user.email ? `<span class="pm-email">${escapeHtml(user.email)}</span>` : ""}
+                   ${memberSince ? `<span class="pm-since"><span class="icon icon--calendar" aria-hidden="true"></span><span>Desde ${escapeHtml(memberSince)}</span></span>` : ""}
+                 </div>
                </div>
-               ${accountId ? `<span class="account-menu-id"><span>ID de cuenta</span><code>${escapeHtml(accountId)}</code></span>` : ""}
-               ${bio ? `<p class="account-menu-bio">${escapeHtml(bio)}</p>` : ""}
+               ${accountId ? `<section class="pm-section" aria-label="ID de cuenta">
+                 <span class="pm-label">ID de cuenta</span>
+                 <button class="pm-id-box" type="button" data-copy-account-id data-account-id="${escapeHtml(accountId)}" title="Copiar ID de cuenta" aria-label="Copiar ID de cuenta">
+                   <code>${escapeHtml(accountId)}</code>
+                   <span class="icon icon--copy pm-copy-icon" aria-hidden="true"></span>
+                 </button>
+                 <span class="pm-copy-status" role="status" aria-live="polite" hidden></span>
+               </section>` : ""}
+               ${bio ? `<p class="pm-bio">${escapeHtml(bio)}</p>` : ""}
              </div>
-             <a class="account-menu-link" href="./profile.html">Mi perfil</a>`
-          : `<p class="account-menu-status" role="status">${escapeHtml(statusMessage)}</p>
-             <a class="account-menu-link" href="./login.html">Iniciar sesión</a>`
+             <div class="pm-divider" aria-hidden="true"></div>
+             <div class="pm-actions">
+               <a href="./profile.html" class="pm-action">
+                 <span class="icon icon--profile pm-action-icon" aria-hidden="true"></span>
+                 <span>Mi perfil</span>
+               </a>
+               <button type="button" id="accountLogoutButton" class="pm-action pm-logout">
+                 <span class="icon icon--logout pm-action-icon" aria-hidden="true"></span>
+                 <span>Cerrar sesión</span>
+               </button>
+             </div>`
+          : `<p class="pm-status" role="status">${escapeHtml(statusMessage)}</p>
+             <div class="pm-actions"><a class="pm-action" href="./login.html">Iniciar sesión</a></div>`
       }
-      ${statusMessage && user ? `<p class="account-menu-status" role="status">${escapeHtml(statusMessage)}</p>` : ""}
-      <button type="button" id="accountLogoutButton" class="account-menu-link account-menu-logout">Cerrar sesión</button>
+      ${statusMessage && user ? `<p class="pm-status" role="status">${escapeHtml(statusMessage)}</p>` : ""}
     `;
 
-    const image = button.querySelector(".account-avatar-image");
+    const image = button.querySelector(".account-avatar img");
     image?.addEventListener("error", () => {
       button.querySelector(".account-avatar").innerHTML =
-        `<span class="account-avatar-initial">${escapeHtml(initial)}</span>`;
+        `<span class="pm-avatar pm-avatar-fallback" aria-hidden="true">${escapeHtml(initial)}</span>`;
     });
-    panel.querySelector(".account-menu-avatar img")?.addEventListener("error", (event) => {
+    panel.querySelector(".pm-avatar-wrap img")?.addEventListener("error", (event) => {
       const fallback = document.createElement("span");
-      fallback.className = "account-menu-avatar-fallback";
+      fallback.className = "pm-avatar pm-avatar-fallback";
       fallback.textContent = initial;
       event.currentTarget.replaceWith(fallback);
     }, { once: true });
@@ -196,6 +235,38 @@ function initAccountMenu(container) {
 
   container.addEventListener("click", async (event) => {
     const clickedElement = event.target instanceof Element ? event.target : null;
+    const copyButton = clickedElement?.closest("[data-copy-account-id]");
+    if (copyButton instanceof HTMLButtonElement) {
+      const status = panel.querySelector(".pm-copy-status");
+      const icon = copyButton.querySelector(".pm-copy-icon");
+
+      try {
+        await copyTextToClipboard(copyButton.dataset.accountId || "");
+        copyButton.classList.add("is-copied");
+        copyButton.setAttribute("aria-label", "ID de cuenta copiado");
+        copyButton.title = "Copiado";
+        icon?.classList.replace("icon--copy", "icon--check");
+        if (status) {
+          status.textContent = "ID copiado";
+          status.hidden = false;
+        }
+        window.setTimeout(() => {
+          if (!copyButton.isConnected) return;
+          copyButton.classList.remove("is-copied");
+          copyButton.setAttribute("aria-label", "Copiar ID de cuenta");
+          copyButton.title = "Copiar ID de cuenta";
+          icon?.classList.replace("icon--check", "icon--copy");
+          if (status) status.hidden = true;
+        }, 1800);
+      } catch {
+        if (status) {
+          status.textContent = "No se pudo copiar el ID";
+          status.hidden = false;
+        }
+      }
+      return;
+    }
+
     if (!clickedElement?.closest("#accountLogoutButton")) return;
 
     try {

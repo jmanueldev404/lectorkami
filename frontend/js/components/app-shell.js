@@ -83,7 +83,7 @@ function buildHeaderHtml() {
         </button>
 
         <a href="./index.html" class="brand-home-link">
-          <img class="brand-torii-logo" src="./assets/icons/kami-torii.svg" width="26" height="26" alt="" aria-hidden="true" />
+          <img class="brand-torii-logo" src="./assets/icons/brand/kami-torii.svg" width="26" height="26" alt="" aria-hidden="true" />
           <span class="brand-wordmark">
             <span class="brand-title">LectorKami</span>
             <span class="brand-subtitle">SANTUARIO</span>

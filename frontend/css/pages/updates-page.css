@@ -263,6 +263,27 @@
   line-height: 1.5;
 }
 
+.changelog-preview-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.changelog-preview-list strong {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.changelog-preview-note {
+  margin: 0.65rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+}
+
 .changelog-version-list {
   display: grid;
   gap: 0.9rem;
@@ -486,4 +507,5 @@
     flex-wrap: wrap;
     align-items: flex-start;
   }
+
 }

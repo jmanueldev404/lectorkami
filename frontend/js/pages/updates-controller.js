@@ -4,7 +4,7 @@
 // ============================================================================
 
 import { initPageShell } from "../components/app-shell.js";
-import { CURRENT_RELEASE, RELEASES } from "../data/releases.js";
+import { CURRENT_RELEASE, NEXT_RELEASE_PREVIEW, RELEASES } from "../data/releases.js";
 
 initPageShell();
 
@@ -102,6 +102,33 @@ const releaseStartYear = document.getElementById("releaseStartYear");
 if (releaseStartYear && RELEASES.length) {
   const firstRelease = [...RELEASES].sort((a, b) => a.date.localeCompare(b.date))[0];
   releaseStartYear.textContent = `Desde ${firstRelease.date.slice(0, 4)}`;
+}
+
+const nextReleaseVersion = document.getElementById("nextReleaseVersion");
+const nextReleaseStatus = document.getElementById("nextReleaseStatus");
+const upcomingNavVersion = document.getElementById("upcomingNavVersion");
+const upcomingNavStatus = document.getElementById("upcomingNavStatus");
+const upcomingReleaseLabel = document.getElementById("upcomingReleaseLabel");
+const upcomingReleaseSummary = document.getElementById("upcomingReleaseSummary");
+const upcomingReleaseStatus = document.getElementById("upcomingReleaseStatus");
+const upcomingReleaseChanges = document.getElementById("upcomingReleaseChanges");
+const upcomingReleaseNote = document.getElementById("upcomingReleaseNote");
+
+if (NEXT_RELEASE_PREVIEW) {
+  const versionLabel = `v${escapeHtml(NEXT_RELEASE_PREVIEW.version)}`;
+  if (nextReleaseVersion) nextReleaseVersion.textContent = versionLabel;
+  if (nextReleaseStatus) nextReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
+  if (upcomingNavVersion) upcomingNavVersion.textContent = versionLabel;
+  if (upcomingNavStatus) upcomingNavStatus.textContent = NEXT_RELEASE_PREVIEW.status;
+  if (upcomingReleaseLabel) upcomingReleaseLabel.textContent = `VISTA PREVIA · ${versionLabel}`;
+  if (upcomingReleaseSummary) upcomingReleaseSummary.textContent = NEXT_RELEASE_PREVIEW.summary;
+  if (upcomingReleaseStatus) upcomingReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
+  if (upcomingReleaseNote) upcomingReleaseNote.textContent = NEXT_RELEASE_PREVIEW.note;
+  if (upcomingReleaseChanges) {
+    upcomingReleaseChanges.innerHTML = NEXT_RELEASE_PREVIEW.changes
+      .map(([title, description]) => `<li><strong>${escapeHtml(title)}:</strong> ${escapeHtml(description)}</li>`)
+      .join("");
+  }
 }
 
 // Seguimiento de la sección visible para mantener activo el índice lateral.
