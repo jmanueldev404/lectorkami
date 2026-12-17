@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Página no encontrada — LectorKami</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <base id="appBase" href="./" />
+    <script>
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      const frontendIndex = pathParts.lastIndexOf("frontend");
+      let appRoot;
+
+      if (frontendIndex >= 0) {
+        appRoot = `/${pathParts.slice(0, frontendIndex + 1).join("/")}/`;
+      } else {
+        pathParts.pop();
+        appRoot = `/${pathParts.length ? `${pathParts.join("/")}/` : ""}`;
+      }
+
+      document.getElementById("appBase").href = appRoot;
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/footer.css" />
+    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="./css/pages/error-page.css" />
+  </head>
+  <body>
+    <div id="appShell" class="app-shell sidebar-collapsed">
+      <aside id="appSidebarMount" class="app-sidebar" aria-label="Menú lateral"></aside>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
+      <div class="app-main-wrapper">
+        <header id="appHeaderMount" class="app-header"></header>
+
+        <main class="app-content error-page-content">
+          <section class="error-page" aria-labelledby="errorTitle">
+            <div class="error-code" aria-hidden="true">404</div>
+            <p class="page-kicker">Te has salido del camino</p>
+            <h1 id="errorTitle" class="page-title">No encontramos esta página</h1>
+            <p class="page-intro">
+              Puede que el enlace haya cambiado o que la dirección esté incompleta.
+              Volvamos al santuario y buscamos desde allí.
+            </p>
+            <div class="error-page-actions">
+              <a class="btn-solid-accent" href="./index.html">Ir al inicio</a>
+              <a class="btn-outline-accent" href="./works.html">Explorar el catálogo</a>
+              <button id="goBackButton" class="error-back-button" type="button">Volver a la página anterior</button>
+            </div>
+          </section>
+        </main>
+
+        <footer id="appFooterMount" class="app-footer"></footer>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initPageShell } from "./js/components/app-shell.js";
+
+      initPageShell();
+
+      document.getElementById("goBackButton")?.addEventListener("click", () => {
+        if (window.history.length > 1 && document.referrer) {
+          window.history.back();
+          return;
+        }
+
+        window.location.assign(new URL("./index.html", document.baseURI));
+      });
+    </script>
+  </body>
+</html>

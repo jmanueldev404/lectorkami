@@ -54,7 +54,7 @@
               </article>
               <article class="changelog-stat-card">
                 <span>PRÓXIMA ACTUALIZACIÓN</span>
-                <div><strong>Por anunciar</strong><small class="changelog-pill is-pending">Fecha sin definir</small></div>
+                <div><strong id="nextReleaseVersion">v0.1.4</strong><small id="nextReleaseStatus" class="changelog-pill is-pending">En preparación</small></div>
               </article>
             </section>
 
@@ -62,7 +62,7 @@
               <header class="changelog-history-heading">
                 <div>
                   <p class="page-kicker">Registro completo</p>
-                  <h2 id="changelogHistoryTitle">Versiones &amp; novedades</h2>
+                  <h2 id="changelogHistoryTitle">Versiones y novedades</h2>
                 </div>
                 <span class="changelog-history-order">Más reciente primero</span>
               </header>
@@ -70,11 +70,11 @@
               <div class="changelog-history-layout">
                 <nav id="changelogVersionNav" class="changelog-version-nav" aria-label="Saltar a una versión">
                   <span class="changelog-version-nav-title">EN ESTE HILO</span>
-                  <a href="#upcoming-update">
+                  <a id="upcomingReleaseLink" href="#upcoming-update">
                     <span class="changelog-nav-marker is-pending" aria-hidden="true">
                       <span class="icon icon--updates" aria-hidden="true"></span>
                     </span>
-                    <span><strong>Próxima</strong><small>Por anunciar</small></span>
+                    <span><strong id="upcomingNavVersion">v0.1.4</strong><small id="upcomingNavStatus">En preparación</small></span>
                   </a>
                 </nav>
 
@@ -84,11 +84,13 @@
                       <span class="icon icon--updates" aria-hidden="true"></span>
                     </span>
                     <div>
-                      <span class="changelog-version-label">PRÓXIMA ACTUALIZACIÓN</span>
-                      <p>La fecha y los detalles se anunciarán cuando la siguiente mejora esté confirmada.</p>
+                      <span id="upcomingReleaseLabel" class="changelog-version-label">VISTA PREVIA · v0.1.4</span>
+                      <p id="upcomingReleaseSummary">Estamos puliendo la navegación y los menús para que la experiencia sea más clara y cómoda.</p>
                     </div>
-                    <span class="changelog-pill is-pending">Por definir</span>
+                    <span id="upcomingReleaseStatus" class="changelog-pill is-pending">En preparación</span>
                   </aside>
+                  <ul id="upcomingReleaseChanges" class="changelog-preview-list" aria-label="Cambios previstos"></ul>
+                  <p id="upcomingReleaseNote" class="changelog-preview-note">Esta vista previa describe cambios en preparación y puede actualizarse antes de publicar la versión.</p>
 
                   <div id="changelogVersionList" class="changelog-version-list" aria-label="Historial de versiones"></div>
                 </div>

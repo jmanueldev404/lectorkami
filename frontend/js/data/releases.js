@@ -137,3 +137,20 @@ export const RELEASES = [
 ];
 
 export const CURRENT_RELEASE = RELEASES[0];
+
+// Borrador público de la próxima versión. No se incluye en RELEASES hasta su publicación.
+export const NEXT_RELEASE_PREVIEW = {
+  version: "0.1.4",
+  status: "En preparación",
+  summary: "Ajustes de interfaz y correcciones en navegación, perfil y ranking.",
+  changes: [
+    ["Mejora · Menú de cuenta", "perfil rediseñado, ID copiable y panel sin banner detrás del avatar."],
+    ["Mejora · Notificaciones", "contadores más legibles y pestañas Sistema/Actividad al 50/50."],
+    ["Mejora · Ranking Top 100", "panel lateral más claro, filas ordenadas y métricas fáciles de consultar."],
+    ["Mejora · Avatar", "aro turquesa sencillo que deja más visible la imagen en la cabecera."],
+    ["Mejora · Página 404", "accesos al inicio, catálogo y página anterior."],
+    ["Corrección · Sidebar", "se elimina el desplazamiento horizontal al abrirlo."],
+    ["Corrección · Verificación", "el SVG se muestra completo en perfil y menú."],
+  ],
+  note: "Vista previa de cambios en preparación; puede actualizarse antes de publicar la versión.",
+};

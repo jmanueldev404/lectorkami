@@ -61,31 +61,6 @@
   cursor: not-allowed;
 }
 
-.btn-icon-circle {
-  display: inline-flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-full);
-  background-color: rgba(10, 14, 23, 0.84);
-  color: var(--on-surface);
-  cursor: pointer;
-  transition: border-color var(--transition-state), color var(--transition-state), background-color var(--transition-state);
-}
-
-.btn-icon-circle:hover:not(:disabled) {
-  border-color: var(--turquoise);
-  color: var(--turquoise);
-}
-
-.btn-icon-circle:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
 /* === SECCIÓN 2: ENCABEZADOS DE PÁGINA Y ENLACES === */
 .page-heading {
   max-width: 720px;
@@ -123,17 +98,7 @@
   margin-top: 2rem;
 }
 
-.page-section .section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  margin-bottom: 1rem;
-}
-
-.page-section > .section-title,
-.section-header .section-title {
+.page-section > .section-title {
   margin: 0;
   color: var(--on-surface);
   font-family: var(--font-headline);

@@ -40,16 +40,12 @@ export function initNotificationMenu(container) {
         <section id="notificationPanel" class="notification-panel" aria-label="Notificaciones" hidden>
           <header class="notification-panel-header">
             <div class="notification-panel-title">
-              <span class="notification-panel-icon"><span class="icon icon--bell" aria-hidden="true"></span></span>
-              <div>
-                <p class="notification-panel-eyebrow">CENTRO DE ACTIVIDAD</p>
-                <h2>Notificaciones</h2>
-                <p>Avisos del sistema y actividad reciente</p>
-              </div>
+              <span class="icon icon--bell notification-panel-icon" aria-hidden="true"></span>
+              <h2>Notificaciones</h2>
             </div>
             <div class="notification-panel-actions">
-              <button type="button" data-mark-all-read>Marcar todo como leído</button>
-              <button type="button" class="is-destructive" data-delete-all>Borrar todo</button>
+              <button type="button" data-mark-all-read>Marcar todo leído</button>
+              <button type="button" class="is-destructive" data-delete-all>Eliminar todo</button>
             </div>
           </header>
 
@@ -63,7 +59,6 @@ export function initNotificationMenu(container) {
           </div>
 
           <div id="notificationList" class="notification-list" role="tabpanel" aria-live="polite"></div>
-          <footer class="notification-panel-footer">Las notificaciones se guardan en tu cuenta.</footer>
         </section>
       </div>
     `,
@@ -208,8 +203,8 @@ export function initNotificationMenu(container) {
             <span class="notification-item-actions">
               ${notification.is_read
                 ? '<span class="notification-read-label">Leída</span>'
-                : `<button type="button" class="notification-mark-read" data-mark-notification-read aria-label="Marcar como leída" title="Marcar como leída"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>`}
-              <button type="button" class="notification-delete-one" data-delete-notification aria-label="Eliminar notificación" title="Eliminar notificación"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+                : `<button type="button" class="notification-mark-read" data-mark-notification-read aria-label="Marcar como leída" title="Marcar como leída"><span class="icon icon--check" aria-hidden="true"></span></button>`}
+              <button type="button" class="notification-delete-one" data-delete-notification aria-label="Eliminar notificación" title="Eliminar notificación"><span class="icon icon--trash" aria-hidden="true"></span></button>
             </span>
             ${notification.is_read ? "" : '<span class="notification-unread-dot" aria-label="Sin leer"></span>'}
           </article>

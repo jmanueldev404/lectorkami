@@ -32,7 +32,7 @@ export function initRankingDrawer() {
       >
         <header class="ranking-drawer-header">
           <div class="ranking-drawer-title-group">
-            <span class="icon icon--trophy" style="width: 20px; height: 20px; color: var(--gold);" aria-hidden="true"></span>
+            <span class="icon icon--trophy ranking-drawer-trophy" aria-hidden="true"></span>
             <div>
               <h2 id="rankingDrawerTitle">Ranking Top 100</h2>
               <p>Obras destacadas del santuario</p>
@@ -44,7 +44,7 @@ export function initRankingDrawer() {
             class="header-icon-btn"
             aria-label="Cerrar Ranking Top 100"
           >
-            <span class="icon icon--close" style="width: 17px; height: 17px;" aria-hidden="true"></span>
+            <span class="icon icon--close ranking-drawer-close-icon" aria-hidden="true"></span>
           </button>
         </header>
 
@@ -116,7 +116,7 @@ export function initRankingDrawer() {
             </div>
             <div class="ranking-drawer-metrics">
               <div class="ranking-drawer-rating">
-                <span class="icon icon--star" style="width: 12px; height: 12px;" aria-hidden="true"></span>
+                <span class="icon icon--star" aria-hidden="true"></span>
                 <span>${rating}</span>
               </div>
               <div class="ranking-drawer-views" aria-label="${escapeHtml(views)} vistas">
