@@ -33,6 +33,7 @@ export const RELEASES = [
         kind: "fixed",
         title: "Correcciones",
         changes: [
+          ["Notificaciones", "el chulo marca solo la notificación seleccionada."],
           ["Verificación", "confirmar el correo no cambia la insignia de creador."],
           ["Obras y capítulos", "los cambios recientes aparecen enseguida y la fecha refleja si un capítulo está publicado."],
           ["Búsqueda", "los símbolos se interpretan como texto y los espacios se validan correctamente."],
