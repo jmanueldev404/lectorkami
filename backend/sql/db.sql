@@ -54,6 +54,7 @@ CREATE TABLE users (
     bio              TEXT,
     is_active        BOOLEAN      NOT NULL DEFAULT TRUE,
     is_verified      BOOLEAN      NOT NULL DEFAULT FALSE,
+    email_verified   BOOLEAN      NOT NULL DEFAULT FALSE,
     created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     CONSTRAINT users_pkey          PRIMARY KEY (id),
@@ -264,7 +265,7 @@ CREATE TABLE chapters (
     title           VARCHAR(255),
     views_count     BIGINT       NOT NULL DEFAULT 0,
     is_published    BOOLEAN      NOT NULL DEFAULT TRUE,
-    published_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    published_at    TIMESTAMPTZ,
     created_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     CONSTRAINT chapters_pkey                    PRIMARY KEY (id),
@@ -706,9 +707,12 @@ BEGIN
     IF TG_OP = 'INSERT' THEN
         IF NEW.is_published THEN
             UPDATE works
-            SET latest_chapter_at = NEW.published_at
+            SET latest_chapter_at = COALESCE(NEW.published_at, NOW())
             WHERE id = NEW.work_id
-              AND (latest_chapter_at IS NULL OR NEW.published_at > latest_chapter_at);
+              AND (
+                  latest_chapter_at IS NULL
+                  OR COALESCE(NEW.published_at, NOW()) > latest_chapter_at
+              );
         END IF;
         RETURN NULL;
     END IF;

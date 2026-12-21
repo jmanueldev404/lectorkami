@@ -47,7 +47,7 @@ export function createWorkCardHtml(work) {
     : `<span class="work-cover-fallback">Sin portada</span>`;
 
   return `
-    <a href="./work.html?slug=${slug}" class="work-card">
+    <a href="./work-detail.html?slug=${slug}" class="work-card">
       <div class="work-cover-box">
         ${coverHtml}
         ${type ? `<span class="work-type-badge">${type}</span>` : ""}
@@ -99,7 +99,7 @@ export function createRecentWorkCardHtml(work) {
     : '<span class="recent-work-chapter-empty">Aún no hay capítulos</span>';
 
   return `
-    <a href="./work.html?slug=${slug}" class="recent-work-card">
+    <a href="./work-detail.html?slug=${slug}" class="recent-work-card">
       <span class="recent-work-cover">${coverHtml}</span>
       <span class="recent-work-content">
         <strong class="recent-work-title" title="${title}">${title}</strong>

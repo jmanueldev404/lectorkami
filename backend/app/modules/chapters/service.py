@@ -9,10 +9,12 @@ from sqlalchemy.orm import selectinload
 
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException
 from app.core.logging import get_logger
+from app.core.redis import invalidate_content_cache
 from app.models.chapters import Chapter, ChapterPage
 from app.models.scans import ScanGroup
 from app.models.works import Work
 from app.models.auth import User
+from app.shared.audit import record_audit
 from app.modules.chapters.schemas import (
     ChapterCreateRequest,
     ChapterDetailRead,
@@ -37,7 +39,6 @@ from app.modules.scans.service import (
 logger = get_logger(__name__)
 
 
-# Gestiona la operación correspondiente del módulo de capítulos.
 def _to_page_read(page: ChapterPage) -> ChapterPageRead:
     return ChapterPageRead(
         id=page.id,
@@ -49,7 +50,6 @@ def _to_page_read(page: ChapterPage) -> ChapterPageRead:
     )
 
 
-# Gestiona la operación correspondiente del módulo de capítulos.
 def _to_summary(chapter: Chapter, *, page_count: int = 0) -> ChapterSummaryRead:
     return ChapterSummaryRead(
         id=chapter.id,
@@ -66,7 +66,6 @@ def _to_summary(chapter: Chapter, *, page_count: int = 0) -> ChapterSummaryRead:
     )
 
 
-# Gestiona la operación correspondiente del módulo de capítulos.
 def _to_detail(chapter: Chapter) -> ChapterDetailRead:
     ordered_pages = sorted(chapter.pages, key=lambda p: p.page_number)
     return ChapterDetailRead(
@@ -99,7 +98,6 @@ async def _get_page_counts(db: AsyncSession, chapter_ids: list[int]) -> dict[int
     return {chapter_id: int(count) for chapter_id, count in counts.all()}
 
 
-# Gestiona la operación correspondiente del módulo de capítulos.
 async def _get_work_or_404(
     db: AsyncSession,
     work_id: int,
@@ -112,7 +110,6 @@ async def _get_work_or_404(
     return work
 
 
-# Carga los datos requeridos.
 async def _load_chapter_with_pages(db: AsyncSession, chapter_id: int) -> Chapter | None:
     stmt = (
         select(Chapter)
@@ -122,7 +119,6 @@ async def _load_chapter_with_pages(db: AsyncSession, chapter_id: int) -> Chapter
     return await db.scalar(stmt)
 
 
-# Gestiona la operación correspondiente del módulo de capítulos.
 async def ensure_chapter_upload_access(
     db: AsyncSession,
     chapter_id: int,
@@ -138,7 +134,6 @@ async def ensure_chapter_upload_access(
     await ensure_scan_upload_access(db, scan_group_id, current_user)
 
 
-# Lista los registros disponibles.
 async def list_chapters_by_work(
     db: AsyncSession,
     work_id: int,
@@ -181,7 +176,6 @@ async def list_chapters_by_work(
     )
 
 
-# Lista los registros disponibles.
 async def list_chapters_by_scan_group(
     db: AsyncSession,
     scan_group_id: int,
@@ -212,7 +206,6 @@ async def list_chapters_by_scan_group(
     )
 
 
-# Obtiene el registro solicitado.
 async def get_chapter_detail(
     db: AsyncSession,
     chapter_id: int,
@@ -229,7 +222,6 @@ async def get_chapter_detail(
     return _to_detail(chapter)
 
 
-# Obtiene el registro solicitado.
 async def get_chapter_for_management(
     db: AsyncSession,
     chapter_id: int,
@@ -279,16 +271,31 @@ async def create_chapter(
         volume_number=data.volume_number,
         title=data.title,
         is_published=data.is_published,
-        published_at=datetime.now(timezone.utc),
+        published_at=datetime.now(timezone.utc) if data.is_published else None,
     )
     db.add(chapter)
 
     try:
+        await db.flush()
+        record_audit(
+            db,
+            actor_id=uploaded_by,
+            action="chapter_create",
+            target_type="chapter",
+            target_id=chapter.id,
+            metadata={
+                "work_id": chapter.work_id,
+                "scan_group_id": chapter.scan_group_id,
+                "chapter_number": str(chapter.chapter_number),
+                "is_published": chapter.is_published,
+            },
+        )
         await db.commit()
     except IntegrityError as exc:
         await db.rollback()
         raise ConflictException("Ya existe un capítulo con ese número para esta obra y scan") from exc
 
+    await invalidate_content_cache()
     loaded = await _load_chapter_with_pages(db, chapter.id)
     assert loaded is not None
     return _to_detail(loaded)
@@ -338,8 +345,21 @@ async def update_chapter_with_state(
     for field, value in updates.items():
         setattr(chapter, field, value)
 
-    if updates.get("is_published") is True and not was_published:
-        chapter.published_at = datetime.now(timezone.utc)
+    if "is_published" in updates and chapter.is_published != was_published:
+        chapter.published_at = datetime.now(timezone.utc) if chapter.is_published else None
+
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="chapter_update",
+        target_type="chapter",
+        target_id=chapter.id,
+        metadata={
+            "work_id": chapter.work_id,
+            "chapter_number": str(chapter.chapter_number),
+            "is_published": chapter.is_published,
+        },
+    )
 
     try:
         await db.commit()
@@ -347,6 +367,7 @@ async def update_chapter_with_state(
         await db.rollback()
         raise ConflictException("Ya existe un capítulo con ese número para esta obra y scan") from exc
 
+    await invalidate_content_cache()
     refreshed = await _load_chapter_with_pages(db, chapter.id)
     assert refreshed is not None
     newly_published = not was_published and refreshed.is_published
@@ -373,8 +394,17 @@ async def delete_chapter(db: AsyncSession, chapter_id: int, current_user: User) 
     await ensure_scan_chapter_manager(db, chapter.scan_group_id, current_user)
 
     page_keys = [p.image_url for p in chapter.pages]
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="chapter_delete",
+        target_type="chapter",
+        target_id=chapter.id,
+        metadata={"work_id": chapter.work_id, "chapter_number": str(chapter.chapter_number)},
+    )
     await db.delete(chapter)
     await db.commit()
+    await invalidate_content_cache()
 
     # La limpieza del almacenamiento es secundaria; si falla la eliminación del archivo, no se restaura el capítulo.
     for key in page_keys:
@@ -446,6 +476,14 @@ async def upload_chapter_pages(
                 )
                 db.add(new_page)
 
+        record_audit(
+            db,
+            actor_id=current_user.id,
+            action="chapter_pages_upload",
+            target_type="chapter",
+            target_id=chapter.id,
+            metadata={"pages": len(uploads), "work_id": chapter.work_id},
+        )
         await db.commit()
     except Exception:
         await db.rollback()

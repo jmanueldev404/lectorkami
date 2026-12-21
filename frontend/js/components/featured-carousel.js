@@ -70,7 +70,7 @@ export function createPopularWorksCarousel({ section, slide, dots }) {
     activeSlide %= slides.length;
 
     const work = slides[activeSlide];
-    const destination = `./work.html?slug=${encodeURIComponent(work.slug)}`;
+    const destination = `./work-detail.html?slug=${encodeURIComponent(work.slug)}`;
     const imageUrl = safeHttpUrl(work.banner_url) || safeHttpUrl(work.cover_url);
     const categoryMeta = CATEGORY_BADGES[work.category] || {
       label: "DESTACADA",

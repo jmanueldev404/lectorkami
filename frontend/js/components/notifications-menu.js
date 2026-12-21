@@ -126,7 +126,7 @@ export function initNotificationMenu(container) {
       }
 
       const workLink = url.pathname.match(/^\/works\/([^/]+)\/?$/);
-      if (workLink) return `./work.html?slug=${encodeURIComponent(workLink[1])}`;
+      if (workLink) return `./work-detail.html?slug=${encodeURIComponent(workLink[1])}`;
 
       return `${url.pathname}${url.search}${url.hash}`;
     } catch {
@@ -153,7 +153,7 @@ export function initNotificationMenu(container) {
     });
 
     if (isLoading) {
-      list.innerHTML = '<p class="notification-empty-state">Cargando notificaciones...</p>';
+      list.innerHTML = `<div class="notification-skeleton-list" aria-hidden="true">${Array.from({ length: 4 }, () => '<div class="notification-skeleton-row"><span></span><span><i></i><i></i></span></div>').join("")}</div>`;
       return;
     }
 

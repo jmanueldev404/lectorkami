@@ -34,7 +34,6 @@ MAX_CHAPTER_PAGES_PER_UPLOAD = 60
 router = APIRouter()
 
 
-# Obtiene el registro solicitado.
 @router.get("/work/{work_id}", response_model=PaginatedResponse[ChapterSummaryRead])
 async def get_work_chapters(
     work_id: int,
@@ -51,7 +50,6 @@ async def get_work_chapters(
     )
 
 
-# Obtiene el registro solicitado.
 @router.get("/scan-group/{scan_group_id}", response_model=PaginatedResponse[ChapterSummaryRead])
 async def get_scan_group_chapters(
     scan_group_id: int,
@@ -68,7 +66,6 @@ async def get_scan_group_chapters(
     )
 
 
-# Obtiene el registro solicitado.
 @router.get("/{chapter_id}", response_model=ChapterDetailRead)
 async def get_chapter(
     chapter_id: int,
@@ -105,7 +102,6 @@ async def create_new_chapter(
     return created
 
 
-# Gestiona la operación correspondiente del módulo de capítulos.
 @router.patch("/{chapter_id}", response_model=ChapterDetailRead)
 async def patch_chapter(
     chapter_id: int,

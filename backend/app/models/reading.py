@@ -65,7 +65,7 @@ class UserLibrary(Base, TimestampMixin):
 
 
 # Progreso de lectura de un usuario en un capítulo específico.
-class ChapterReadProgress(Base, TimestampMixin):
+class ChapterReadProgress(Base):
     __tablename__ = "chapter_read_progress"
     # Exige página válida (>= 1) e indexa historial reciente por usuario y obra.
     __table_args__ = (
@@ -107,6 +107,12 @@ class ChapterReadProgress(Base, TimestampMixin):
         DateTime(timezone=True),
         nullable=False,
         server_default=func.now(),
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
     )
 
     # Relaciones con usuario, obra y capítulo leído.

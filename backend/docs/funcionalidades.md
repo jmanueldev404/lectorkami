@@ -9,7 +9,7 @@ carpeta donde buscar su implementacion. Dentro de cada modulo:
 
 | Funcion | Prefijo | Codigo principal | Que permite |
 |---|---|---|---|
-| Autenticacion | `/auth` | `app/modules/auth/` | Registro, inicio y cierre de sesion, renovacion de tokens y perfil actual. |
+| Autenticacion | `/auth` | `app/modules/auth/` | Registro, inicio y cierre de sesion, verificacion de correo, recuperacion de contraseña, renovacion de tokens y perfil actual. |
 | Usuarios | `/users` | `app/modules/users/` | Consultar perfiles, editar el propio perfil y cargar avatar o banner. |
 | Obras | `/works` | `app/modules/works/` | Buscar y listar obras, consultar generos, crear y editar obras y cargar imagenes. |
 | Capitulos | `/chapters` | `app/modules/chapters/` | Listar, publicar, editar y borrar capitulos; cargar paginas y registrar lecturas. |
@@ -20,6 +20,14 @@ carpeta donde buscar su implementacion. Dentro de cada modulo:
 | Rankings | `/ranking` | `app/modules/ranking/` | Consultar rankings de obras y estadisticas por dia. |
 | Moderacion | `/moderation` | `app/modules/moderation/` | Enviar reportes y revisarlos con permisos de moderador o administrador. |
 | Notificaciones | `/notifications` | `app/modules/notifications/` | Listar notificaciones, contar las no leidas y marcarlas como leidas. |
+
+La autenticacion entrega el access token en la respuesta y el navegador lo
+mantiene solo en memoria. El refresh token se guarda en una cookie `HttpOnly`.
+Al cerrar sesion, la API revoca el refresh token y agrega el access token actual
+a una lista temporal en Redis hasta su expiracion (15 minutos por defecto).
+Si Redis no está disponible, el access token conserva su validez hasta expirar.
+La interfaz estática incluye una política CSP que bloquea scripts inline y
+limita la ejecución de scripts y permite recursos locales y conexiones HTTP/HTTPS.
 
 El carrusel de inicio arma tres grupos de hasta tres obras: lanzamientos
 ordenados por fecha de publicacion (sin limite de antiguedad), las mas leidas

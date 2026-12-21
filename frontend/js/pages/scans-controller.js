@@ -8,7 +8,8 @@
 
 import { fetchScanGroups } from "../api/scans-api.js";
 import { initPageShell } from "../components/app-shell.js";
-import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createLoadingBar } from "../components/loading-indicator.js";
+import { createScanSkeletonCardsHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 // === SECCIÓN 1: INICIALIZACIÓN ===
@@ -65,8 +66,12 @@ async function loadScanGroups(resetList) {
 
   if (resetList) {
     currentPage = 0;
+    scansGrid.setAttribute("aria-busy", "true");
     scansGrid.innerHTML = "";
-    showStatus("Cargando equipos...");
+    scanStatus.textContent = "";
+    scansGrid.innerHTML = createScanSkeletonCardsHtml(8);
+  } else {
+    scansGrid.insertAdjacentElement("beforebegin", createLoadingBar("loading-bar--spaced scans-loading-bar"));
   }
 
   try {
@@ -79,6 +84,7 @@ async function loadScanGroups(resetList) {
 
     if (resetList) {
       scansGrid.innerHTML = cards;
+      scansGrid.removeAttribute("aria-busy");
     } else {
       scansGrid.insertAdjacentHTML("beforeend", cards);
     }
@@ -100,10 +106,14 @@ async function loadScanGroups(resetList) {
       );
     }
   } catch (error) {
-    if (resetList) scansGrid.innerHTML = "";
+    if (resetList) {
+      scansGrid.innerHTML = "";
+      scansGrid.removeAttribute("aria-busy");
+    }
     showStatus(getFriendlyErrorMessage(error), true);
     loadMoreButton.hidden = true;
   } finally {
+    document.querySelector(".scans-loading-bar")?.remove();
     isLoading = false;
     loadMoreButton.disabled = false;
     searchInput.disabled = false;

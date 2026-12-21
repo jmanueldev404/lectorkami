@@ -12,7 +12,6 @@ from app.shared.pagination import PaginatedResponse, PaginationParams
 router = APIRouter()
 
 
-# Gestiona la operación correspondiente del módulo de clasificación.
 @router.get("/works", response_model=PaginatedResponse[RankingEntryRead])
 async def works_ranking(
     db: Annotated[AsyncSession, Depends(get_db)],
@@ -31,7 +30,6 @@ async def works_ranking(
     )
 
 
-# Gestiona la operación correspondiente del módulo de clasificación.
 @router.get("/works/{work_id}/stats", response_model=list[DailyStatRead])
 async def work_stats(
     work_id: int,

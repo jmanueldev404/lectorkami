@@ -11,14 +11,14 @@
 import { fetchCurrentUser, logoutUser } from "../api/auth-api.js";
 import {
   clearToken,
-  getRefreshToken,
+  hasSession,
   getSessionUser,
-  getToken,
   saveSessionUser,
 } from "../storage/session-store.js";
 import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 import { initNotificationMenu } from "./notifications-menu.js";
+import "./loading-indicator.js";
 
 // === SECCIÓN 1: INICIALIZACIÓN DE BÚSQUEDA Y SESIÓN ===
 export function initHeader() {
@@ -28,9 +28,9 @@ export function initHeader() {
   const searchForm = document.getElementById("headerSearchForm");
   const searchInput = document.getElementById("headerSearchInput");
   const searchToggle = document.getElementById("headerSearchToggleBtn");
-  const hasSession = Boolean(getToken() || getRefreshToken());
+  const userHasSession = hasSession();
 
-  if (actionsContainer && hasSession) {
+  if (actionsContainer && userHasSession) {
     initAccountMenu(actionsContainer);
     initNotificationMenu(actionsContainer);
   }
@@ -154,6 +154,9 @@ function initAccountMenu(container) {
       : "";
     const bio = user?.bio?.trim() || "";
     const accountId = user?.uuid || "";
+    const publicProfileHref = username
+      ? `./profile.html?username=${encodeURIComponent(username)}`
+      : "./profile.html";
 
     button.setAttribute(
       "aria-label",
@@ -169,7 +172,7 @@ function initAccountMenu(container) {
                  <div class="pm-identity">
                    <div class="pm-name-row">
                      <span class="pm-username" title="${escapeHtml(username ? `@${username}` : "Mi cuenta")}">${escapeHtml(username ? `@${username}` : "Mi cuenta")}</span>
-                     ${user.is_verified ? '<img class="verified-badge-icon pm-verified" src="./assets/icons/account/verified.svg" alt="Cuenta verificada" />' : ""}
+                     ${user.is_verified ? '<img class="verified-badge-icon pm-verified" src="./assets/icons/account/verified.svg" alt="Creador verificado" />' : ""}
                    </div>
                    ${user.email ? `<span class="pm-email">${escapeHtml(user.email)}</span>` : ""}
                    ${memberSince ? `<span class="pm-since"><span class="icon icon--calendar" aria-hidden="true"></span><span>Desde ${escapeHtml(memberSince)}</span></span>` : ""}
@@ -187,17 +190,23 @@ function initAccountMenu(container) {
              </div>
              <div class="pm-divider" aria-hidden="true"></div>
              <div class="pm-actions">
-               <a href="./profile.html" class="pm-action">
+               <a href="${publicProfileHref}" class="pm-action">
                  <span class="icon icon--profile pm-action-icon" aria-hidden="true"></span>
                  <span>Mi perfil</span>
+               </a>
+               <a href="./account-settings.html" class="pm-action">
+                 <span class="icon icon--edit pm-action-icon" aria-hidden="true"></span>
+                 <span>Ajustes de cuenta</span>
                </a>
                <button type="button" id="accountLogoutButton" class="pm-action pm-logout">
                  <span class="icon icon--logout pm-action-icon" aria-hidden="true"></span>
                  <span>Cerrar sesión</span>
                </button>
              </div>`
-          : `<p class="pm-status" role="status">${escapeHtml(statusMessage)}</p>
-             <div class="pm-actions"><a class="pm-action" href="./login.html">Iniciar sesión</a></div>`
+          : statusMessage === "__loading__"
+            ? `<div class="pm-loading" aria-busy="true"><kami-loading-bar></kami-loading-bar><span class="skeleton-lines" aria-hidden="true"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div>`
+            : `<p class="pm-status" role="status">${escapeHtml(statusMessage)}</p>
+               <div class="pm-actions"><a class="pm-action" href="./login.html">Iniciar sesión</a></div>`
       }
       ${statusMessage && user ? `<p class="pm-status" role="status">${escapeHtml(statusMessage)}</p>` : ""}
     `;
@@ -215,7 +224,7 @@ function initAccountMenu(container) {
     }, { once: true });
   }
 
-  renderAccountMenu(cachedUser, cachedUser ? "" : "Cargando los datos de tu cuenta...");
+  renderAccountMenu(cachedUser, cachedUser ? "" : "__loading__");
 
   button.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -270,8 +279,7 @@ function initAccountMenu(container) {
     if (!clickedElement?.closest("#accountLogoutButton")) return;
 
     try {
-      const refreshToken = getRefreshToken();
-      if (refreshToken) await logoutUser(refreshToken);
+      if (hasSession()) await logoutUser();
     } catch {
       // Cierra la sesión local incluso si el servidor no responde ahora.
     } finally {
@@ -293,7 +301,7 @@ function initAccountMenu(container) {
       saveSessionUser(freshUser);
       renderAccountMenu(freshUser);
     } catch (error) {
-      if (!getToken()) return;
+      if (!hasSession()) return;
       renderAccountMenu(
         cachedUser,
         cachedUser

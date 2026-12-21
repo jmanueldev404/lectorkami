@@ -37,13 +37,11 @@ from app.shared.pagination import PaginatedResponse, PaginationParams
 router = APIRouter()
 
 
-# Obtiene el registro solicitado.
 @router.get("/roles", response_model=list[ScanRoleRead])
 async def get_scan_roles(db: Annotated[AsyncSession, Depends(get_db)]):
     return await list_scan_roles(db)
 
 
-# Obtiene el registro solicitado.
 @router.get("", response_model=PaginatedResponse[ScanGroupSummaryRead])
 async def get_scan_groups(
     db: Annotated[AsyncSession, Depends(get_db)],
@@ -60,7 +58,6 @@ async def get_scan_groups(
     )
 
 
-# Obtiene el registro solicitado.
 @router.get("/mine", response_model=list[ScanGroupDetailRead])
 async def get_my_scan_groups(
     current_user: Annotated[User, Depends(get_current_user)],
@@ -93,7 +90,6 @@ async def create_group(
     return await create_scan_group(db, data, owner_id=current_user.id)
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 @router.patch("/{group_id}", response_model=ScanGroupDetailRead)
 async def patch_group(
     group_id: int,
@@ -142,7 +138,6 @@ async def apply_to_group(
     return await create_application(db, group_id, current_user.id, data)
 
 
-# Obtiene el registro solicitado.
 @router.get("/{group_id}/applications", response_model=list[ScanApplicationRead])
 async def get_group_applications(
     group_id: int,
@@ -153,7 +148,6 @@ async def get_group_applications(
     return await list_applications(db, group_id, current_user, status_filter=status_filter)
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 @router.patch(
     "/{group_id}/applications/{application_id}",
     response_model=ScanApplicationRead,

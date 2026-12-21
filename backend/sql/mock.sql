@@ -1,6 +1,8 @@
 -- =============================================================================
 -- LectorKami mock records for development and testing.
 -- Run this script after creating the current schema with db.sql.
+-- Test accounts scan@test.com, lector01@test.com, lector02@test.com,
+-- critico@test.com and admin@test.com all use the password KamiTest123!.
 -- =============================================================================
 
 TRUNCATE notifications, reports, audit_log,
@@ -22,13 +24,14 @@ INSERT INTO roles (name, display_name, description) VALUES
     ('admin',     'Administrador', 'Control total de la plataforma, usuarios y roles')
 ON CONFLICT (name) DO NOTHING;
 
-INSERT INTO users (id, username, email, hashed_password, is_active, is_verified,avatar_url,banner_url)
+INSERT INTO users (id, username, email, hashed_password, is_active, is_verified, email_verified, avatar_url, banner_url)
 OVERRIDING SYSTEM VALUE VALUES
-    (1, 'manuel7xs', 'manuel7xs@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$PfLZwyoPAv/rl4sDGprmLg$DQiCSysgYFHWdXPCWXUBym9iARCR5yR6mwWOXuQjsKg', true, true, 'https://s2.cdnlxd.xyz/avatars/gqjoqnqwzqr3z42t_1787169934547.webp?v=1787169934793', 'https://picsum.photos/seed/lectorkami-banner/1200/500'),
-    (2, 'scanmaster', 'scan@test.com', '$argon2id$v=19$m=65536,t=3,p=4$PLACEHOLDER$REEMPLAZA_ESTO', TRUE, FALSE, NULL, NULL),
-    (3, 'lector01', 'lector01@test.com', '$argon2id$v=19$m=65536,t=3,p=4$PLACEHOLDER$REEMPLAZA_ESTO', TRUE, FALSE, NULL, NULL),
-    (4, 'lector02', 'lector02@test.com', '$argon2id$v=19$m=65536,t=3,p=4$PLACEHOLDER$REEMPLAZA_ESTO', TRUE, FALSE, NULL, NULL),
-    (5, 'critico', 'critico@test.com', '$argon2id$v=19$m=65536,t=3,p=4$PLACEHOLDER$REEMPLAZA_ESTO', TRUE, FALSE, NULL, NULL)
+    (1, 'manuel7xs', 'manuel7xs@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$PfLZwyoPAv/rl4sDGprmLg$DQiCSysgYFHWdXPCWXUBym9iARCR5yR6mwWOXuQjsKg', true, true, false, 'https://s2.cdnlxd.xyz/avatars/gqjoqnqwzqr3z42t_1787169934547.webp?v=1787169934793', 'https://picsum.photos/seed/lectorkami-banner/1200/500'),
+    (2, 'scanmaster', 'scan@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (3, 'lector01', 'lector01@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (4, 'lector02', 'lector02@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (5, 'critico', 'critico@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (6, 'admin_test', 'admin@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL)
 ON CONFLICT (id) DO NOTHING;
 
 -- =============================================================================
@@ -41,7 +44,9 @@ FROM (VALUES
     (2, 'reader'),
     (3, 'reader'),
     (4, 'reader'),
-    (5, 'reader')
+    (5, 'reader'),
+    (6, 'admin'),
+    (6, 'reader')
 ) AS v(user_id, role_name)
 JOIN roles r ON r.name = v.role_name
 JOIN users u ON u.id = v.user_id
@@ -93,7 +98,7 @@ INSERT INTO works (
 OVERRIDING SYSTEM VALUE VALUES
     (1, 'Solo Leveling', 'solo-leveling',
         'En un mundo donde portales conectan la Tierra con mazmorras llenas de monstruos, Sung Jin-Woo es conocido como el cazador más débil de la humanidad. Tras sobrevivir de milagro a una mazmorra doble mortal, despierta un sistema misterioso que le permite subir de nivel sin límites.',
-        NULL, NULL,
+        'obra/manhwa/solo-leveling/portada/cover.webp','obra/manhwa/solo-leveling/portada/banner.webp',
         'manhwa', 'completed', 'shonen', 'Chugong / Dubu (REDICE Studio)', 2018, FALSE, TRUE, 1280,
         NOW() - INTERVAL '2 hours', 2),
     (2, 'Omniscient Reader', 'omniscient-reader',
@@ -155,14 +160,14 @@ ON CONFLICT (id) DO NOTHING;
 
 UPDATE works
 SET cover_url = CASE id
-        WHEN 1 THEN 'http://localhost:9000/comic/manhua/solo-leveling/portada/portada.webp'
+        WHEN 1 THEN 'https://picsum.photos/id/1065/400/600'
         WHEN 2 THEN 'https://picsum.photos/id/1035/400/600'
         WHEN 3 THEN 'https://picsum.photos/id/1045/400/600'
         WHEN 4 THEN 'https://picsum.photos/id/1055/400/600'
         ELSE cover_url
     END,
     banner_url = CASE id
-        WHEN 1 THEN 'http://localhost:9000/comic/manhua/solo-leveling/portada/portada.webp'
+        WHEN 1 THEN 'https://picsum.photos/id/1065/1200/400'
         WHEN 2 THEN 'https://picsum.photos/id/1035/1200/400'
         WHEN 3 THEN 'https://picsum.photos/id/1045/1200/400'
         WHEN 4 THEN 'https://picsum.photos/id/1055/1200/400'
@@ -184,6 +189,17 @@ SET cover_url = CASE id
         ELSE views_count
     END
 WHERE id BETWEEN 1 AND 12;
+
+-- Metrica diaria historica para probar rankings por dia, semana y mes.
+INSERT INTO work_daily_stats (work_id, stat_date, views_count, bookmarks_gained)
+SELECT work_id, CURRENT_DATE - days_ago, views_count, 0
+FROM (VALUES
+    (1, 0, 240), (2, 0, 185), (3, 1, 160), (4, 2, 130),
+    (5, 4, 115), (6, 6, 95), (7, 8, 80), (8, 12, 70),
+    (9, 16, 55), (10, 22, 45), (11, 27, 35), (12, 29, 25)
+) AS daily(work_id, days_ago, views_count)
+ON CONFLICT (work_id, stat_date)
+DO UPDATE SET views_count = EXCLUDED.views_count;
 
 INSERT INTO work_genres (work_id, genre_id)
 SELECT genre_map.work_id, genres.id
@@ -260,7 +276,15 @@ ON CONFLICT (user_id, chapter_id) DO NOTHING;
 -- =============================================================================
 -- 8. RATINGS AND COMMENTS
 -- =============================================================================
-INSERT INTO work_ratings (user_id, work_id, score) VALUES
+-- Distribuye puntuaciones en tres ventanas para comprobar rankings temporales.
+INSERT INTO work_ratings (user_id, work_id, score, updated_at)
+SELECT user_id, work_id, score,
+    CASE
+        WHEN user_id = 3 THEN NOW() - INTERVAL '20 days'
+        WHEN user_id = 4 THEN NOW() - INTERVAL '5 days'
+        ELSE NOW()
+    END
+FROM (VALUES
     (3, 1, 9.0), (3, 2, 10.0), (3, 5, 9.5),
     (4, 4, 8.0), (4, 3, 7.5), (4, 6, 9.0),
     (5, 1, 7.0), (5, 2, 8.5), (5, 3, 8.0),
@@ -271,6 +295,7 @@ INSERT INTO work_ratings (user_id, work_id, score) VALUES
     (3, 10, 9.5), (4, 10, 9.0), (5, 10, 9.5),
     (3, 11, 9.0), (4, 11, 9.5), (5, 11, 9.0),
     (3, 12, 9.5), (4, 12, 9.0), (5, 12, 9.5)
+) AS ratings(user_id, work_id, score)
 ON CONFLICT DO NOTHING;
 
 INSERT INTO comments (user_id, work_id, content, is_spoiler) VALUES

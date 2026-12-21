@@ -26,7 +26,6 @@ from app.shared.pagination import PaginatedResponse, PaginationParams
 router = APIRouter()
 
 
-# Obtiene el registro solicitado.
 @router.get("/library", response_model=PaginatedResponse[LibraryEntryRead])
 async def get_my_library(
     current_user: Annotated[User, Depends(get_current_user)],
@@ -76,7 +75,6 @@ async def save_read_progress(
     return await upsert_read_progress(db, current_user.id, data)
 
 
-# Lista los registros disponibles.
 @router.get("/progress/work/{work_id}", response_model=list[ReadProgressRead])
 async def list_progress_for_work(
     work_id: int,

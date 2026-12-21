@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Verificar correo — LectorKami</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
+    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/footer.css" />
+    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="./css/components/auth-forms.css" />
+  </head>
+  <body>
+    <div id="appShell" class="app-shell sidebar-collapsed">
+      <aside id="appSidebarMount" class="app-sidebar"></aside>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+      <div class="app-main-wrapper">
+        <header id="appHeaderMount" class="app-header"></header>
+        <main class="app-content interior-page">
+          <div class="page-container auth-container">
+            <header class="page-heading">
+              <p class="page-kicker">Un paso más</p>
+              <h1 id="verifyEmailTitle" class="page-title">Verifica tu correo</h1>
+              <p class="page-intro">Abre el enlace que enviamos a tu correo para confirmar que te pertenece.</p>
+            </header>
+            <p id="verifyEmailMessage" class="form-message" role="status" aria-live="polite"></p>
+            <p id="verifyEmailActions" class="auth-switch" hidden>
+              <a id="verifyEmailSettingsLink" href="./account-settings.html#email-verification" hidden>Volver a ajustes de cuenta</a>
+              <a id="verifyEmailLoginLink" href="./login.html" hidden>Volver a iniciar sesión</a>
+            </p>
+          </div>
+        </main>
+        <footer id="appFooterMount" class="app-footer"></footer>
+      </div>
+    </div>
+    <script type="module" src="./js/pages/verify-email-controller.js"></script>
+  </body>
+</html>

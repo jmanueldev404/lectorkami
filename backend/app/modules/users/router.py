@@ -14,7 +14,6 @@ from app.utils.files import read_image_upload
 router = APIRouter()
 
 
-# Gestiona la operación correspondiente del módulo de usuarios.
 @router.patch("/me", response_model=PublicUserProfileRead)
 async def edit_my_profile(
     data: UserProfileUpdateRequest,

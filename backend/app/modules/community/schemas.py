@@ -3,7 +3,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 # Define el esquema o componente RatingUpsertRequest del módulo de comunidad.
@@ -31,11 +31,31 @@ class CommentCreateRequest(BaseModel):
     content: str = Field(..., min_length=1, max_length=2000)
     is_spoiler: bool = False
 
+    @field_validator("content", mode="before")
+    @classmethod
+    def strip_content(cls, value: str) -> str:
+        if not isinstance(value, str):
+            return value
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("El comentario no puede estar vacío")
+        return cleaned
+
 
 # Define el esquema o componente CommentUpdateRequest del módulo de comunidad.
 class CommentUpdateRequest(BaseModel):
     content: str | None = Field(default=None, min_length=1, max_length=2000)
     is_spoiler: bool | None = None
+
+    @field_validator("content", mode="before")
+    @classmethod
+    def strip_content(cls, value: str | None) -> str | None:
+        if value is None or not isinstance(value, str):
+            return value
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("El comentario no puede estar vacío")
+        return cleaned
 
 
 # Define el esquema o componente CommentAuthorRead del módulo de comunidad.

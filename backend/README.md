@@ -129,5 +129,15 @@ Abre una terminal en esta carpeta (`backend/`).
 respalda los datos y aplica manualmente los cambios de esquema necesarios
 siguiendo la [guía de base de datos](docs/base-de-datos.md).
 
+Para separar la verificación del correo de la insignia de creador en una base
+que ya existe, aplica esta migración antes de iniciar la API:
+
+```bash
+psql -h localhost -U USUARIO -d NOMBRE_BASE -f sql/migrations/20261220_add_email_verified.sql
+```
+
+Las cuentas existentes quedan con el correo pendiente de verificación; la
+migración conserva su estado `is_verified` de creador.
+
 No ejecutes `sql/mock.sql` en una base que quieras conservar: empieza truncando
 tablas y reiniciando sus identificadores.

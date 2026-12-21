@@ -11,6 +11,7 @@ from sqlalchemy.orm import selectinload
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.exceptions import ForbiddenException, UnauthorizedException
+from app.core.redis import is_access_token_revoked
 from app.core.security import decode_access_token
 from app.models.auth import User, UserRole
 
@@ -54,6 +55,10 @@ async def get_current_user(
     # Verifica que sea un token de acceso ("access") y contenga sujeto ("sub").
     if payload.get("type") != "access" or not payload.get("sub"):
         raise UnauthorizedException("Tipo de token inválido")
+
+    # Rechaza tokens revocados por cierre de sesión aunque aún no hayan expirado.
+    if await is_access_token_revoked(credentials.credentials, payload):
+        raise UnauthorizedException("Token revocado")
 
     # Convierte el identificador de usuario ("sub") a entero.
     try:

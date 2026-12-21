@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0e17" />
-    <title>Obra — LectorKami</title>
+    <title>Detalle de obra — LectorKami</title>
     <link rel="icon" type="image/png" href="./assets/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +16,8 @@
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y DETALLE DE OBRA === -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -34,8 +36,9 @@
 
         <!-- === SECCIÓN: CONTENIDO DE DETALLE Y CAPÍTULOS === -->
         <main class="app-content interior-page work-detail-page">
-          <div id="workContent" aria-live="polite">
-            <p class="page-status work-loading">Cargando la historia...</p>
+          <div id="workContent" aria-live="polite" aria-busy="true">
+            <kami-loading-bar class="loading-bar--spaced"></kami-loading-bar>
+            <div class="work-loading-skeleton" aria-hidden="true"><span class="skeleton-heading-line"></span><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div>
           </div>
 
           <div id="workDetailLayout" class="work-detail-layout" hidden>
@@ -47,7 +50,7 @@
                   <div class="work-panel-title-group">
                     <span class="icon icon--catalog" aria-hidden="true"></span>
                     <h2 id="chaptersTitle">Capítulos</h2>
-                    <span id="chapterCount" class="chapter-count-badge">—</span>
+                    <span id="chapterCount" class="chapter-count-badge" aria-label="Cargando capítulos"><span class="skeleton-text-line" aria-hidden="true"></span></span>
                   </div>
                   <button id="chapterSortToggle" class="chapter-sort-toggle" type="button" aria-label="Ordenar capítulos más antiguos primero">
                     <span class="icon icon--chevron-down" aria-hidden="true"></span>

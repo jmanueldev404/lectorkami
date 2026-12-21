@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.exceptions import NotFoundException
+from app.core.redis import invalidate_content_cache
 from app.models.chapters import Chapter
 from app.models.reading import ChapterReadProgress, UserLibrary
 from app.models.works import Work, WorkGenre
@@ -20,7 +21,6 @@ from app.modules.works.service import _to_summary, get_latest_chapter_numbers
 from app.shared.pagination import PaginatedResponse
 
 
-# Gestiona la operación correspondiente del módulo de lectura.
 def _to_library_read(
     entry: UserLibrary,
     *,
@@ -41,7 +41,6 @@ def _to_library_read(
     )
 
 
-# Carga los datos requeridos.
 async def _load_library_entry(
     db: AsyncSession,
     user_id: int,
@@ -62,7 +61,6 @@ async def _load_library_entry(
     return await db.scalar(stmt)
 
 
-# Lista los registros disponibles.
 async def list_user_library(
     db: AsyncSession,
     user_id: int,
@@ -108,7 +106,6 @@ async def list_user_library(
     )
 
 
-# Gestiona la operación correspondiente del módulo de lectura.
 async def upsert_library_entry(
     db: AsyncSession,
     user_id: int,
@@ -140,6 +137,7 @@ async def upsert_library_entry(
     )
     await db.execute(stmt)
     await db.commit()
+    await invalidate_content_cache()
 
     loaded = await _load_library_entry(db, user_id, data.work_id)
     assert loaded is not None
@@ -164,9 +162,9 @@ async def remove_library_entry(
 
     await db.delete(entry)
     await db.commit()
+    await invalidate_content_cache()
 
 
-# Gestiona la operación correspondiente del módulo de lectura.
 async def upsert_read_progress(
     db: AsyncSession,
     user_id: int,
@@ -217,7 +215,6 @@ async def upsert_read_progress(
     return ReadProgressRead.model_validate(progress)
 
 
-# Obtiene el registro solicitado.
 async def get_work_read_progress(
     db: AsyncSession,
     user_id: int,

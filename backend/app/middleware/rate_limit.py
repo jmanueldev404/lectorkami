@@ -30,10 +30,9 @@ class RateRule:
 
 
 def _match_rule(method: str, path: str) -> RateRule | None:
-    if not path.startswith("/api/v1/"):
-        return None
-
     upper = method.upper()
+    if upper == "OPTIONS" or not path.startswith("/api/v1/"):
+        return None
     strict_limit = max(1, settings.RATE_LIMIT_STRICT_PER_MINUTE)
     global_limit = max(1, settings.RATE_LIMIT_GLOBAL_PER_MINUTE)
 
@@ -42,6 +41,8 @@ def _match_rule(method: str, path: str) -> RateRule | None:
         ("POST", "/api/v1/auth/register"): "auth_register",
         ("POST", "/api/v1/auth/password-reset/request"): "auth_reset_req",
         ("POST", "/api/v1/auth/password-reset/confirm"): "auth_reset_cfm",
+        ("POST", "/api/v1/auth/email-verification/request"): "auth_verify_req",
+        ("POST", "/api/v1/auth/email-verification/confirm"): "auth_verify_cfm",
         ("POST", "/api/v1/moderation/reports"): "reports",
     }
     bucket = strict_routes.get((upper, path))

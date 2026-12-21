@@ -38,6 +38,11 @@ class WorkCreateRequest(BaseModel):
     is_published: bool = True
     genre_ids: list[int] = Field(default_factory=list)
 
+    @field_validator("title", mode="before")
+    @classmethod
+    def strip_title(cls, value: str) -> str:
+        return value.strip() if isinstance(value, str) else value
+
     @field_validator("cover_url", "banner_url")
     @classmethod
     def validate_work_urls(cls, value: str | None) -> str | None:
@@ -60,6 +65,11 @@ class WorkUpdateRequest(BaseModel):
     is_nsfw: bool | None = None
     is_published: bool | None = None
     genre_ids: list[int] | None = None
+
+    @field_validator("title", mode="before")
+    @classmethod
+    def strip_title(cls, value: str | None) -> str | None:
+        return value.strip() if isinstance(value, str) else value
 
     @field_validator("cover_url", "banner_url")
     @classmethod

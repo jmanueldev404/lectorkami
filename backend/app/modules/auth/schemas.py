@@ -11,14 +11,12 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=8, max_length=128)
 
-    # Gestiona la operación correspondiente del módulo de autenticación.
-    @field_validator("username")
+    @field_validator("username", mode="before")
     @classmethod
     def normalize_username(cls, value: str) -> str:
-        return value.strip().lower()
+        return value.strip().lower() if isinstance(value, str) else value
 
-    # Gestiona la operación correspondiente del módulo de autenticación.
-    @field_validator("email")
+    @field_validator("email", mode="before")
     @classmethod
     def normalize_email(cls, value: EmailStr) -> str:
         return str(value).strip().lower()
@@ -29,15 +27,30 @@ class LoginRequest(BaseModel):
     login: str = Field(..., min_length=3, max_length=255)
     password: str = Field(..., min_length=1, max_length=128)
 
-    @field_validator("login")
+    @field_validator("login", mode="before")
     @classmethod
     def normalize_login(cls, value: str) -> str:
-        return value.strip()
+        return value.strip() if isinstance(value, str) else value
 
 
 # Define el esquema o componente RefreshTokenRequest del módulo de autenticación.
 class RefreshTokenRequest(BaseModel):
     refresh_token: str = Field(..., min_length=10)
+
+
+# Solicitud para reenviar el correo de verificación de cuenta.
+class EmailVerificationRequest(BaseModel):
+    email: EmailStr
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value: EmailStr) -> str:
+        return str(value).strip().lower()
+
+
+# Confirmación del código/enlace de verificación de correo.
+class EmailVerificationConfirmRequest(BaseModel):
+    token: str = Field(..., min_length=20, max_length=255)
 
 
 # Define el esquema o componente LogoutRequest del módulo de autenticación.
@@ -49,8 +62,7 @@ class LogoutRequest(BaseModel):
 class PasswordResetRequest(BaseModel):
     email: EmailStr
 
-    # Gestiona la operación correspondiente del módulo de autenticación.
-    @field_validator("email")
+    @field_validator("email", mode="before")
     @classmethod
     def normalize_email(cls, value: EmailStr) -> str:
         return str(value).strip().lower()
@@ -63,9 +75,9 @@ class PasswordResetConfirmRequest(BaseModel):
 
 
 # Define el esquema o componente TokenPairResponse del módulo de autenticación.
+# El refresh token viaja en una cookie HttpOnly y no se expone en el cuerpo JSON.
 class TokenPairResponse(BaseModel):
     access_token: str
-    refresh_token: str
     token_type: str = "bearer"
     expires_in: int
 
@@ -83,6 +95,7 @@ class UserReadResponse(BaseModel):
     bio: str | None = None
     is_active: bool
     is_verified: bool
+    email_verified: bool
     roles: list[str] = []
     created_at: datetime
 

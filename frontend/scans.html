@@ -16,6 +16,8 @@
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y SCANLATIONS === -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -58,7 +60,7 @@
             </section>
 
             <p id="scanStatus" class="page-status" aria-live="polite"></p>
-            <div id="scansGrid" class="scan-groups-grid"></div>
+            <div id="scansGrid" class="scan-groups-grid" aria-busy="true"><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div></div>
             <button id="loadMoreScans" class="btn-outline-accent page-more-button" type="button" hidden>
               Mostrar más equipos
             </button>

@@ -16,6 +16,8 @@
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y NOVEDADES === -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -39,22 +41,22 @@
               <p class="page-kicker">LectorKami · blog del sistema</p>
               <h1 class="page-title">Hilo de actualizaciones</h1>
               <p class="page-intro">
-                Sigue la evolución de la plataforma: consulta lo que incluye la versión actual y las novedades que vendrán.
+                Consulta las mejoras y correcciones incluidas en cada versión.
               </p>
             </header>
 
             <section class="changelog-overview" aria-label="Resumen de versiones">
               <article class="changelog-stat-card">
-                <span>PLATAFORMA WEB</span>
-                <div><strong id="currentReleaseVersion">0.1.3</strong><small class="changelog-pill is-current">Versión actual</small></div>
+                <span>VERSIÓN ACTUAL</span>
+                <div><strong id="currentReleaseVersion">0.1.4</strong><small class="changelog-pill is-current">Versión actual</small></div>
               </article>
               <article class="changelog-stat-card">
                 <span>TRAYECTORIA</span>
-                <div><strong id="releaseCount">2 versiones</strong><small id="releaseStartYear" class="changelog-pill">Desde 2026</small></div>
+                <div><strong id="releaseCount">5 versiones</strong><small id="releaseStartYear" class="changelog-pill">Desde 2026</small></div>
               </article>
               <article class="changelog-stat-card">
-                <span>PRÓXIMA ACTUALIZACIÓN</span>
-                <div><strong id="nextReleaseVersion">v0.1.4</strong><small id="nextReleaseStatus" class="changelog-pill is-pending">En preparación</small></div>
+                <span>PUBLICADA</span>
+                <div><strong id="currentReleaseDate">20 dic 2026</strong></div>
               </article>
             </section>
 
@@ -71,27 +73,22 @@
                 <nav id="changelogVersionNav" class="changelog-version-nav" aria-label="Saltar a una versión">
                   <span class="changelog-version-nav-title">EN ESTE HILO</span>
                   <a id="upcomingReleaseLink" href="#upcoming-update">
-                    <span class="changelog-nav-marker is-pending" aria-hidden="true">
+                    <span class="changelog-nav-marker is-upcoming" aria-hidden="true">
                       <span class="icon icon--updates" aria-hidden="true"></span>
                     </span>
-                    <span><strong id="upcomingNavVersion">v0.1.4</strong><small id="upcomingNavStatus">En preparación</small></span>
+                    <span><strong id="upcomingNavVersion">v0.1.5</strong><small id="upcomingNavStatus">Fecha por definir</small></span>
                   </a>
                 </nav>
 
                 <div class="changelog-thread" aria-label="Hilo cronológico de versiones">
-                  <aside id="upcoming-update" class="changelog-upcoming-card" aria-label="Próxima actualización">
-                    <span class="changelog-upcoming-indicator" aria-hidden="true">
-                      <span class="icon icon--updates" aria-hidden="true"></span>
-                    </span>
+                  <aside id="upcoming-update" class="changelog-upcoming-card" aria-label="Próxima versión">
+                    <span class="changelog-upcoming-indicator" aria-hidden="true"><span class="icon icon--updates" aria-hidden="true"></span></span>
                     <div>
-                      <span id="upcomingReleaseLabel" class="changelog-version-label">VISTA PREVIA · v0.1.4</span>
-                      <p id="upcomingReleaseSummary">Estamos puliendo la navegación y los menús para que la experiencia sea más clara y cómoda.</p>
+                      <span id="upcomingReleaseLabel" class="changelog-version-label">PRÓXIMA VERSIÓN · v0.1.5</span>
+                      <p id="upcomingReleaseSummary">Estamos preparando la siguiente actualización.</p>
                     </div>
-                    <span id="upcomingReleaseStatus" class="changelog-pill is-pending">En preparación</span>
+                    <span id="upcomingReleaseStatus" class="changelog-pill">Fecha por definir</span>
                   </aside>
-                  <ul id="upcomingReleaseChanges" class="changelog-preview-list" aria-label="Cambios previstos"></ul>
-                  <p id="upcomingReleaseNote" class="changelog-preview-note">Esta vista previa describe cambios en preparación y puede actualizarse antes de publicar la versión.</p>
-
                   <div id="changelogVersionList" class="changelog-version-list" aria-label="Historial de versiones"></div>
                 </div>
               </div>

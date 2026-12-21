@@ -1,0 +1,31 @@
+/* Barra de carga indeterminada usada por el componente kami-loading-bar. */
+kami-loading-bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-container-high);
+}
+
+kami-loading-bar::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: var(--turquoise);
+  content: "";
+  animation: loading-bar-slide 1.2s ease-in-out infinite;
+}
+
+.loading-bar--spaced { margin-block: 0.75rem 1rem; }
+
+@keyframes loading-bar-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(280%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  kami-loading-bar::after { animation-duration: 3s; }
+}

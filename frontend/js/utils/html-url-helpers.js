@@ -68,3 +68,31 @@ export function createRankingSkeletonHtml(count = 5) {
     </div>
   `;
 }
+
+export function createLinesSkeletonHtml(count = 3, className = "") {
+  return `<span class="skeleton-lines ${escapeHtml(className)}" aria-hidden="true">${Array.from(
+    { length: count },
+    (_, index) => `<span class="skeleton-text-line${index === count - 1 ? " is-short" : ""}"></span>`,
+  ).join("")}</span>`;
+}
+
+export function createScanSkeletonCardsHtml(count = 8) {
+  return Array.from({ length: count }, () => `
+    <div class="scan-skeleton-card" aria-hidden="true">
+      <span class="scan-skeleton-logo"></span>
+      <span class="scan-skeleton-copy">
+        <span class="skeleton-text-line"></span>
+        <span class="skeleton-text-line is-short"></span>
+      </span>
+    </div>
+  `).join("");
+}
+
+export function createChapterSkeletonHtml(count = 6) {
+  return Array.from({ length: count }, () => `
+    <div class="skeleton-chapter-row" aria-hidden="true">
+      <span class="skeleton-text-line"></span>
+      <span class="skeleton-text-line is-short"></span>
+    </div>
+  `).join("");
+}

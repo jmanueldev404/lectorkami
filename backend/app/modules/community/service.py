@@ -1,4 +1,6 @@
 # Implementa la lógica de negocio del módulo de comunidad.
+import re
+
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
@@ -10,9 +12,11 @@ from app.core.exceptions import (
     ForbiddenException,
     NotFoundException,
 )
+from app.core.redis import invalidate_content_cache
 from app.models.auth import User
 from app.models.chapters import Chapter
 from app.models.community import Comment, CommentReaction, UserFollow, WorkRating
+from app.models.notifications import Notification
 from app.models.works import Work
 from app.modules.community.schemas import (
     CommentAuthorRead,
@@ -29,7 +33,6 @@ from app.shared.pagination import PaginatedResponse
 from app.shared.serializers import build_storage_url
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 def _to_comment_read(comment: Comment) -> CommentRead:
     author_read: CommentAuthorRead | None = None
     if getattr(comment, "user", None) is not None:
@@ -57,7 +60,6 @@ def _to_comment_read(comment: Comment) -> CommentRead:
     )
 
 
-# Carga los datos requeridos.
 async def _load_comment(db: AsyncSession, comment_id: int) -> Comment | None:
     stmt = (
         select(Comment)
@@ -67,7 +69,6 @@ async def _load_comment(db: AsyncSession, comment_id: int) -> Comment | None:
     return await db.scalar(stmt)
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 async def upsert_rating(
     db: AsyncSession,
     user_id: int,
@@ -93,6 +94,7 @@ async def upsert_rating(
     )
     await db.execute(stmt)
     await db.commit()
+    await invalidate_content_cache()
 
     rating = await db.scalar(
         select(WorkRating).where(
@@ -104,7 +106,6 @@ async def upsert_rating(
     return RatingRead.model_validate(rating)
 
 
-# Obtiene el registro solicitado.
 async def get_user_rating(
     db: AsyncSession,
     user_id: int,
@@ -121,7 +122,6 @@ async def get_user_rating(
     return RatingRead.model_validate(rating)
 
 
-# Lista los registros disponibles.
 async def list_comments(
     db: AsyncSession,
     *,
@@ -186,6 +186,7 @@ async def create_comment(
         if chapter is None:
             raise BadRequestException("El capítulo no pertenece a la obra indicada")
 
+    parent: Comment | None = None
     if data.parent_id is not None:
         parent = await db.scalar(
             select(Comment).where(
@@ -200,15 +201,74 @@ async def create_comment(
         if parent.chapter_id != data.chapter_id:
             raise BadRequestException("La respuesta debe pertenecer al mismo contexto que el comentario padre")
 
+    content = data.content.strip()
+    mentioned_usernames = {
+        name.lower()
+        for name in re.findall(r"@([a-zA-Z0-9_.-]{3,50})", content)
+    }
+    mention_targets: list[User] = []
+    if mentioned_usernames:
+        mention_targets = list(
+            (
+                await db.scalars(
+                    select(User).where(
+                        User.username.in_(list(mentioned_usernames)),
+                        User.is_active.is_(True),
+                    )
+                )
+            ).all()
+        )
+
     comment = Comment(
         user_id=user_id,
         work_id=data.work_id,
         chapter_id=data.chapter_id,
         parent_id=data.parent_id,
-        content=data.content.strip(),
+        content=content,
         is_spoiler=data.is_spoiler,
     )
     db.add(comment)
+    await db.flush()
+
+    notified_user_ids: set[int] = set()
+    if parent is not None and parent.user_id != user_id:
+        notified_user_ids.add(parent.user_id)
+        db.add(
+            Notification(
+                user_id=parent.user_id,
+                type="comment_reply",
+                category="activity",
+                title="Respondieron a tu comentario",
+                message=content[:180],
+                link_url=(
+                    f"/works/{work.slug}/chapters/{data.chapter_id}"
+                    if data.chapter_id is not None
+                    else f"/works/{work.slug}"
+                ),
+            )
+        )
+
+    author_username = await db.scalar(select(User.username).where(User.id == user_id))
+    link_url = (
+        f"/works/{work.slug}/chapters/{data.chapter_id}"
+        if data.chapter_id is not None
+        else f"/works/{work.slug}"
+    )
+    for target in mention_targets:
+        if target.id == user_id or target.id in notified_user_ids:
+            continue
+        notified_user_ids.add(target.id)
+        db.add(
+            Notification(
+                user_id=target.id,
+                type="mention",
+                category="activity",
+                title=f"{author_username or 'Alguien'} te mencionó",
+                message=content[:180],
+                link_url=link_url,
+            )
+        )
+
     await db.commit()
 
     loaded = await _load_comment(db, comment.id)
@@ -368,7 +428,6 @@ async def unfollow_user(
     return await get_follow_summary(db, following_id, current_user_id=follower_id)
 
 
-# Obtiene el registro solicitado.
 async def get_follow_summary(
     db: AsyncSession,
     user_id: int,

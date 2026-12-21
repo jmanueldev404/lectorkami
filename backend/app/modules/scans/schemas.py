@@ -51,6 +51,11 @@ class ScanGroupCreateRequest(BaseModel):
     discord_url: str | None = Field(default=None, max_length=500)
     donation_url: str | None = Field(default=None, max_length=500)
 
+    @field_validator("name", mode="before")
+    @classmethod
+    def strip_name(cls, value: str) -> str:
+        return value.strip() if isinstance(value, str) else value
+
     @field_validator("logo_url", "banner_url", "website_url", "discord_url", "donation_url")
     @classmethod
     def validate_urls(cls, value: str | None) -> str | None:
@@ -67,6 +72,11 @@ class ScanGroupUpdateRequest(BaseModel):
     discord_url: str | None = Field(default=None, max_length=500)
     donation_url: str | None = Field(default=None, max_length=500)
     is_active: bool | None = None
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def strip_name(cls, value: str | None) -> str | None:
+        return value.strip() if isinstance(value, str) else value
 
     @field_validator("logo_url", "banner_url", "website_url", "discord_url", "donation_url")
     @classmethod

@@ -20,7 +20,6 @@ from app.shared.pagination import PaginatedResponse, PaginationParams
 router = APIRouter()
 
 
-# Gestiona la operación correspondiente del módulo de moderación.
 @router.post("/reports", response_model=ReportRead, status_code=status.HTTP_201_CREATED)
 async def submit_report(
     data: ReportCreateRequest,
@@ -30,7 +29,6 @@ async def submit_report(
     return await create_report(db, current_user.id, data)
 
 
-# Obtiene el registro solicitado.
 @router.get(
     "/reports",
     response_model=PaginatedResponse[ReportRead],

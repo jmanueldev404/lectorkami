@@ -2,7 +2,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 ReportTargetType = Literal["work", "chapter", "comment", "user", "scan_group"]
 ReportStatus = Literal["pending", "reviewing", "resolved", "dismissed"]
@@ -14,6 +14,24 @@ class ReportCreateRequest(BaseModel):
     target_id: int = Field(..., gt=0)
     reason: str = Field(..., min_length=2, max_length=50)
     details: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("reason", mode="before")
+    @classmethod
+    def strip_reason(cls, value: str) -> str:
+        if not isinstance(value, str):
+            return value
+        cleaned = value.strip()
+        if len(cleaned) < 2:
+            raise ValueError("El motivo del reporte no puede estar vacío")
+        return cleaned
+
+    @field_validator("details", mode="before")
+    @classmethod
+    def strip_details(cls, value: str | None) -> str | None:
+        if value is None or not isinstance(value, str):
+            return value
+        cleaned = value.strip()
+        return cleaned or None
 
 
 # Define el esquema o componente ReportReviewRequest del módulo de moderación.

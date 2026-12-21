@@ -76,7 +76,6 @@ async def _get_recent_chapters(
     return result
 
 
-# Gestiona la operación correspondiente del módulo de inicio.
 def _to_featured_work(
     work: Work,
     category: FeaturedWorkCategory,
@@ -94,7 +93,6 @@ def _to_featured_work(
     )
 
 
-# Obtiene el registro solicitado.
 async def get_home_feed(
     db: AsyncSession,
     *,

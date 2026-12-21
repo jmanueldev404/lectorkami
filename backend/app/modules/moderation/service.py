@@ -63,7 +63,6 @@ async def create_report(
     return ReportRead.model_validate(report)
 
 
-# Lista los registros disponibles.
 async def list_reports(
     db: AsyncSession,
     *,

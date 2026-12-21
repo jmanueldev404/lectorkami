@@ -101,12 +101,11 @@ class Chapter(Base, TimestampMixin):
     title: Mapped[str | None] = mapped_column(String(255), nullable=True)
     views_count: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default="0")
 
-    # Estado de publicación y fecha efectiva de salida.
+    # Estado de publicación y fecha efectiva de salida (NULL mientras es borrador).
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
-    published_at: Mapped[datetime] = mapped_column(
+    published_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
-        nullable=False,
-        server_default=func.now(),
+        nullable=True,
     )
 
     # Obra, grupo de escaneo y usuario que subió el capítulo.

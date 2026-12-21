@@ -41,6 +41,7 @@ def create_access_token(subject: str, extra_claims: dict[str, Any] | None = None
         "type": "access",
         "iat": now,
         "exp": expire,
+        "jti": secrets.token_urlsafe(16),
     }
     if extra_claims:
         payload.update(extra_claims)

@@ -35,7 +35,6 @@ from app.shared.pagination import PaginatedResponse, PaginationParams
 router = APIRouter()
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.put("/ratings", response_model=RatingRead)
 async def rate_work(
     data: RatingUpsertRequest,
@@ -45,7 +44,6 @@ async def rate_work(
     return await upsert_rating(db, current_user.id, data)
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.get("/ratings/work/{work_id}", response_model=RatingRead | None)
 async def my_work_rating(
     work_id: int,
@@ -55,7 +53,6 @@ async def my_work_rating(
     return await get_user_rating(db, current_user.id, work_id)
 
 
-# Obtiene el registro solicitado.
 @router.get("/comments", response_model=PaginatedResponse[CommentRead])
 async def get_comments(
     db: Annotated[AsyncSession, Depends(get_db)],
@@ -76,7 +73,6 @@ async def get_comments(
     )
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.post("/comments", response_model=CommentRead, status_code=status.HTTP_201_CREATED)
 async def post_comment(
     data: CommentCreateRequest,
@@ -86,7 +82,6 @@ async def post_comment(
     return await create_comment(db, current_user.id, data)
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.patch("/comments/{comment_id}", response_model=CommentRead)
 async def edit_comment(
     comment_id: int,
@@ -114,7 +109,6 @@ async def remove_comment(
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.put("/comments/{comment_id}/reactions", response_model=ReactionRead)
 async def react_to_comment(
     comment_id: int,
@@ -136,7 +130,6 @@ async def delete_comment_reaction(
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.post("/follows/{user_id}", response_model=FollowSummaryRead)
 async def follow(
     user_id: int,
@@ -146,7 +139,6 @@ async def follow(
     return await follow_user(db, current_user.id, user_id)
 
 
-# Gestiona la operación correspondiente del módulo de comunidad.
 @router.delete("/follows/{user_id}", response_model=FollowSummaryRead)
 async def unfollow(
     user_id: int,

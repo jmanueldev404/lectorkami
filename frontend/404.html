@@ -8,20 +8,7 @@
     <title>Página no encontrada — LectorKami</title>
     <link rel="icon" type="image/png" href="./assets/logo.png" />
     <base id="appBase" href="./" />
-    <script>
-      const pathParts = window.location.pathname.split("/").filter(Boolean);
-      const frontendIndex = pathParts.lastIndexOf("frontend");
-      let appRoot;
-
-      if (frontendIndex >= 0) {
-        appRoot = `/${pathParts.slice(0, frontendIndex + 1).join("/")}/`;
-      } else {
-        pathParts.pop();
-        appRoot = `/${pathParts.length ? `${pathParts.join("/")}/` : ""}`;
-      }
-
-      document.getElementById("appBase").href = appRoot;
-    </script>
+    <script src="./js/pages/not-found-base.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,6 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -65,19 +54,6 @@
       </div>
     </div>
 
-    <script type="module">
-      import { initPageShell } from "./js/components/app-shell.js";
-
-      initPageShell();
-
-      document.getElementById("goBackButton")?.addEventListener("click", () => {
-        if (window.history.length > 1 && document.referrer) {
-          window.history.back();
-          return;
-        }
-
-        window.location.assign(new URL("./index.html", document.baseURI));
-      });
-    </script>
+    <script type="module" src="./js/pages/not-found-controller.js"></script>
   </body>
 </html>

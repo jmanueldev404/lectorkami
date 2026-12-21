@@ -18,21 +18,18 @@ from app.core.security import (
 from app.core.logging import get_logger
 from app.models.auth import AuthActionToken, RefreshToken, Role, User, UserRole
 from app.shared.serializers import build_storage_url
-from app.workers.emails import send_password_reset_email
+from app.workers.emails import send_password_reset_email, send_verification_email
 
 logger = get_logger(__name__)
 from app.modules.auth.schemas import (
     AuthResponse,
     LoginRequest,
-    LogoutRequest,
-    RefreshTokenRequest,
     RegisterRequest,
     TokenPairResponse,
     UserReadResponse,
 )
 
 
-# Gestiona la operación correspondiente del módulo de autenticación.
 def _extract_role_names(user: User) -> list[str]:
     return [
         ur.role.name
@@ -53,18 +50,18 @@ def _build_user_response(user: User) -> UserReadResponse:
         bio=user.bio,
         is_active=user.is_active,
         is_verified=user.is_verified,
+        email_verified=user.email_verified,
         roles=_extract_role_names(user),
         created_at=user.created_at,
     )
 
 
-# Gestiona la operación correspondiente del módulo de autenticación.
 async def _issue_tokens(
     db: AsyncSession,
     user: User,
     user_agent: str | None = None,
     ip_address: str | None = None,
-) -> TokenPairResponse:
+) -> tuple[TokenPairResponse, str]:
     role_names = _extract_role_names(user)
     access_token = create_access_token(
         subject=str(user.id),
@@ -86,12 +83,52 @@ async def _issue_tokens(
     db.add(refresh_record)
     await db.commit()
 
-    return TokenPairResponse(
+    response = TokenPairResponse(
         access_token=access_token,
-        refresh_token=raw_refresh,
         token_type="bearer",
         expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
+    return response, raw_refresh
+
+
+# Crea y envía un token de un solo uso para verificación o recuperación.
+async def _create_action_token(
+    db: AsyncSession,
+    user_id: int,
+    *,
+    purpose: str,
+    expires_at: datetime,
+) -> str:
+    now = datetime.now(timezone.utc)
+    active_tokens = await db.scalars(
+        select(AuthActionToken).where(
+            AuthActionToken.user_id == user_id,
+            AuthActionToken.purpose == purpose,
+            AuthActionToken.used_at.is_(None),
+        )
+    )
+    for old_token in active_tokens:
+        old_token.used_at = now
+
+    raw_token = generate_opaque_token()
+    db.add(
+        AuthActionToken(
+            user_id=user_id,
+            token_hash=hash_token(raw_token),
+            purpose=purpose,
+            expires_at=expires_at,
+        )
+    )
+    await db.commit()
+    return raw_token
+
+
+# Envía el correo de verificación sin interrumpir el registro si SMTP falla.
+async def _send_verification_safely(email: str, username: str, raw_token: str) -> None:
+    try:
+        await send_verification_email(email, username, raw_token)
+    except Exception:
+        logger.exception("No se pudo enviar el correo de verificación")
 
 
 # Registra una cuenta nueva y crea su sesión inicial.
@@ -100,7 +137,7 @@ async def register_user(
     data: RegisterRequest,
     user_agent: str | None = None,
     ip_address: str | None = None,
-) -> AuthResponse:
+) -> tuple[AuthResponse, str]:
     existing = await db.scalar(
         select(User).where(
             or_(
@@ -117,7 +154,7 @@ async def register_user(
         email=data.email,
         hashed_password=hash_password(data.password),
         is_active=True,
-        is_verified=False,
+        email_verified=False,
     )
     db.add(user)
     try:
@@ -135,8 +172,17 @@ async def register_user(
         )
         assert loaded_user is not None
 
-        tokens = await _issue_tokens(db, loaded_user, user_agent=user_agent, ip_address=ip_address)
-        return AuthResponse(user=_build_user_response(loaded_user), tokens=tokens)
+        tokens, raw_refresh = await _issue_tokens(
+            db, loaded_user, user_agent=user_agent, ip_address=ip_address
+        )
+        verification_token = await _create_action_token(
+            db,
+            loaded_user.id,
+            purpose="email_verification",
+            expires_at=datetime.now(timezone.utc) + timedelta(hours=24),
+        )
+        await _send_verification_safely(loaded_user.email, loaded_user.username, verification_token)
+        return AuthResponse(user=_build_user_response(loaded_user), tokens=tokens), raw_refresh
     except IntegrityError as exc:
         await db.rollback()
         raise ConflictException("El nombre de usuario o correo electrónico ya está registrado") from exc
@@ -148,7 +194,7 @@ async def login_user(
     data: LoginRequest,
     user_agent: str | None = None,
     ip_address: str | None = None,
-) -> AuthResponse:
+) -> tuple[AuthResponse, str]:
     stmt = (
         select(User)
         .options(selectinload(User.user_roles).selectinload(UserRole.role))
@@ -163,18 +209,20 @@ async def login_user(
     if not user.is_active:
         raise UnauthorizedException("La cuenta está desactivada")
 
-    tokens = await _issue_tokens(db, user, user_agent=user_agent, ip_address=ip_address)
-    return AuthResponse(user=_build_user_response(user), tokens=tokens)
+    tokens, raw_refresh = await _issue_tokens(
+        db, user, user_agent=user_agent, ip_address=ip_address
+    )
+    return AuthResponse(user=_build_user_response(user), tokens=tokens), raw_refresh
 
 
-# Renueva los tokens de la sesión.
+# Renueva los tokens de la sesión usando el refresh token recibido por cookie o cuerpo.
 async def refresh_tokens(
     db: AsyncSession,
-    data: RefreshTokenRequest,
+    refresh_token: str,
     user_agent: str | None = None,
     ip_address: str | None = None,
-) -> TokenPairResponse:
-    token_hash = hash_token(data.refresh_token)
+) -> tuple[TokenPairResponse, str]:
+    token_hash = hash_token(refresh_token)
     stmt = (
         select(RefreshToken)
         .options(
@@ -215,39 +263,72 @@ async def refresh_tokens(
 
 
 # Cierra la sesión y revoca su token de renovación.
-async def logout_user(db: AsyncSession, data: LogoutRequest) -> None:
-    token_hash = hash_token(data.refresh_token)
+async def logout_user(db: AsyncSession, refresh_token: str) -> None:
+    token_hash = hash_token(refresh_token)
     record = await db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
     if record is not None and not record.revoked:
         record.revoked = True
         await db.commit()
 
 
-# Gestiona la operación correspondiente del módulo de autenticación.
+# Solicita el reenvío del correo de verificación sin revelar si el correo existe.
+async def request_email_verification(db: AsyncSession, email: str) -> None:
+    user = await db.scalar(
+        select(User).where(
+            User.email == email,
+            User.is_active.is_(True),
+            User.email_verified.is_(False),
+        )
+    )
+    if user is None:
+        return
+
+    raw_token = await _create_action_token(
+        db,
+        user.id,
+        purpose="email_verification",
+        expires_at=datetime.now(timezone.utc) + timedelta(hours=24),
+    )
+    await _send_verification_safely(user.email, user.username, raw_token)
+
+
+# Confirma el correo electrónico con un token de un solo uso.
+async def verify_email(db: AsyncSession, token: str) -> None:
+    now = datetime.now(timezone.utc)
+    action = await db.scalar(
+        select(AuthActionToken)
+        .where(
+            AuthActionToken.token_hash == hash_token(token),
+            AuthActionToken.purpose == "email_verification",
+            AuthActionToken.used_at.is_(None),
+            AuthActionToken.expires_at > now,
+        )
+        .with_for_update()
+    )
+    if action is None:
+        raise UnauthorizedException("El enlace de verificación no es válido o ya expiró")
+
+    user = await db.get(User, action.user_id)
+    if user is None or not user.is_active:
+        raise UnauthorizedException("El enlace de verificación no es válido o ya expiró")
+
+    action.used_at = now
+    user.email_verified = True
+    await db.commit()
+
+
+# Solicita un enlace para restablecer la contraseña.
 async def request_password_reset(db: AsyncSession, email: str) -> None:
     user = await db.scalar(select(User).where(User.email == email, User.is_active.is_(True)))
     if user is None:
         return
 
-    now = datetime.now(timezone.utc)
-    active_tokens = await db.scalars(
-        select(AuthActionToken).where(
-            AuthActionToken.user_id == user.id,
-            AuthActionToken.purpose == "password_reset",
-            AuthActionToken.used_at.is_(None),
-        )
-    )
-    for old_token in active_tokens:
-        old_token.used_at = now
-
-    raw_token = generate_opaque_token()
-    db.add(AuthActionToken(
-        user_id=user.id,
-        token_hash=hash_token(raw_token),
+    raw_token = await _create_action_token(
+        db,
+        user.id,
         purpose="password_reset",
-        expires_at=now + timedelta(hours=1),
-    ))
-    await db.commit()
+        expires_at=datetime.now(timezone.utc) + timedelta(hours=1),
+    )
     try:
         await send_password_reset_email(user.email, user.username, raw_token)
     except Exception:
@@ -255,7 +336,6 @@ async def request_password_reset(db: AsyncSession, email: str) -> None:
         logger.exception("No se pudo enviar el correo de recuperación para user_id=%s", user.id)
 
 
-# Gestiona la operación correspondiente del módulo de autenticación.
 async def reset_password(db: AsyncSession, token: str, password: str) -> None:
     now = datetime.now(timezone.utc)
     action = await db.scalar(

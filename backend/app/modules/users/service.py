@@ -14,7 +14,6 @@ from app.utils.files import build_asset_key, validate_image_upload
 logger = get_logger(__name__)
 
 
-# Gestiona la operación correspondiente del módulo de usuarios.
 def _to_public_profile(user: User) -> PublicUserProfileRead:
     return PublicUserProfileRead(
         id=user.id,
@@ -28,7 +27,6 @@ def _to_public_profile(user: User) -> PublicUserProfileRead:
     )
 
 
-# Obtiene el registro solicitado.
 async def get_user_by_username(db: AsyncSession, username: str) -> PublicUserProfileRead:
     user = await db.scalar(
         select(User).where(User.username == username, User.is_active.is_(True))

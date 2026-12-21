@@ -16,6 +16,8 @@
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y SCAN === -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -36,8 +38,9 @@
         <main class="app-content interior-page">
           <div class="page-container">
             <a class="page-back-link" href="./scans.html">← Volver a Scanlations</a>
-            <div id="scanGroupContent" aria-live="polite">
-              <p class="page-status">Cargando el equipo...</p>
+            <div id="scanGroupContent" aria-live="polite" aria-busy="true">
+              <kami-loading-bar class="loading-bar--spaced"></kami-loading-bar>
+              <div class="scan-detail-skeleton" aria-hidden="true"><span class="skeleton-heading-line"></span><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div>
             </div>
           </div>
         </main>

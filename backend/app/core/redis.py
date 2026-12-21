@@ -1,4 +1,7 @@
 # Gestiona la conexión asíncrona a Redis para tareas y métricas temporales.
+import hashlib
+import time
+
 from redis.asyncio import Redis, from_url
 from redis.exceptions import RedisError
 
@@ -31,15 +34,6 @@ async def init_redis() -> Redis:
     return redis_client
 
 
-# Verifica el estado de Redis para health checks sin lanzar excepción.
-async def check_redis_health() -> bool:
-    try:
-        client = await get_redis()
-        return bool(await client.ping())
-    except RedisError:
-        return False
-
-
 # Cierra la conexión a Redis al detener la aplicación.
 async def close_redis() -> None:
     global redis_client
@@ -55,3 +49,59 @@ async def get_redis() -> Redis:
     if redis_client is None:
         return await init_redis()
     return redis_client
+
+
+# Identificador estable de un token de acceso para la lista de revocación.
+def _access_token_revocation_id(raw_token: str, payload: dict) -> str:
+    jti = payload.get("jti")
+    if jti:
+        return str(jti)
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+
+# Invalida un access token hasta su expiración (usado al cerrar sesión).
+async def revoke_access_token(raw_token: str, payload: dict) -> None:
+    exp = payload.get("exp")
+    if not exp:
+        return
+    ttl = max(int(float(exp) - time.time()), 1)
+    key = f"revoked:access:{_access_token_revocation_id(raw_token, payload)}"
+    try:
+        redis = await get_redis()
+        await redis.set(key, "1", ex=ttl)
+    except RedisError:
+        logger.warning("No se pudo registrar la revocación del access token", exc_info=True)
+
+
+# Comprueba si un access token fue revocado; si Redis falla permite continuar.
+async def is_access_token_revoked(raw_token: str, payload: dict) -> bool:
+    exp = payload.get("exp")
+    if exp and float(exp) <= time.time():
+        return True
+    key = f"revoked:access:{_access_token_revocation_id(raw_token, payload)}"
+    try:
+        redis = await get_redis()
+        return bool(await redis.exists(key))
+    except RedisError:
+        logger.warning("No se pudo consultar la lista de revocación de tokens", exc_info=True)
+        return False
+
+
+# Borra las cachés editoriales de portada y ranking tras cambios de contenido.
+async def invalidate_content_caches() -> None:
+    patterns = ("home:feed:*", "ranking:*")
+    try:
+        redis = await get_redis()
+        keys: list[str] = []
+        for pattern in patterns:
+            async for key in redis.scan_iter(match=pattern, count=200):
+                keys.append(key)
+        if keys:
+            await redis.delete(*keys)
+    except RedisError:
+        logger.warning("No se pudieron invalidar las cachés de contenido", exc_info=True)
+
+
+# Atajo usado tras publicar o editar obras, capítulos y métricas relacionadas.
+async def invalidate_content_cache() -> None:
+    await invalidate_content_caches()

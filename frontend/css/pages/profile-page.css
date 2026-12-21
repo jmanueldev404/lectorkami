@@ -1,7 +1,7 @@
 /* ==========================================================================
    ARCHIVO: profile-page.css
    QUÉ HACE: Estiliza la página de perfil (profile.html) con banner Obsidiana,
-             avatar circular bordeado en oro y paneles de edición limpios.
+             avatar circular bordeado en oro y paneles de cuenta.
    SECCIONES:
      1. Contenedor de ancho completo y banner panorámico
      2. Identidad del lector, avatar circular y biografía
@@ -79,57 +79,6 @@
   gap: 0.7rem;
 }
 
-.profile-edit-toggle {
-  position: absolute;
-  top: 1.15rem;
-  right: clamp(1rem, 3vw, 2rem);
-  z-index: 2;
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  gap: 0.5rem;
-  padding-inline: 0.9rem;
-  border-color: rgba(238, 240, 254, 0.2);
-  background: rgba(10, 14, 23, 0.64);
-  color: var(--on-surface);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.profile-edit-toggle:hover,
-.profile-edit-toggle:focus-visible {
-  border-color: var(--turquoise);
-  background: rgba(0, 55, 49, 0.82);
-  color: var(--on-turquoise-container);
-}
-
-.profile-edit-icon {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-}
-
-.profile-editor-modal {
-  width: min(860px, calc(100% - 2rem));
-  max-width: none;
-  max-height: min(90vh, 900px);
-  overflow-y: auto;
-  padding: 0;
-  border: 1px solid rgba(20, 184, 166, 0.24);
-  border-radius: 20px;
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(20, 184, 166, 0.08), transparent 32%),
-    var(--obsidian);
-  color: var(--on-surface);
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.58);
-  scrollbar-color: var(--outline) transparent;
-}
-
-.profile-editor-modal::backdrop {
-  background: rgba(3, 6, 12, 0.76);
-  backdrop-filter: blur(5px);
-}
-
 /* === SECCIÓN 2: IDENTIDAD Y AVATAR === */
 .profile-banner-identity {
   display: flex;
@@ -195,6 +144,25 @@
   min-width: 0;
 }
 
+.profile-account-id,
+.profile-member-since {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.profile-account-id {
+  max-width: 100%;
+  color: var(--on-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
 .profile-banner-identity h1 {
   margin: 0;
   color: var(--on-surface);
@@ -223,17 +191,6 @@
   height: 16px;
 }
 
-.profile-uuid {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
 .profile-bio-preview {
   margin: 0;
   color: var(--on-surface-variant);
@@ -246,11 +203,61 @@
 /* === SECCIÓN 3: INFORMACIÓN PÚBLICA DEL PERFIL === */
 .profile-information-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 1rem;
   width: min(1180px, calc(100% - 3rem));
   margin: 1.5rem auto 2rem;
+}
+
+.profile-verification-notice {
+  display: flex;
+  width: min(1180px, calc(100% - 3rem));
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem auto 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: var(--radius-lg);
+  background: rgba(120, 76, 10, 0.18);
+}
+
+.profile-verification-notice strong {
+  color: var(--on-surface);
+}
+
+.profile-verification-notice p {
+  margin: 0.25rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+}
+
+.account-settings-card {
+  width: min(980px, calc(100% - 2rem));
+  margin: 1.5rem auto;
+}
+
+.account-verification-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.account-verification-state p,
+.account-verification-complete {
+  margin: 0;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.account-verification-complete {
+  color: var(--turquoise);
+}
+
+.account-public-profile-link {
+  justify-self: start;
 }
 
 .profile-info-panel {
@@ -260,6 +267,19 @@
   border-radius: var(--radius-lg);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), transparent 58%), var(--surface-container);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.profile-about-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.profile-about-panel .profile-info-heading {
+  justify-content: center;
 }
 
 .profile-info-heading {
@@ -294,45 +314,6 @@
   font-weight: 600;
 }
 
-.profile-details-list {
-  display: grid;
-  margin: 0;
-}
-
-.profile-detail-row {
-  display: grid;
-  grid-template-columns: minmax(88px, 0.65fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 0.7rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid rgba(168, 171, 183, 0.1);
-}
-
-.profile-detail-row:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.profile-detail-row dt {
-  color: var(--on-surface-variant);
-  font-size: 12px;
-}
-
-.profile-detail-row dd {
-  min-width: 0;
-  margin: 0;
-  color: var(--on-surface);
-  font-size: 12px;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.profile-uuid {
-  font-family: var(--font-mono);
-  font-size: 10px !important;
-  line-height: 1.5;
-}
-
 /* === SECCIÓN 4: PANEL DE EDICIÓN PROPIA === */
 .profile-editor-panel {
   display: grid;
@@ -356,29 +337,6 @@
   color: var(--on-surface);
   font-size: clamp(22px, 3vw, 26px);
   letter-spacing: -0.03em;
-}
-
-.profile-modal-close {
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  flex: 0 0 2.4rem;
-  place-items: center;
-  border: 1px solid rgba(168, 171, 183, 0.18);
-  border-radius: var(--radius-md);
-  background: var(--surface-container-high);
-  color: var(--on-surface-variant);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.profile-modal-close:hover,
-.profile-modal-close:focus-visible {
-  border-color: var(--turquoise);
-  outline: none;
-  background: var(--turquoise-container);
-  color: var(--turquoise);
 }
 
 .profile-editor-heading > div > p:last-child,
@@ -538,6 +496,19 @@
 
 /* === SECCIÓN 5: AJUSTE RESPONSIVO === */
 @media (max-width: 720px) {
+  .profile-verification-notice,
+  .account-verification-state {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .profile-verification-notice {
+    width: calc(100% - 2rem);
+  }
+
+  .account-settings-card {
+    width: calc(100% - 1rem);
+  }
   .profile-hero-content {
     width: calc(100% - 2rem);
   }
@@ -560,12 +531,6 @@
 }
 
 @media (max-width: 480px) {
-  .profile-editor-modal {
-    width: calc(100% - 1rem);
-    max-height: 94vh;
-    border-radius: var(--radius-lg);
-  }
-
   .profile-editor-panel {
     gap: 0.8rem;
     padding: 1rem;
@@ -596,15 +561,6 @@
 
   .profile-hero-heading {
     gap: 0.55rem;
-  }
-
-  .profile-edit-toggle {
-    top: 0.65rem;
-    right: 0.75rem;
-    min-height: 36px;
-    gap: 0.35rem;
-    padding-inline: 0.65rem;
-    font-size: 11px;
   }
 
   .profile-bio-footer .btn-solid-accent {

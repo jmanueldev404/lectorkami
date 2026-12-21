@@ -12,9 +12,7 @@
 import { APP_CONFIG } from "../config.js";
 import {
   clearToken,
-  getRefreshToken,
   getToken,
-  saveRefreshToken,
   saveToken,
 } from "../storage/session-store.js";
 
@@ -70,17 +68,9 @@ async function fetchWithTimeout(url, options = {}) {
 async function refreshAccessToken() {
   if (!refreshInFlight) {
     refreshInFlight = (async () => {
-      const refreshToken = getRefreshToken();
-      if (!refreshToken) {
-        clearToken();
-        window.dispatchEvent(new CustomEvent("lectorkami:auth-expired"));
-        return null;
-      }
-
       const response = await fetchWithTimeout(`${APP_CONFIG.apiBaseUrl}/auth/refresh`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refresh_token: refreshToken }),
+        credentials: "include",
       });
 
       if (!response.ok) {
@@ -93,7 +83,6 @@ async function refreshAccessToken() {
 
       const tokens = await response.json();
       saveToken(tokens.access_token);
-      saveRefreshToken(tokens.refresh_token);
       return tokens.access_token;
     })().finally(() => {
       refreshInFlight = null;
@@ -117,6 +106,7 @@ function sendRequest(endpoint, options, token) {
 
   return fetchWithTimeout(`${APP_CONFIG.apiBaseUrl}${endpoint}`, {
     ...options,
+    credentials: "include",
     headers,
   });
 }
@@ -130,7 +120,7 @@ export async function apiRequest(endpoint, options = {}) {
   const isNonRefreshableAuth = NON_REFRESHABLE_AUTH_ENDPOINTS.has(cleanEndpoint);
 
   // Renueva el access token ante 401 en cualquier ruta protegida (incluyendo /auth/me).
-  if (response.status === 401 && !isNonRefreshableAuth && (token || getRefreshToken())) {
+  if (response.status === 401 && !isNonRefreshableAuth) {
     const refreshedToken = await refreshAccessToken();
     if (refreshedToken) {
       response = await sendRequest(endpoint, options, refreshedToken);

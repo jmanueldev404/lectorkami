@@ -14,7 +14,6 @@ from app.modules.notifications.schemas import (
 from app.shared.pagination import PaginatedResponse
 
 
-# Lista los registros disponibles.
 async def list_notifications(
     db: AsyncSession,
     user_id: int,
@@ -40,7 +39,6 @@ async def list_notifications(
     return PaginatedResponse.create(items=items, total=total, page=page, page_size=page_size)
 
 
-# Obtiene el registro solicitado.
 async def get_unread_count(db: AsyncSession, user_id: int) -> UnreadCountResponse:
     count = int(
         (
@@ -55,7 +53,6 @@ async def get_unread_count(db: AsyncSession, user_id: int) -> UnreadCountRespons
     return UnreadCountResponse(unread_count=count)
 
 
-# Gestiona la operación correspondiente del módulo de notificaciones.
 async def mark_notification_read(
     db: AsyncSession,
     user_id: int,
@@ -79,7 +76,6 @@ async def mark_notification_read(
     return NotificationRead.model_validate(notif)
 
 
-# Gestiona la operación correspondiente del módulo de notificaciones.
 async def mark_all_read(db: AsyncSession, user_id: int) -> UnreadCountResponse:
     now = datetime.now(timezone.utc)
     await db.execute(

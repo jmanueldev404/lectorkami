@@ -10,7 +10,9 @@ from sqlalchemy.orm import selectinload
 
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException
 from app.core.logging import get_logger
+from app.core.redis import invalidate_content_cache
 from app.models.auth import User
+from app.shared.audit import record_audit
 from app.models.chapters import Chapter
 from app.models.scans import ScanGroup
 from app.models.works import Genre, Work, WorkGenre
@@ -41,7 +43,6 @@ from app.utils.slug import build_unique_slug, slugify
 logger = get_logger(__name__)
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 def _work_genres_list(work: Work) -> list[GenreRead]:
     genres: list[GenreRead] = []
     for wg in getattr(work, "work_genres", []):
@@ -69,7 +70,6 @@ async def get_latest_chapter_numbers(
     return {work_id: number for work_id, number in rows.all() if number is not None}
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 def _to_summary(
     work: Work,
     *,
@@ -95,7 +95,6 @@ def _to_summary(
     )
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 def _to_detail(
     work: Work,
     *,
@@ -130,7 +129,6 @@ def _to_detail(
     )
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 async def _validate_and_get_genres(db: AsyncSession, genre_ids: list[int]) -> list[Genre]:
     if not genre_ids:
         return []
@@ -142,7 +140,6 @@ async def _validate_and_get_genres(db: AsyncSession, genre_ids: list[int]) -> li
     return genres
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 async def _generate_available_slug(db: AsyncSession, title: str) -> str:
     base_slug = slugify(title, max_length=260)
     exists = await db.scalar(select(Work.id).where(Work.slug == base_slug))
@@ -156,7 +153,6 @@ async def _generate_available_slug(db: AsyncSession, title: str) -> str:
     raise BadRequestException("No se pudo generar un slug único para la obra")
 
 
-# Carga los datos requeridos.
 async def _load_work(db: AsyncSession, work_id: int) -> Work | None:
     stmt = (
         select(Work)
@@ -166,13 +162,11 @@ async def _load_work(db: AsyncSession, work_id: int) -> Work | None:
     return await db.scalar(stmt)
 
 
-# Lista los registros disponibles.
 async def list_genres(db: AsyncSession) -> list[GenreRead]:
     rows = await db.scalars(select(Genre).order_by(Genre.name.asc()))
     return [GenreRead.model_validate(g) for g in rows.all()]
 
 
-# Lista los registros disponibles.
 async def list_works(
     db: AsyncSession,
     *,
@@ -253,7 +247,6 @@ async def list_works(
     )
 
 
-# Obtiene el registro solicitado.
 async def get_work_by_slug(
     db: AsyncSession,
     slug: str,
@@ -305,12 +298,21 @@ async def create_work(
     for genre in genres:
         db.add(WorkGenre(work_id=work.id, genre_id=genre.id))
 
+    record_audit(
+        db,
+        actor_id=created_by,
+        action="work_create",
+        target_type="work",
+        target_id=work.id,
+        metadata={"slug": work.slug, "title": work.title, "is_published": work.is_published},
+    )
     try:
         await db.commit()
     except IntegrityError as exc:
         await db.rollback()
         raise ConflictException("Ya existe una obra con ese slug") from exc
 
+    await invalidate_content_cache()
     loaded = await _load_work(db, work.id)
     assert loaded is not None
     return _to_detail(loaded)
@@ -345,7 +347,21 @@ async def update_work(
         for genre in genres:
             db.add(WorkGenre(work_id=work.id, genre_id=genre.id))
 
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="work_update",
+        target_type="work",
+        target_id=work.id,
+        metadata={
+            "slug": work.slug,
+            "is_published": work.is_published,
+            "is_nsfw": work.is_nsfw,
+            "fields": sorted(updates.keys()),
+        },
+    )
     await db.commit()
+    await invalidate_content_cache()
 
     refreshed = await _load_work(db, work.id)
     assert refreshed is not None
@@ -353,7 +369,6 @@ async def update_work(
     return _to_detail(refreshed, latest_chapter_number=latest_numbers.get(refreshed.id))
 
 
-# Lista los registros disponibles.
 async def list_storage_assets(
     db: AsyncSession,
     current_user: User,
@@ -384,7 +399,6 @@ async def list_storage_assets(
     return results
 
 
-# Lista los registros disponibles.
 async def list_scan_group_works(
     db: AsyncSession,
     scan_group_id: int,
@@ -446,6 +460,14 @@ async def upload_work_asset(
         work.cover_url = object_key
     else:
         work.banner_url = object_key
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="work_asset_upload",
+        target_type="work",
+        target_id=work.id,
+        metadata={"kind": kind, "object_key": object_key},
+    )
     try:
         await db.commit()
     except Exception:
@@ -462,6 +484,7 @@ async def upload_work_asset(
             await anyio.to_thread.run_sync(delete_storage_object, old_key)
         except Exception:
             logger.exception("No se pudo limpiar el asset anterior de la obra %s", work_id)
+    await invalidate_content_cache()
     refreshed = await _load_work(db, work_id)
     assert refreshed is not None
     latest_numbers = await get_latest_chapter_numbers(db, [refreshed.id])

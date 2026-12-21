@@ -5,14 +5,13 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import text
 
 from app.api.v1 import api_router
 from app.core.config import settings
-from app.core.database import AsyncSessionLocal, engine
+from app.core.database import engine
 from app.core.exceptions import AppException
 from app.core.logging import get_logger, setup_logging
-from app.core.redis import check_redis_health, close_redis, init_redis
+from app.core.redis import close_redis, init_redis
 from app.core.version import VERSION
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.middleware.request_id import RequestIdMiddleware
@@ -69,31 +68,15 @@ def read_root():
             }
 
 
-# Endpoint ligero de salud para monitoreo de base de datos y Redis.
-@app.get("/health", tags=["health"])
-async def health_check() -> JSONResponse:
-    db_ok = False
-    try:
-        async with AsyncSessionLocal() as session:
-            await session.execute(text("SELECT 1"))
-            db_ok = True
-    except Exception:
-        logger.warning("Fallo de verificación de PostgreSQL en /health", exc_info=True)
-
-    redis_ok = await check_redis_health()
-    status_code = 200 if db_ok else 503
-    return JSONResponse(
-        status_code=status_code,
-        content={
-            "status": "ok" if (db_ok and redis_ok) else ("degraded" if db_ok else "unhealthy"),
-            "database": "ok" if db_ok else "unavailable",
-            "redis": "ok" if redis_ok else "unavailable",
-        },
-    )
-
-
 _cors_origins = settings.cors_origins_list
 _allow_credentials = "*" not in _cors_origins
+
+# Monta todas las rutas de la versión 1 de la API bajo /api/v1.
+app.include_router(api_router)
+
+# Protege rutas sensibles contra abuso mediante límites por IP en Redis.
+# Se registra antes que CORS para que las respuestas 429 incluyan cabeceras CORS.
+app.add_middleware(RateLimitMiddleware)
 
 # Registra CORS para permitir peticiones desde el frontend configurado.
 app.add_middleware(
@@ -103,12 +86,6 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
 )
-
-# Monta todas las rutas de la versión 1 de la API bajo /api/v1.
-app.include_router(api_router)
-
-# Protege rutas sensibles contra abuso mediante límites por IP en Redis.
-app.add_middleware(RateLimitMiddleware)
 
 # Agrega un identificador único a cada solicitud para facilitar su seguimiento en logs.
 app.add_middleware(RequestIdMiddleware)

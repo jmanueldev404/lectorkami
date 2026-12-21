@@ -16,6 +16,8 @@
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y LECTOR === -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -38,7 +40,7 @@
             <a id="backToWork" class="page-back-link" href="./works.html">← Volver a la obra</a>
 
             <header class="page-heading">
-              <h1 id="chapterTitle" class="page-title">Cargando capítulo...</h1>
+              <h1 id="chapterTitle" class="page-title skeleton-heading-line" aria-label="Capítulo cargando"></h1>
               <p id="chapterDetails" class="page-intro"></p>
             </header>
 
@@ -58,7 +60,7 @@
             </div>
 
             <nav class="reader-nav" aria-label="Navegación entre capítulos" data-reader-nav hidden></nav>
-            <div id="readerPages" class="reader-pages" aria-live="polite"></div>
+            <div id="readerPages" class="reader-pages" aria-live="polite" aria-busy="true"><kami-loading-bar class="loading-bar--spaced"></kami-loading-bar><div class="reader-loading-skeleton" aria-hidden="true"><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div></div>
             <nav class="reader-nav" aria-label="Navegación entre capítulos" data-reader-nav hidden></nav>
           </div>
         </main>

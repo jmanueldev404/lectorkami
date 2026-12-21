@@ -7,14 +7,16 @@ from email.message import EmailMessage
 from app.core.config import settings
 
 
-# Envía el código de verificación con un bloque tipográfico limpio y sobrio.
+# Envía un enlace de un solo uso para verificar el correo.
 async def send_verification_email(email: str, username: str, token: str) -> None:
+    link = f"{settings.FRONTEND_URL.rstrip('/')}/verify-email.html?token={token}"
     safe_user = html.escape(username)
-    safe_token = html.escape(token)
+    safe_link = html.escape(link, quote=True)
 
     text_body = (
         f"Hola {username},\n\n"
-        f"Tu código de verificación para LectorKami es: {token}\n\n"
+        f"Verifica tu correo en LectorKami abriendo este enlace (válido por 24 horas):\n\n"
+        f"{link}\n\n"
         "Si no creaste esta cuenta, puedes ignorar este mensaje."
     )
 
@@ -23,10 +25,14 @@ async def send_verification_email(email: str, username: str, token: str) -> None
       <tr>
         <td align="center" style="background-color:#0b0f17;border:1px solid #1e293b;border-radius:12px;padding:22px 16px;">
           <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#64748b;margin-bottom:8px;">
-            Código de verificación
+            Enlace de verificación
           </div>
-          <div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:30px;font-weight:700;letter-spacing:8px;color:#34d399;">
-            {safe_token}
+          <a href="{safe_link}" target="_blank" rel="noopener noreferrer"
+             style="display:inline-block;background-color:#10b981;color:#022c22;font-weight:600;font-size:14px;text-decoration:none;padding:12px 22px;border-radius:8px;">
+            Verificar mi correo
+          </a>
+          <div style="margin-top:12px;font-size:12px;color:#94a3b8;word-break:break-all;">
+            {safe_link}
           </div>
         </td>
       </tr>
@@ -34,16 +40,16 @@ async def send_verification_email(email: str, username: str, token: str) -> None
     """
 
     html_body = _render_email_layout(
-        preheader=f"Tu código de verificación es {token}",
+        preheader="Verifica tu correo electrónico en LectorKami",
         eyebrow="Verificación de cuenta",
         title="Confirma tu correo electrónico",
         greeting=f"Hola, <span style=\"color:#f8fafc;font-weight:600;\">{safe_user}</span>",
-        intro="Para activar tu cuenta en LectorKami y proteger tu acceso, introduce el siguiente código en la pantalla de verificación:",
+        intro="Para confirmar que este correo te pertenece, abre el enlace de verificación:",
         highlight_box=highlight_block,
         footer_note="Si no creaste una cuenta en LectorKami, puedes ignorar este mensaje sin realizar ninguna acción.",
     )
 
-    await _send(email, "Código de verificación — LectorKami", text_body, html_body)
+    await _send(email, "Verifica tu correo — LectorKami", text_body, html_body)
 
 
 # Envía el enlace de restablecimiento de contraseña con diseño sobrio y enlace de respaldo.

@@ -27,11 +27,14 @@ class Settings(BaseSettings):
     RATE_LIMIT_STRICT_PER_MINUTE: int = 10
     RATE_LIMIT_GLOBAL_PER_MINUTE: int = 120
 
-    # Autenticación JWT.
+    # Autenticación JWT y cookie HttpOnly para el token de renovación.
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
+    REFRESH_TOKEN_COOKIE_NAME: str = "lectorkami_refresh_token"
+    REFRESH_COOKIE_SECURE: bool = False
+    REFRESH_COOKIE_SAMESITE: str = "lax"
 
     # Almacenamiento de objetos.
     STORAGE_ENDPOINT: str

@@ -1,7 +1,7 @@
 // ============================================================================
 // ARCHIVO: session-store.js
-// QUÉ HACE: Lee, guarda y limpia los tokens de sesión, datos básicos del usuario
-//           y preferencias locales del navegador en localStorage.
+// QUÉ HACE: Mantiene el access token solo en memoria y guarda datos de interfaz
+//           no sensibles en localStorage. El refresh token vive en cookie HttpOnly.
 // SECCIONES:
 //   1. Tokens de acceso y renovación (access / refresh)
 //   2. Perfil en caché de la sesión actual
@@ -10,21 +10,18 @@
 
 import { APP_CONFIG } from "../config.js";
 
+let accessToken = null;
+// Elimina tokens guardados por versiones anteriores que los persistían en localStorage.
+localStorage.removeItem("lectorkami_access_token");
+localStorage.removeItem("lectorkami_refresh_token");
+
 // === SECCIÓN 1: TOKENS DE ACCESO Y RENOVACIÓN ===
 export function getToken() {
-  return localStorage.getItem(APP_CONFIG.tokenStorageKey);
+  return accessToken;
 }
 
 export function saveToken(token) {
-  localStorage.setItem(APP_CONFIG.tokenStorageKey, token);
-}
-
-export function getRefreshToken() {
-  return localStorage.getItem(APP_CONFIG.refreshTokenStorageKey);
-}
-
-export function saveRefreshToken(token) {
-  localStorage.setItem(APP_CONFIG.refreshTokenStorageKey, token);
+  accessToken = token || null;
 }
 
 // === SECCIÓN 2: PERFIL EN CACHÉ DE LA SESIÓN ===
@@ -46,9 +43,12 @@ export function saveSessionUser(user) {
 
 // === SECCIÓN 3: LIMPIEZA DE SESIÓN Y PREFERENCIAS ===
 export function clearToken() {
-  localStorage.removeItem(APP_CONFIG.tokenStorageKey);
-  localStorage.removeItem(APP_CONFIG.refreshTokenStorageKey);
+  accessToken = null;
   localStorage.removeItem(APP_CONFIG.userStorageKey);
+}
+
+export function hasSession() {
+  return Boolean(accessToken || getSessionUser());
 }
 
 export function getReaderModePreference() {

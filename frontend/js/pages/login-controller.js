@@ -11,7 +11,6 @@ import { loginUser } from "../api/auth-api.js";
 import { initPageShell } from "../components/app-shell.js";
 import { initPasswordToggles } from "../components/password-toggle.js";
 import {
-  saveRefreshToken,
   saveSessionUser,
   saveToken,
 } from "../storage/session-store.js";
@@ -40,7 +39,6 @@ form.addEventListener("submit", async (event) => {
       password: formData.get("password"),
     });
     saveToken(result.tokens.access_token);
-    saveRefreshToken(result.tokens.refresh_token);
     saveSessionUser(result.user);
     message.textContent = "Listo. Abriendo tu página de inicio...";
     message.classList.add("is-success");

@@ -16,6 +16,8 @@
 
     <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y PERFIL === -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
     <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
@@ -44,21 +46,27 @@
                         <div id="profileAvatar" class="profile-avatar-large" aria-hidden="true"></div>
                         <div class="profile-identity-copy">
                           <p class="profile-eyebrow">PERFIL DE LECTOR</p>
-                          <h1 id="profileUsername">Cargando perfil...</h1>
+                          <h1 id="profileUsername" class="skeleton-heading-line" aria-label="Perfil cargando"></h1>
                           <span id="profileVerified" class="profile-verified" hidden>
                             <img class="verified-badge-icon" src="./assets/icons/account/verified.svg" alt="" aria-hidden="true" />
-                            <span>Cuenta verificada</span>
+                            <span>Cuenta de creador verificada</span>
                           </span>
+                          <p id="profileUuid" class="profile-account-id"></p>
+                          <p id="profileMemberSince" class="profile-member-since"></p>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <button id="profileEditToggle" class="btn-outline-accent profile-edit-toggle" type="button" aria-controls="profileEditor" aria-expanded="false" hidden>
-                    <span class="icon icon--edit profile-edit-icon" aria-hidden="true"></span>
-                    Editar perfil
-                  </button>
                 </div>
               </section>
+
+              <aside id="profileVerificationNotice" class="profile-verification-notice" role="status" hidden>
+                <div>
+                  <strong>Verifica tu correo electrónico</strong>
+                  <p>Tu cuenta aún no está verificada. Puedes solicitar el enlace desde los ajustes de cuenta.</p>
+                </div>
+                <a class="btn-outline-accent" href="./account-settings.html#email-verification">Ir a ajustes</a>
+              </aside>
 
               <section class="profile-information-layout" aria-label="Información del lector">
                 <article class="profile-info-panel profile-about-panel" aria-labelledby="profileAboutTitle">
@@ -69,122 +77,10 @@
                       <h2 id="profileAboutTitle">Sobre este lector</h2>
                     </div>
                   </header>
-                  <p id="profileBioPreview" class="profile-bio-preview">Aún no has agregado una presentación.</p>
+                  <p id="profileBioPreview" class="profile-bio-preview" aria-busy="true"><span class="skeleton-lines" aria-hidden="true"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></p>
                 </article>
 
-                <aside class="profile-info-panel profile-details-panel" aria-labelledby="profileDetailsTitle">
-                  <header class="profile-info-heading">
-                    <span class="icon icon--catalog" aria-hidden="true"></span>
-                    <div>
-                      <p class="profile-section-kicker">CUENTA</p>
-                      <h2 id="profileDetailsTitle">Datos del perfil</h2>
-                    </div>
-                  </header>
-                  <dl class="profile-details-list">
-                    <div class="profile-detail-row">
-                      <dt>Miembro desde</dt>
-                      <dd id="profileMemberSince"></dd>
-                    </div>
-                    <div class="profile-detail-row" id="profileEmailRow" hidden>
-                      <dt>Correo</dt>
-                      <dd id="profileEmail"></dd>
-                    </div>
-                    <div id="profileUuidRow" class="profile-detail-row" hidden>
-                      <dt>ID de lector</dt>
-                      <dd id="profileUuid" class="profile-uuid" hidden></dd>
-                    </div>
-                  </dl>
-                </aside>
               </section>
-
-              <dialog id="profileEditorModal" class="profile-editor-modal" aria-labelledby="profileEditorTitle">
-                <div id="profileEditor" class="profile-editor-panel">
-                  <div class="profile-editor-heading">
-                    <div>
-                      <p class="profile-section-kicker">Personaliza tu espacio</p>
-                      <h2 id="profileEditorTitle">Editar perfil</h2>
-                      <p>Actualiza las imágenes y la presentación que ven los demás lectores.</p>
-                    </div>
-                    <button id="profileEditClose" class="profile-modal-close" type="button" aria-label="Cerrar editor">×</button>
-                  </div>
-
-                  <section class="profile-editor-section" aria-labelledby="profileImagesTitle">
-                    <header class="profile-editor-section-heading">
-                      <p class="profile-section-kicker">01 · Apariencia</p>
-                      <h3 id="profileImagesTitle">Imágenes del perfil</h3>
-                      <p>Elige una foto y una portada que representen tu espacio.</p>
-                    </header>
-
-                    <div class="profile-asset-forms">
-                      <form id="avatarForm" class="page-form profile-asset-form">
-                        <div class="profile-asset-form-heading">
-                          <span class="profile-asset-icon" aria-hidden="true">01</span>
-                          <div>
-                            <label for="profileAvatarFile">Foto de perfil</label>
-                            <p>La imagen que acompaña tu nombre.</p>
-                          </div>
-                        </div>
-                        <input
-                          id="profileAvatarFile"
-                          name="file"
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp,image/avif"
-                          aria-describedby="profileAvatarHelp"
-                          required
-                        />
-                        <p id="profileAvatarHelp" class="form-help">JPEG, PNG, WEBP o AVIF · máximo 5 MB.</p>
-                        <button id="avatarSubmit" class="btn-outline-accent" type="submit" disabled>
-                          Actualizar foto
-                        </button>
-                      </form>
-
-                      <form id="bannerForm" class="page-form profile-asset-form">
-                        <div class="profile-asset-form-heading">
-                          <span class="profile-asset-icon" aria-hidden="true">02</span>
-                          <div>
-                            <label for="profileBannerFile">Imagen de portada</label>
-                            <p>El fondo que enmarca tu perfil.</p>
-                          </div>
-                        </div>
-                        <input
-                          id="profileBannerFile"
-                          name="file"
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp,image/avif"
-                          aria-describedby="profileBannerHelp"
-                          required
-                        />
-                        <p id="profileBannerHelp" class="form-help">Una imagen panorámica luce mejor · máximo 5 MB.</p>
-                        <button id="bannerSubmit" class="btn-outline-accent" type="submit" disabled>
-                          Actualizar portada
-                        </button>
-                      </form>
-                    </div>
-                  </section>
-
-                  <form id="profileForm" class="page-form profile-edit-form">
-                    <div class="profile-editor-section-heading">
-                      <p class="profile-section-kicker">02 · Presentación</p>
-                      <label for="profileBio">Cuéntales sobre ti</label>
-                      <p>Comparte tus gustos, géneros favoritos o lo que estás leyendo.</p>
-                    </div>
-                    <textarea
-                      id="profileBio"
-                      name="bio"
-                      maxlength="1000"
-                      rows="4"
-                      placeholder="Cuéntales a otros lectores qué te gusta leer."
-                    ></textarea>
-                    <div class="profile-bio-footer">
-                      <p id="profileBioCounter" class="form-help">0 / 1000 caracteres</p>
-                      <button id="profileSubmit" class="btn-solid-accent" type="submit" disabled>
-                        Guardar cambios
-                      </button>
-                    </div>
-                  </form>
-                </div>
-                <p id="profileMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
-              </dialog>
 
               <p id="profileLoadMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
             </section>

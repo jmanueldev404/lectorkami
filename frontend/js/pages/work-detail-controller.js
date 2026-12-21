@@ -1,6 +1,6 @@
 // ============================================================================
 // ARCHIVO: work-detail-controller.js
-// QUÉ HACE: Carga la ficha completa de una obra (work.html), muestra un acceso
+// QUÉ HACE: Carga la ficha completa de una obra (work-detail.html), muestra un acceso
 //           directo al último capítulo disponible y pagina su lista de capítulos.
 // SECCIONES:
 //   1. Inicialización y renderizado de la ficha técnica con fondo ambiental
@@ -12,14 +12,15 @@ import { fetchWorkChapters } from "../api/chapters-api.js";
 import { fetchWorkBySlug, fetchWorks } from "../api/works-api.js";
 import { fetchWorkReadProgress } from "../api/reading-api.js";
 import { initPageShell } from "../components/app-shell.js";
+import { createLoadingBar } from "../components/loading-indicator.js";
 import {
   getDemographicLabel,
   getWorkStatusLabel,
   getWorkTypeLabel,
 } from "../utils/work-labels.js";
-import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createChapterSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
-import { getToken } from "../storage/session-store.js";
+import { hasSession } from "../storage/session-store.js";
 
 // === SECCIÓN 1: INICIALIZACIÓN Y FICHA DE OBRA ===
 initPageShell();
@@ -234,7 +235,10 @@ async function loadMoreChapters() {
   sortChaptersButton.disabled = true;
   const nextPage = currentChapterPage + 1;
   if (nextPage === 1) {
-    chapterList.innerHTML = '<p class="page-status">Cargando capítulos...</p>';
+    chapterList.setAttribute("aria-busy", "true");
+    chapterList.innerHTML = createChapterSkeletonHtml(6);
+  } else {
+    chapterList.insertAdjacentElement("beforebegin", createLoadingBar("loading-bar--spaced chapter-loading-bar"));
   }
 
   try {
@@ -248,6 +252,7 @@ async function loadMoreChapters() {
     else chapterList.insertAdjacentHTML("beforeend", chaptersHtml);
     currentChapterPage = result.page;
     chapterCount.textContent = `${result.total} en total`;
+    chapterCount.removeAttribute("aria-label");
     const chapterStat = document.getElementById("workChapterStat");
     if (chapterStat) chapterStat.textContent = Number(result.total || 0).toLocaleString("es-CO");
     loadMoreButton.hidden = result.page >= result.total_pages;
@@ -273,6 +278,8 @@ async function loadMoreChapters() {
       );
     }
   } finally {
+    document.querySelector(".chapter-loading-bar")?.remove();
+    chapterList.removeAttribute("aria-busy");
     chapterLoading = false;
     loadMoreButton.disabled = false;
     sortChaptersButton.disabled = false;
@@ -288,7 +295,7 @@ function renderRelatedWork(item) {
   const rating = ratingCount > 0 ? `★ ${Number(item.rating_avg || 0).toFixed(1)}` : "Sin valoraciones";
 
   return `
-    <a class="related-work-card" href="./work.html?slug=${encodeURIComponent(item.slug)}">
+    <a class="related-work-card" href="./work-detail.html?slug=${encodeURIComponent(item.slug)}">
       <span class="related-work-cover">${coverHtml}</span>
       <span class="related-work-copy">
         <strong>${escapeHtml(item.title || "")}</strong>
@@ -329,6 +336,7 @@ async function loadWorkPage() {
   if (!slug) {
     workContent.innerHTML =
       '<p class="page-status is-error">No encontramos la historia solicitada.</p>';
+    workContent.removeAttribute("aria-busy");
     return;
   }
 
@@ -336,7 +344,8 @@ async function loadWorkPage() {
     work = await fetchWorkBySlug(slug);
     document.title = `${work.title} — LectorKami`;
     renderWorkDetails(work);
-    const progressRequest = getToken()
+    workContent.removeAttribute("aria-busy");
+    const progressRequest = hasSession()
       ? fetchWorkReadProgress(work.id).catch(() => [])
       : Promise.resolve([]);
     loadRelatedWorks(work);
@@ -347,6 +356,7 @@ async function loadWorkPage() {
   } catch (error) {
     workContent.innerHTML =
       `<p class="page-status is-error">${escapeHtml(getFriendlyErrorMessage(error))}</p>`;
+    workContent.removeAttribute("aria-busy");
     workDetailLayout.hidden = true;
     loadMoreButton.hidden = true;
   }

@@ -106,7 +106,7 @@ export function initRankingDrawer() {
         const views = formatCompactViews(work.views_count);
 
         return `
-          <a href="./work.html?slug=${encodeURIComponent(work.slug)}" class="ranking-drawer-row">
+          <a href="./work-detail.html?slug=${encodeURIComponent(work.slug)}" class="ranking-drawer-row">
             <div class="ranking-drawer-left">
               <span class="ranking-drawer-pos ${posClass}">#${rank}</span>
               <div class="ranking-drawer-info">

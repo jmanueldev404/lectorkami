@@ -16,6 +16,7 @@ from app.models.chapters import Chapter
 from app.models.auth import User
 from app.models.scans import ScanGroup, ScanGroupApplication, ScanMember, ScanRole
 from app.models.works import Work
+from app.shared.audit import record_audit
 from app.modules.scans.permissions import (
     GLOBAL_SCAN_ROLES,
     _user_role_names,
@@ -45,7 +46,6 @@ from app.shared.serializers import build_storage_url
 from app.utils.slug import build_unique_slug, slugify
 
 
-# Lista los registros disponibles.
 async def list_my_scan_groups(db: AsyncSession, current_user: User) -> list[ScanGroupDetailRead]:
     role_names = _user_role_names(current_user)
     stmt = select(ScanGroup)
@@ -62,7 +62,6 @@ async def list_my_scan_groups(db: AsyncSession, current_user: User) -> list[Scan
     return [_to_detail(group) for group in groups.unique().all()]
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 def _to_member_user(user: User | None) -> ScanMemberUserRead | None:
     if user is None:
         return None
@@ -74,7 +73,6 @@ def _to_member_user(user: User | None) -> ScanMemberUserRead | None:
     )
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 def _to_member_read(member: ScanMember) -> ScanMemberRead:
     return ScanMemberRead(
         id=member.id,
@@ -91,7 +89,6 @@ def _to_member_read(member: ScanMember) -> ScanMemberRead:
     )
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 def _to_summary(group: ScanGroup) -> ScanGroupSummaryRead:
     return ScanGroupSummaryRead(
         id=group.id,
@@ -105,7 +102,6 @@ def _to_summary(group: ScanGroup) -> ScanGroupSummaryRead:
     )
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 def _to_detail(group: ScanGroup) -> ScanGroupDetailRead:
     return ScanGroupDetailRead(
         id=group.id,
@@ -126,7 +122,6 @@ def _to_detail(group: ScanGroup) -> ScanGroupDetailRead:
     )
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 def _to_application_read(app_row: ScanGroupApplication) -> ScanApplicationRead:
     return ScanApplicationRead(
         id=app_row.id,
@@ -141,7 +136,6 @@ def _to_application_read(app_row: ScanGroupApplication) -> ScanApplicationRead:
     )
 
 
-# Carga los datos requeridos.
 async def _load_group_detail(db: AsyncSession, group_id: int) -> ScanGroup | None:
     stmt = (
         select(ScanGroup)
@@ -154,7 +148,6 @@ async def _load_group_detail(db: AsyncSession, group_id: int) -> ScanGroup | Non
     return await db.scalar(stmt)
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def _ensure_group_leader_or_staff(
     db: AsyncSession,
     group: ScanGroup,
@@ -181,7 +174,6 @@ async def _ensure_group_leader_or_staff(
         raise ForbiddenException("No tienes permisos para administrar este scan group")
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def _generate_group_slug(db: AsyncSession, name: str) -> str:
     base_slug = slugify(name, max_length=100)
     exists = await db.scalar(select(ScanGroup.id).where(ScanGroup.slug == base_slug))
@@ -195,13 +187,11 @@ async def _generate_group_slug(db: AsyncSession, name: str) -> str:
     raise BadRequestException("No se pudo generar un slug único para el scan group")
 
 
-# Lista los registros disponibles.
 async def list_scan_roles(db: AsyncSession) -> list[ScanRoleRead]:
     rows = await db.scalars(select(ScanRole).order_by(ScanRole.id.asc()))
     return [ScanRoleRead.model_validate(r) for r in rows.all()]
 
 
-# Lista los registros disponibles.
 async def list_scan_groups(
     db: AsyncSession,
     *,
@@ -214,8 +204,14 @@ async def list_scan_groups(
     if only_verified:
         base_query = base_query.where(ScanGroup.is_verified.is_(True))
     if q and q.strip():
-        pattern = f"%{q.strip()}%"
-        base_query = base_query.where(ScanGroup.name.ilike(pattern))
+        escaped_q = (
+            q.strip()
+            .replace("\\", "\\\\")
+            .replace("%", "\\%")
+            .replace("_", "\\_")
+        )
+        pattern = f"%{escaped_q}%"
+        base_query = base_query.where(ScanGroup.name.ilike(pattern, escape="\\"))
 
     total = int(
         (await db.scalar(select(func.count()).select_from(base_query.subquery()))) or 0
@@ -235,7 +231,6 @@ async def list_scan_groups(
     )
 
 
-# Obtiene el registro solicitado.
 async def get_scan_group_by_slug(db: AsyncSession, slug: str) -> ScanGroupDetailRead:
     stmt = (
         select(ScanGroup)
@@ -289,6 +284,14 @@ async def create_scan_group(
             )
         )
 
+    record_audit(
+        db,
+        actor_id=owner_id,
+        action="scan_group_create",
+        target_type="scan_group",
+        target_id=group.id,
+        metadata={"slug": group.slug, "name": group.name},
+    )
     try:
         await db.commit()
     except IntegrityError as exc:
@@ -333,6 +336,14 @@ async def update_scan_group(
     for field, value in updates.items():
         setattr(group, field, value)
 
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="scan_group_update",
+        target_type="scan_group",
+        target_id=group.id,
+        metadata={"fields": sorted(updates.keys()), "is_active": group.is_active},
+    )
     try:
         await db.commit()
     except IntegrityError as exc:
@@ -344,7 +355,6 @@ async def update_scan_group(
     return _to_detail(refreshed)
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def upsert_scan_member(
     db: AsyncSession,
     group_id: int,
@@ -387,6 +397,14 @@ async def upsert_scan_member(
     else:
         member.scan_role_id = data.scan_role_id
 
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="scan_member_upsert",
+        target_type="scan_group",
+        target_id=group_id,
+        metadata={"user_id": data.user_id, "scan_role_id": data.scan_role_id},
+    )
     await db.commit()
     refreshed = await _load_group_detail(db, group_id)
     assert refreshed is not None
@@ -418,6 +436,14 @@ async def remove_scan_member(
     if member is None:
         raise NotFoundException("El miembro no pertenece a este scan group")
 
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="scan_member_remove",
+        target_type="scan_group",
+        target_id=group_id,
+        metadata={"user_id": member_user_id},
+    )
     await db.delete(member)
     await db.commit()
 
@@ -482,7 +508,6 @@ async def create_application(
     return _to_application_read(loaded)
 
 
-# Lista los registros disponibles.
 async def list_applications(
     db: AsyncSession,
     group_id: int,
@@ -572,6 +597,18 @@ async def review_application(
         else:
             existing_member.scan_role_id = role_id
 
+    record_audit(
+        db,
+        actor_id=current_user.id,
+        action="scan_application_review",
+        target_type="scan_group",
+        target_id=group_id,
+        metadata={
+            "application_id": app_row.id,
+            "status": data.status,
+            "scan_role_id": data.scan_role_id,
+        },
+    )
     await db.commit()
     reloaded = await db.scalar(
         select(ScanGroupApplication)

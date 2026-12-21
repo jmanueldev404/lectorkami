@@ -25,7 +25,6 @@ from app.shared.pagination import PaginatedResponse, PaginationParams
 router = APIRouter()
 
 
-# Obtiene el registro solicitado.
 @router.get("", response_model=PaginatedResponse[NotificationRead])
 async def get_my_notifications(
     current_user: Annotated[User, Depends(get_current_user)],
@@ -42,7 +41,6 @@ async def get_my_notifications(
     )
 
 
-# Gestiona la operación correspondiente del módulo de notificaciones.
 @router.get("/unread-count", response_model=UnreadCountResponse)
 async def unread_count(
     current_user: Annotated[User, Depends(get_current_user)],

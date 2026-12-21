@@ -11,7 +11,6 @@ import { registerUser } from "../api/auth-api.js";
 import { initPageShell } from "../components/app-shell.js";
 import { initPasswordToggles } from "../components/password-toggle.js";
 import {
-  saveRefreshToken,
   saveSessionUser,
   saveToken,
 } from "../storage/session-store.js";
@@ -48,11 +47,10 @@ form.addEventListener("submit", async (event) => {
       password,
     });
     saveToken(result.tokens.access_token);
-    saveRefreshToken(result.tokens.refresh_token);
     saveSessionUser(result.user);
-    message.textContent = "Tu cuenta está lista. Abriendo la página de inicio...";
+    message.textContent = "Cuenta creada. Revisa tu correo para verificarla.";
     message.classList.add("is-success");
-    window.location.href = "./index.html";
+    window.location.href = "./verify-email.html";
   } catch (error) {
     message.textContent = getFriendlyErrorMessage(error);
     message.classList.add("is-error");

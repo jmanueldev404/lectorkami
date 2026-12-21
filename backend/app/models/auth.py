@@ -69,6 +69,7 @@ class User(Base, TimestampMixin):
     bio: Mapped[str | None] = mapped_column(Text, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true")
     is_verified: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    email_verified: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
 
     # Relaciones de roles y tokens del usuario.
     user_roles: Mapped[list["UserRole"]] = relationship(

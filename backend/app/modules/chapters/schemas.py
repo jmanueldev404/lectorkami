@@ -2,7 +2,7 @@
 from datetime import datetime
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 # Define el esquema o componente ChapterPageRead del módulo de capítulos.
@@ -31,7 +31,7 @@ class ChapterSummaryRead(BaseModel):
     views_count: int
     page_count: int = 0
     is_published: bool
-    published_at: datetime
+    published_at: datetime | None = None
 
 
 # Define el esquema o componente ChapterDetailRead del módulo de capítulos.
@@ -50,6 +50,11 @@ class ChapterCreateRequest(BaseModel):
     title: str | None = Field(default=None, max_length=255)
     is_published: bool = True
 
+    @field_validator("title", mode="before")
+    @classmethod
+    def strip_title(cls, value: str | None) -> str | None:
+        return value.strip() if value is not None else None
+
 
 # Define el esquema o componente ChapterUpdateRequest del módulo de capítulos.
 class ChapterUpdateRequest(BaseModel):
@@ -58,3 +63,8 @@ class ChapterUpdateRequest(BaseModel):
     volume_number: int | None = Field(default=None, ge=1)
     title: str | None = Field(default=None, max_length=255)
     is_published: bool | None = None
+
+    @field_validator("title", mode="before")
+    @classmethod
+    def strip_title(cls, value: str | None) -> str | None:
+        return value.strip() if value is not None else None

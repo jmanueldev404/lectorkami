@@ -75,12 +75,6 @@
   color: var(--on-turquoise-container);
 }
 
-.changelog-pill.is-pending {
-  border-color: transparent;
-  background-color: var(--gold-container);
-  color: var(--on-gold-container);
-}
-
 /* === SECCIÓN 2: ÍNDICE LATERAL E HILO === */
 .changelog-history {
   display: grid;
@@ -179,14 +173,14 @@
   color: var(--on-gold);
 }
 
-.changelog-nav-marker.is-pending {
-  background-color: var(--gold-container);
-  color: var(--on-gold-container);
-}
-
 .changelog-nav-marker .icon {
   width: 0.82rem;
   height: 0.82rem;
+}
+
+.changelog-nav-marker.is-upcoming {
+  background-color: var(--gold-container);
+  color: var(--on-gold-container);
 }
 
 /* === SECCIÓN 3: ACORDEONES DE VERSIÓN === */
@@ -238,15 +232,8 @@
   color: var(--on-gold-container);
 }
 
-.changelog-upcoming-indicator .icon {
-  width: 1rem;
-  height: 1rem;
-}
-
-.changelog-upcoming-card > div {
-  flex: 1;
-  min-width: 0;
-}
+.changelog-upcoming-indicator .icon { width: 1rem; height: 1rem; }
+.changelog-upcoming-card > div { flex: 1; min-width: 0; }
 
 .changelog-version-label {
   color: var(--gold);
@@ -261,27 +248,6 @@
   color: var(--on-surface-variant);
   font-size: 14px;
   line-height: 1.5;
-}
-
-.changelog-preview-list {
-  display: grid;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0 0 0 1rem;
-  color: var(--on-surface-variant);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.changelog-preview-list strong {
-  color: var(--on-surface);
-  font-weight: 600;
-}
-
-.changelog-preview-note {
-  margin: 0.65rem 0 0;
-  color: var(--on-surface-variant);
-  font-size: 11px;
 }
 
 .changelog-version-list {
@@ -495,17 +461,15 @@
     left: 1rem;
   }
 
-  .changelog-upcoming-card::before {
-    left: -1.78rem;
-  }
-
-  .changelog-node-marker {
-    left: -2.45rem;
-  }
+  .changelog-upcoming-card::before { left: -1.78rem; }
 
   .changelog-upcoming-card {
     flex-wrap: wrap;
     align-items: flex-start;
+  }
+
+  .changelog-node-marker {
+    left: -2.45rem;
   }
 
 }

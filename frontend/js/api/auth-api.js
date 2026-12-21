@@ -29,10 +29,9 @@ export function fetchCurrentUser() {
 }
 
 // === SECCIÓN 2: CIERRE DE SESIÓN Y RECUPERACIÓN DE CLAVE ===
-export function logoutUser(refreshToken) {
+export function logoutUser() {
   return apiRequest("/auth/logout", {
     method: "POST",
-    body: JSON.stringify({ refresh_token: refreshToken }),
   });
 }
 
@@ -47,5 +46,19 @@ export function confirmPasswordReset(token, password) {
   return apiRequest("/auth/password-reset/confirm", {
     method: "POST",
     body: JSON.stringify({ token, password }),
+  });
+}
+
+export function requestEmailVerification(email) {
+  return apiRequest("/auth/email-verification/request", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export function confirmEmailVerification(token) {
+  return apiRequest("/auth/email-verification/confirm", {
+    method: "POST",
+    body: JSON.stringify({ token }),
   });
 }

@@ -12,12 +12,13 @@
 import { fetchChapter, fetchWorkChapters } from "../api/chapters-api.js";
 import { saveReadProgress } from "../api/reading-api.js";
 import { initPageShell } from "../components/app-shell.js";
+import { createLoadingBar } from "../components/loading-indicator.js";
 import {
   getReaderModePreference,
-  getToken,
+  hasSession,
   saveReaderModePreference,
 } from "../storage/session-store.js";
-import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createLinesSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 // === SECCIÓN 1: INICIALIZACIÓN Y MODOS DE LECTURA ===
@@ -38,7 +39,7 @@ let prevChapterHref = "";
 let nextChapterHref = "";
 
 if (workSlug && backLink) {
-  backLink.href = `./work.html?slug=${encodeURIComponent(workSlug)}`;
+  backLink.href = `./work-detail.html?slug=${encodeURIComponent(workSlug)}`;
 }
 
 function applyReaderMode(mode) {
@@ -71,7 +72,7 @@ function buildChapterHref(targetChapterId) {
 }
 
 function renderChapterNav(prevChapter, nextChapter) {
-  const workHref = workSlug ? `./work.html?slug=${encodeURIComponent(workSlug)}` : "./works.html";
+  const workHref = workSlug ? `./work-detail.html?slug=${encodeURIComponent(workSlug)}` : "./works.html";
   prevChapterHref = prevChapter ? buildChapterHref(prevChapter.id) : "";
   nextChapterHref = nextChapter ? buildChapterHref(nextChapter.id) : "";
 
@@ -129,14 +130,19 @@ async function loadSiblingChapters(chapter) {
 async function loadChapter() {
   if (!chapterId) {
     title.textContent = "No encontramos el capítulo.";
+    title.classList.remove("skeleton-heading-line");
+    pagesContainer.removeAttribute("aria-busy");
     return;
   }
 
-  pagesContainer.innerHTML = '<p class="page-status">Cargando páginas...</p>';
+  pagesContainer.setAttribute("aria-busy", "true");
+  pagesContainer.innerHTML = `<div class="reader-loading-skeleton" aria-hidden="true">${createLinesSkeletonHtml(8)}</div>`;
+  pagesContainer.prepend(createLoadingBar("loading-bar--spaced"));
 
   try {
     const chapter = await fetchChapter(chapterId);
     title.textContent = chapter.title || `Capítulo ${chapter.chapter_number}`;
+    title.classList.remove("skeleton-heading-line");
     document.title = `${title.textContent} — LectorKami`;
 
     const totalPages = chapter.page_count ?? chapter.pages.length;
@@ -145,6 +151,7 @@ async function loadChapter() {
     if (!chapter.pages.length) {
       pagesContainer.innerHTML =
         '<p class="page-status">Este capítulo aún no tiene páginas.</p>';
+      pagesContainer.removeAttribute("aria-busy");
       loadSiblingChapters(chapter);
       return;
     }
@@ -169,6 +176,7 @@ async function loadChapter() {
         `;
       })
       .join("");
+    pagesContainer.removeAttribute("aria-busy");
 
     pagesContainer.querySelectorAll("img").forEach((img) => {
       img.addEventListener(
@@ -187,7 +195,7 @@ async function loadChapter() {
 
     loadSiblingChapters(chapter);
 
-    if (getToken()) {
+    if (hasSession()) {
       saveReadProgress({
         chapterId: chapter.id,
         lastPageRead: Math.max(1, totalPages),
@@ -196,9 +204,11 @@ async function loadChapter() {
     }
   } catch (error) {
     title.textContent = "No pudimos abrir el capítulo.";
+    title.classList.remove("skeleton-heading-line");
     details.textContent = getFriendlyErrorMessage(error);
     details.classList.add("is-error");
     pagesContainer.innerHTML = "";
+    pagesContainer.removeAttribute("aria-busy");
   }
 }
 

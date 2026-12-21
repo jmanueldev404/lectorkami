@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Ajustes de cuenta — LectorKami</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
+    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/footer.css" />
+    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="./css/pages/profile-page.css" />
+  </head>
+  <body>
+    <div id="appShell" class="app-shell sidebar-collapsed">
+      <aside id="appSidebarMount" class="app-sidebar"></aside>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+      <div class="app-main-wrapper">
+        <header id="appHeaderMount" class="app-header"></header>
+        <main class="app-content interior-page profile-content-shell">
+          <div class="page-container profile-container profile-page">
+            <section class="profile-card account-settings-card" aria-labelledby="accountSettingsTitle">
+              <div class="profile-editor-panel">
+                <header class="profile-editor-heading">
+                  <div>
+                    <p class="profile-section-kicker">Tu cuenta</p>
+                    <h1 id="accountSettingsTitle">Ajustes de cuenta</h1>
+                    <p>Administra la presentación, las imágenes y la verificación de tu cuenta.</p>
+                  </div>
+                </header>
+
+                <section id="email-verification" class="profile-editor-section" aria-labelledby="emailVerificationTitle">
+                  <header class="profile-editor-section-heading">
+                    <p class="profile-section-kicker">01 · Seguridad</p>
+                    <h2 id="emailVerificationTitle">Correo electrónico</h2>
+                    <p id="accountEmail" class="skeleton-lines" aria-label="Correo cargando"><span class="skeleton-text-line"></span></p>
+                  </header>
+                  <div id="verificationPending" class="account-verification-state" hidden>
+                    <p>Tu correo todavía no está verificado. Solicita un enlace para confirmar que te pertenece.</p>
+                    <button id="requestVerificationButton" class="btn-outline-accent" type="button">Enviar enlace de verificación</button>
+                  </div>
+                  <p id="verificationComplete" class="account-verification-complete" hidden>Tu correo ya está verificado.</p>
+                  <p id="verificationMessage" class="form-message" role="status" aria-live="polite" hidden></p>
+                </section>
+
+                <section class="profile-editor-section" aria-labelledby="accountImagesTitle">
+                  <header class="profile-editor-section-heading">
+                    <p class="profile-section-kicker">02 · Apariencia</p>
+                    <h2 id="accountImagesTitle">Imágenes del perfil</h2>
+                    <p>Elige una foto y una portada que representen tu espacio.</p>
+                  </header>
+                  <div class="profile-asset-forms">
+                    <form id="avatarForm" class="page-form profile-asset-form">
+                      <div class="profile-asset-form-heading">
+                        <span class="profile-asset-icon" aria-hidden="true">01</span>
+                        <div><label for="profileAvatarFile">Foto de perfil</label><p>La imagen que acompaña tu nombre.</p></div>
+                      </div>
+                      <input id="profileAvatarFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="profileAvatarHelp" required />
+                      <p id="profileAvatarHelp" class="form-help">JPEG, PNG, WEBP o AVIF · máximo 5 MB.</p>
+                      <button id="avatarSubmit" class="btn-outline-accent" type="submit" disabled>Actualizar foto</button>
+                    </form>
+                    <form id="bannerForm" class="page-form profile-asset-form">
+                      <div class="profile-asset-form-heading">
+                        <span class="profile-asset-icon" aria-hidden="true">02</span>
+                        <div><label for="profileBannerFile">Imagen de portada</label><p>El fondo que enmarca tu perfil.</p></div>
+                      </div>
+                      <input id="profileBannerFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="profileBannerHelp" required />
+                      <p id="profileBannerHelp" class="form-help">Una imagen panorámica luce mejor · máximo 5 MB.</p>
+                      <button id="bannerSubmit" class="btn-outline-accent" type="submit" disabled>Actualizar portada</button>
+                    </form>
+                  </div>
+                </section>
+
+                <form id="profileForm" class="page-form profile-edit-form">
+                  <div class="profile-editor-section-heading">
+                    <p class="profile-section-kicker">03 · Presentación</p>
+                    <label for="profileBio">Cuéntales sobre ti</label>
+                    <p>Comparte tus gustos, géneros favoritos o lo que estás leyendo.</p>
+                  </div>
+                  <textarea id="profileBio" name="bio" maxlength="1000" rows="4" placeholder="Cuéntales a otros lectores qué te gusta leer."></textarea>
+                  <div class="profile-bio-footer">
+                    <p id="profileBioCounter" class="form-help">0 / 1000 caracteres</p>
+                    <button id="profileSubmit" class="btn-solid-accent" type="submit" disabled>Guardar cambios</button>
+                  </div>
+                </form>
+
+                <p id="profileMessage" class="form-message profile-message" role="status" aria-live="polite" hidden></p>
+                <a id="publicProfileLink" class="btn-outline-accent account-public-profile-link" href="./profile.html" hidden>Ver mi perfil público</a>
+              </div>
+            </section>
+          </div>
+        </main>
+        <footer id="appFooterMount" class="app-footer"></footer>
+      </div>
+    </div>
+    <script type="module" src="./js/pages/account-settings-controller.js"></script>
+  </body>
+</html>

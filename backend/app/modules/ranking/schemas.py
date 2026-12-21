@@ -1,5 +1,6 @@
 # Define y valida los datos de entrada y salida del módulo de clasificación.
 from datetime import date
+from decimal import Decimal
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -15,6 +16,7 @@ class RankingEntryRead(BaseModel):
     rank: int
     period_views: int | None = None
     period_bookmarks: int | None = None
+    period_rating: Decimal | None = None
     work: WorkSummaryRead
 
 

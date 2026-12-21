@@ -13,7 +13,6 @@ GLOBAL_SCAN_ROLES = {"moderator", "admin"}
 SCAN_CONTRIBUTOR_ROLES = {"leader", "translator", "cleaner", "typesetter", "proofreader"}
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 def _user_role_names(user: User) -> set[str]:
     return {
         member.role.name
@@ -22,7 +21,6 @@ def _user_role_names(user: User) -> set[str]:
     }
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def ensure_scan_upload_access(
     db: AsyncSession,
     scan_group_id: int | None,
@@ -50,7 +48,6 @@ async def ensure_scan_upload_access(
         raise ForbiddenException("Tu usuario no tiene permisos para subir a este scan group")
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def ensure_scan_group_member(
     db: AsyncSession,
     scan_group_id: int | None,
@@ -77,7 +74,6 @@ async def ensure_scan_group_member(
         raise ForbiddenException("No perteneces a este scan group")
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def ensure_scan_chapter_manager(
     db: AsyncSession,
     scan_group_id: int | None,
@@ -105,7 +101,6 @@ async def ensure_scan_chapter_manager(
         raise ForbiddenException("Solo el líder del scan puede publicar o administrar capítulos")
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def ensure_scan_work_editor(
     db: AsyncSession,
     work_id: int,
@@ -152,7 +147,6 @@ async def ensure_scan_work_editor(
         raise ForbiddenException("Solo el líder del scan asignado puede editar esta obra")
 
 
-# Gestiona la operación correspondiente del módulo de grupos de traducción.
 async def ensure_scan_asset_manager(db: AsyncSession, current_user: User) -> None:
     if _user_role_names(current_user).intersection(GLOBAL_SCAN_ROLES):
         return

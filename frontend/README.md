@@ -8,13 +8,13 @@ Esta parte del proyecto usa **HTML, CSS y JavaScript modular nativo (ES Modules)
 
 1. Inicia el backend siguiendo [su guía](../backend/README.md).
 2. Configura `apiBaseUrl` en `js/config.js` si tu backend corre en otra dirección o puerto.
-3. Desde la carpeta `frontend/` (o desde la raíz del proyecto), inicia un servidor web estático:
+3. Desde la raíz del proyecto, inicia un servidor web estático sin recarga inyectada:
 
    ```bash
-   python3 -m http.server 5173
+   python3 -m http.server 5000 --directory frontend
    ```
 
-4. Abre `http://localhost:5173` en el navegador.
+4. Abre `http://localhost:5000` en el navegador.
 
 ## Estructura modular y qué hace cada archivo
 
@@ -24,11 +24,12 @@ Cada archivo sigue un formato uniforme con cabecera descriptiva y secciones nume
 
 - `index.html`: portada principal (carrusel hero, carrusel de actualizaciones recientes y ranking lateral).
 - `works.html`: catálogo completo con buscador y filtros por tipo, estado, género y orden.
-- `work.html`: ficha detallada de una obra y su lista paginada de capítulos.
+- `work-detail.html`: ficha detallada de una obra y su lista paginada de capítulos.
 - `reader.html`: lector de capítulos con modos de ancho (`Estándar`, `Amplio`, `Webtoon`) y atajos de teclado.
 - `scans.html`: directorio y buscador de equipos scanlation.
 - `scan.html`: perfil público de un equipo scanlation, enlaces e integrantes.
-- `profile.html`: perfil de usuario (vista pública por `?username=` y edición de avatar, portada y biografía).
+- `profile.html`: vista pública del perfil por `?username=`; solo el propietario ve el aviso de correo pendiente.
+- `account-settings.html`: edición de biografía, avatar y portada, y verificación del correo de la cuenta autenticada.
 - `login.html`: inicio de sesión.
 - `register.html`: registro de nueva cuenta.
 - `forgot-password.html`: solicitud de enlace para recuperar contraseña.

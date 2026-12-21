@@ -32,13 +32,11 @@ from app.utils.files import read_image_upload
 router = APIRouter()
 
 
-# Obtiene el registro solicitado.
 @router.get("/genres", response_model=list[GenreRead])
 async def get_genres(db: Annotated[AsyncSession, Depends(get_db)]):
     return await list_genres(db)
 
 
-# Obtiene el registro solicitado.
 @router.get(
     "/storage-assets",
     response_model=list[WorkStorageAssetRead],
@@ -53,7 +51,6 @@ async def get_storage_assets(
     return await list_storage_assets(db, current_user, prefix=prefix, limit=limit)
 
 
-# Obtiene el registro solicitado.
 @router.get("/scan-group/{group_id}", response_model=list[WorkDetailRead])
 async def get_works_for_scan_group(
     group_id: int,
@@ -63,7 +60,6 @@ async def get_works_for_scan_group(
     return await list_scan_group_works(db, group_id, current_user)
 
 
-# Obtiene el registro solicitado.
 @router.get("", response_model=PaginatedResponse[WorkSummaryRead])
 async def get_works(
     db: Annotated[AsyncSession, Depends(get_db)],
@@ -99,7 +95,6 @@ async def get_works(
     )
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 @router.get(
     "/manage/{slug}",
     response_model=WorkDetailRead,
@@ -112,7 +107,6 @@ async def manage_work_detail(
     return await get_work_by_slug(db, slug, include_unpublished=True)
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 @router.get(
     "/manage",
     response_model=PaginatedResponse[WorkSummaryRead],
@@ -179,7 +173,6 @@ async def create_new_work(
     return await create_work(db, data, created_by=current_user.id)
 
 
-# Gestiona la operación correspondiente del módulo de obras.
 @router.patch("/{work_id}", response_model=WorkDetailRead)
 async def patch_work(
     work_id: int,

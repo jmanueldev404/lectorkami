@@ -11,7 +11,6 @@ from app.modules.home.service import get_home_feed
 router = APIRouter()
 
 
-# Gestiona la operación correspondiente del módulo de inicio.
 @router.get("/feed", response_model=HomeFeedResponse)
 async def home_feed(
     db: Annotated[AsyncSession, Depends(get_db)],

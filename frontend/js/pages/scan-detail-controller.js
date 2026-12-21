@@ -9,7 +9,8 @@
 
 import { fetchScanGroupBySlug } from "../api/scans-api.js";
 import { initPageShell } from "../components/app-shell.js";
-import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createLoadingBar } from "../components/loading-indicator.js";
+import { createLinesSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 // === SECCIÓN 1: INICIALIZACIÓN Y ENLACES SEGUROS ===
@@ -17,6 +18,10 @@ initPageShell();
 
 const container = document.getElementById("scanGroupContent");
 const slug = new URLSearchParams(window.location.search).get("slug");
+
+container.setAttribute("aria-busy", "true");
+container.innerHTML = `<div class="scan-detail-skeleton" aria-hidden="true"><span class="skeleton-heading-line"></span>${createLinesSkeletonHtml(5)}</div>`;
+container.prepend(createLoadingBar("loading-bar--spaced"));
 
 function externalLink(url, label) {
   const safeUrl = safeHttpUrl(url);
@@ -88,6 +93,7 @@ async function loadScanGroup() {
   if (!slug) {
     container.innerHTML =
       '<p class="page-status is-error">No encontramos el equipo solicitado.</p>';
+    container.removeAttribute("aria-busy");
     return;
   }
 
@@ -95,9 +101,11 @@ async function loadScanGroup() {
     const group = await fetchScanGroupBySlug(slug);
     document.title = `${group.name} — LectorKami`;
     renderScanGroup(group);
+    container.removeAttribute("aria-busy");
   } catch (error) {
     container.innerHTML =
       `<p class="page-status is-error">${escapeHtml(getFriendlyErrorMessage(error))}</p>`;
+    container.removeAttribute("aria-busy");
   }
 }
 

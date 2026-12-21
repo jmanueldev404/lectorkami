@@ -2,6 +2,47 @@
 // Para publicar una versión nueva, agrega una entrada al inicio de RELEASES.
 export const RELEASES = [
   {
+    version: "0.1.4",
+    title: "Cuenta más clara y rankings mejorados",
+    date: "2026-12-20",
+    dateLabel: "20 de diciembre de 2026",
+    dateShort: "20 dic 2026",
+    summary: "Reunimos los ajustes de cuenta, mejoramos los rankings y aclaramos la carga de páginas.",
+    groups: [
+      {
+        kind: "new",
+        title: "Nuevas funciones",
+        changes: [
+          ["Ajustes de cuenta", "edita tu biografía, avatar y portada desde un solo lugar."],
+          ["Verificación de correo", "confirma tu correo desde el enlace que recibes."],
+        ],
+      },
+      {
+        kind: "improved",
+        title: "Mejoras",
+        changes: [
+          ["Cuenta y perfil", "el ID aparece centrado en el perfil público y el menú de cuenta es más claro."],
+          ["Notificaciones", "contadores más claros y pestañas Sistema y Actividad del mismo tamaño."],
+          ["Rankings", "resultados más fáciles de leer; valoraciones y obras guardadas siguen el día, semana o mes elegido."],
+          ["Carga de páginas", "esqueletos mientras llegan los datos y una barra animada cuando corresponde."],
+          ["Navegación", "accesos útiles en la página 404 y enlaces más claros entre catálogo y obras."],
+          ["Avatar", "un aro turquesa deja más visible la imagen."],
+        ],
+      },
+      {
+        kind: "fixed",
+        title: "Correcciones",
+        changes: [
+          ["Verificación", "confirmar el correo no cambia la insignia de creador."],
+          ["Obras y capítulos", "los cambios recientes aparecen enseguida y la fecha refleja si un capítulo está publicado."],
+          ["Búsqueda", "los símbolos se interpretan como texto y los espacios se validan correctamente."],
+          ["Acceso y navegación", "mejor protección de la cuenta, solicitudes más fluidas y menú lateral sin desplazamiento."],
+          ["Insignia", "el icono se muestra completo en el perfil y el menú."],
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.3",
     title: "Perfiles y fichas de obra renovados",
     date: "2026-12-15",
@@ -138,19 +179,8 @@ export const RELEASES = [
 
 export const CURRENT_RELEASE = RELEASES[0];
 
-// Borrador público de la próxima versión. No se incluye en RELEASES hasta su publicación.
 export const NEXT_RELEASE_PREVIEW = {
-  version: "0.1.4",
-  status: "En preparación",
-  summary: "Ajustes de interfaz y correcciones en navegación, perfil y ranking.",
-  changes: [
-    ["Mejora · Menú de cuenta", "perfil rediseñado, ID copiable y panel sin banner detrás del avatar."],
-    ["Mejora · Notificaciones", "contadores más legibles y pestañas Sistema/Actividad al 50/50."],
-    ["Mejora · Ranking Top 100", "panel lateral más claro, filas ordenadas y métricas fáciles de consultar."],
-    ["Mejora · Avatar", "aro turquesa sencillo que deja más visible la imagen en la cabecera."],
-    ["Mejora · Página 404", "accesos al inicio, catálogo y página anterior."],
-    ["Corrección · Sidebar", "se elimina el desplazamiento horizontal al abrirlo."],
-    ["Corrección · Verificación", "el SVG se muestra completo en perfil y menú."],
-  ],
-  note: "Vista previa de cambios en preparación; puede actualizarse antes de publicar la versión.",
+  version: "0.1.5",
+  status: "Fecha por definir",
+  summary: "Estamos preparando la siguiente actualización. Compartiremos sus novedades cuando estén definidas.",
 };

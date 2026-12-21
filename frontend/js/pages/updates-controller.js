@@ -93,6 +93,24 @@ if (navigation && versionList) {
 const currentVersion = document.getElementById("currentReleaseVersion");
 if (currentVersion && CURRENT_RELEASE) currentVersion.textContent = CURRENT_RELEASE.version;
 
+const currentReleaseDate = document.getElementById("currentReleaseDate");
+if (currentReleaseDate && CURRENT_RELEASE) currentReleaseDate.textContent = CURRENT_RELEASE.dateShort;
+
+const upcomingNavVersion = document.getElementById("upcomingNavVersion");
+const upcomingNavStatus = document.getElementById("upcomingNavStatus");
+const upcomingReleaseLabel = document.getElementById("upcomingReleaseLabel");
+const upcomingReleaseSummary = document.getElementById("upcomingReleaseSummary");
+const upcomingReleaseStatus = document.getElementById("upcomingReleaseStatus");
+
+if (NEXT_RELEASE_PREVIEW) {
+  const upcomingVersion = `v${escapeHtml(NEXT_RELEASE_PREVIEW.version)}`;
+  if (upcomingNavVersion) upcomingNavVersion.textContent = upcomingVersion;
+  if (upcomingNavStatus) upcomingNavStatus.textContent = NEXT_RELEASE_PREVIEW.status;
+  if (upcomingReleaseLabel) upcomingReleaseLabel.textContent = `PRÓXIMA VERSIÓN · ${upcomingVersion}`;
+  if (upcomingReleaseSummary) upcomingReleaseSummary.textContent = NEXT_RELEASE_PREVIEW.summary;
+  if (upcomingReleaseStatus) upcomingReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
+}
+
 const releaseCount = document.getElementById("releaseCount");
 if (releaseCount) {
   releaseCount.textContent = `${RELEASES.length} ${RELEASES.length === 1 ? "versión" : "versiones"}`;
@@ -102,33 +120,6 @@ const releaseStartYear = document.getElementById("releaseStartYear");
 if (releaseStartYear && RELEASES.length) {
   const firstRelease = [...RELEASES].sort((a, b) => a.date.localeCompare(b.date))[0];
   releaseStartYear.textContent = `Desde ${firstRelease.date.slice(0, 4)}`;
-}
-
-const nextReleaseVersion = document.getElementById("nextReleaseVersion");
-const nextReleaseStatus = document.getElementById("nextReleaseStatus");
-const upcomingNavVersion = document.getElementById("upcomingNavVersion");
-const upcomingNavStatus = document.getElementById("upcomingNavStatus");
-const upcomingReleaseLabel = document.getElementById("upcomingReleaseLabel");
-const upcomingReleaseSummary = document.getElementById("upcomingReleaseSummary");
-const upcomingReleaseStatus = document.getElementById("upcomingReleaseStatus");
-const upcomingReleaseChanges = document.getElementById("upcomingReleaseChanges");
-const upcomingReleaseNote = document.getElementById("upcomingReleaseNote");
-
-if (NEXT_RELEASE_PREVIEW) {
-  const versionLabel = `v${escapeHtml(NEXT_RELEASE_PREVIEW.version)}`;
-  if (nextReleaseVersion) nextReleaseVersion.textContent = versionLabel;
-  if (nextReleaseStatus) nextReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
-  if (upcomingNavVersion) upcomingNavVersion.textContent = versionLabel;
-  if (upcomingNavStatus) upcomingNavStatus.textContent = NEXT_RELEASE_PREVIEW.status;
-  if (upcomingReleaseLabel) upcomingReleaseLabel.textContent = `VISTA PREVIA · ${versionLabel}`;
-  if (upcomingReleaseSummary) upcomingReleaseSummary.textContent = NEXT_RELEASE_PREVIEW.summary;
-  if (upcomingReleaseStatus) upcomingReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
-  if (upcomingReleaseNote) upcomingReleaseNote.textContent = NEXT_RELEASE_PREVIEW.note;
-  if (upcomingReleaseChanges) {
-    upcomingReleaseChanges.innerHTML = NEXT_RELEASE_PREVIEW.changes
-      .map(([title, description]) => `<li><strong>${escapeHtml(title)}:</strong> ${escapeHtml(description)}</li>`)
-      .join("");
-  }
 }
 
 // Seguimiento de la sección visible para mantener activo el índice lateral.
