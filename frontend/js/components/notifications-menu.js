@@ -281,7 +281,28 @@ export function initNotificationMenu(container) {
     const deleteButton = target?.closest("[data-delete-notification]");
     const notificationLink = target?.closest(".notification-item-main");
     const href = notificationLink instanceof HTMLAnchorElement ? notificationLink.href : "";
-    if (markReadButton || deleteButton) event.preventDefault();
+
+    if (markReadButton) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (notification.is_read || markReadButton.disabled) return;
+
+      markReadButton.disabled = true;
+      try {
+        await markNotificationRead(notification.id);
+        notifications = notifications.map((entry) =>
+          entry.id === notification.id ? { ...entry, is_read: true } : entry,
+        );
+        unreadCount = Math.max(unreadCount - 1, 0);
+        errorMessage = "";
+      } catch (error) {
+        errorMessage = getFriendlyErrorMessage(error);
+      }
+      renderNotifications();
+      return;
+    }
+
+    if (deleteButton) event.preventDefault();
     if (href) event.preventDefault();
 
     if (deleteButton) {
@@ -298,12 +319,14 @@ export function initNotificationMenu(container) {
       return;
     }
 
-    if (!markReadButton && !href) return;
+    if (!href) return;
 
     if (!notification.is_read) {
       try {
         await markNotificationRead(notification.id);
-        notification.is_read = true;
+        notifications = notifications.map((entry) =>
+          entry.id === notification.id ? { ...entry, is_read: true } : entry,
+        );
         unreadCount = Math.max(unreadCount - 1, 0);
         errorMessage = "";
       } catch (error) {
