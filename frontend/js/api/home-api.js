@@ -1,14 +1,8 @@
-// ============================================================================
-// ARCHIVO: home-api.js
-// QUÉ HACE: Solicita al backend en una sola respuesta el contenido completo de
-//           la portada (destacadas, últimas actualizaciones y más populares).
-// SECCIONES:
-//   1. Consulta del feed principal
-// ============================================================================
+// Solicita en una respuesta las obras destacadas, las 12 más populares de hoy y las últimas actualizaciones de la portada.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: CONSULTA DEL FEED PRINCIPAL ===
+// Consulta del feed principal
 export function fetchHomeFeed() {
   return apiRequest("/home/feed?limit=16");
 }

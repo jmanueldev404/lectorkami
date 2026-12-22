@@ -89,6 +89,6 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                     headers={"Retry-After": str(retry_after)},
                 )
         except RedisError:
-            logger.debug("Rate limit omitido por indisponibilidad de Redis", exc_info=True)
+            logger.warning("Rate limit omitido por indisponibilidad de Redis", exc_info=True)
 
         return await call_next(request)

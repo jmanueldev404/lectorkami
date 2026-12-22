@@ -98,9 +98,10 @@ Abre una terminal en esta carpeta (`backend/`).
    cp .env.example .env.local
    ```
 
-   Necesitas PostgreSQL, Redis y almacenamiento compatible con S3. La plantilla
-   contiene valores de ejemplo, no credenciales reales. No compartas ni subas
-   `.env.local`.
+   Necesitas PostgreSQL, Redis y almacenamiento S3 compatible o Azure Blob
+   Storage. La plantilla contiene valores de ejemplo, no credenciales reales.
+   Para configurar Azure, consulta la [guía de almacenamiento](docs/README.md).
+   No compartas ni subas `.env.local`.
 
    Para habilitar la recuperación de contraseña por correo, configura además
    `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` y

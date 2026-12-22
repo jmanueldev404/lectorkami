@@ -1,14 +1,8 @@
-// ============================================================================
-// ARCHIVO: reading-api.js
-// QUÉ HACE: Registra y consulta el progreso de lectura de los capítulos para la
-//           cuenta autenticada.
-// SECCIONES:
-//   1. Guardar y consultar progreso de lectura
-// ============================================================================
+// Registra y consulta el progreso de lectura de los capítulos para la cuenta autenticada.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: GUARDAR Y CONSULTAR PROGRESO ===
+// Guardar y consultar progreso
 export function saveReadProgress({ chapterId, lastPageRead = 1, isCompleted = false }) {
   return apiRequest("/reading/progress", {
     method: "PUT",

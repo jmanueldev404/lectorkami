@@ -1,15 +1,8 @@
-// ============================================================================
-// ARCHIVO: notifications-api.js
-// QUÉ HACE: Gestiona las peticiones HTTP para leer notificaciones, contar las
-//           no leídas, marcarlas como leídas o limpiar la bandeja.
-// SECCIONES:
-//   1. Lectura y conteo de notificaciones
-//   2. Acciones de marcado y borrado
-// ============================================================================
+// Gestiona las peticiones HTTP para leer notificaciones, contar las no leídas, marcarlas como leídas o limpiar la bandeja.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: LECTURA Y CONTEO ===
+// Lectura y conteo
 export function fetchNotifications({ page = 1, pageSize = 100 } = {}) {
   const params = new URLSearchParams({
     page: String(page),
@@ -22,7 +15,7 @@ export function fetchUnreadNotificationCount() {
   return apiRequest("/notifications/unread-count");
 }
 
-// === SECCIÓN 2: ACCIONES DE MARCADO Y BORRADO ===
+// Acciones de marcado y borrado
 export function markNotificationRead(notificationId) {
   return apiRequest(`/notifications/${encodeURIComponent(notificationId)}/read`, {
     method: "PATCH",

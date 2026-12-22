@@ -69,7 +69,7 @@ Cada archivo sigue un formato uniforme con cabecera descriptiva y secciones nume
 - `js/api/chapters-api.js`: capítulos por obra y páginas de un capítulo.
 - `js/api/reading-api.js`: guardado y consulta de progreso de lectura.
 - `js/api/scans-api.js`: listado y detalle de equipos scanlation.
-- `js/api/ranking-api.js`: clasificación Top 100 por vistas, valoración y tendencia.
+- `js/api/ranking-api.js`: clasificación de hasta 30 obras por periodo.
 - `js/api/users-api.js`: perfil público, actualización de biografía y subida de avatar/portada.
 - `js/api/notifications-api.js`: bandeja, conteo de no leídas, marcar y eliminar avisos individuales o toda la bandeja.
 - `js/utils/html-url-helpers.js`: escape XSS, validación segura de URLs y esqueletos de carga.
@@ -80,7 +80,7 @@ Cada archivo sigue un formato uniforme con cabecera descriptiva y secciones nume
 - `js/components/sidebar.js`: colapso/expansión superpuesta en escritorio, cajón móvil y enlace activo.
 - `js/components/topbar-search.js`: buscador global y menú desplegable de la cuenta.
 - `js/components/notifications-menu.js`: campana de notificaciones, pestañas y acciones.
-- `js/components/ranking-drawer.js`: cajón lateral derecho del Ranking Top 100 con pestañas de clasificación.
+- `js/components/ranking-drawer.js`: panel Top ranking con filtros por periodo.
 - `js/components/colombia-clock.js`: reloj en tiempo real (`America/Bogota`).
 - `js/components/work-card.js`: plantilla HTML de cada tarjeta de obra.
 - `js/components/featured-carousel.js`: carrusel hero de obras destacadas.

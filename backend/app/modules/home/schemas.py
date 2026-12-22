@@ -5,12 +5,12 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.modules.ranking.schemas import RankingEntryRead
 from app.modules.works.schemas import WorkSummaryRead
 
 FeaturedWorkCategory = Literal["new", "popular", "top_rated"]
 
 
-# Define el esquema o componente FeaturedWorkRead del módulo de inicio.
 class FeaturedWorkRead(WorkSummaryRead):
     category: FeaturedWorkCategory
     synopsis: str | None = None
@@ -30,8 +30,7 @@ class RecentWorkRead(WorkSummaryRead):
     recent_chapters: list[RecentChapterRead] = Field(default_factory=list)
 
 
-# Define el esquema o componente HomeFeedResponse del módulo de inicio.
 class HomeFeedResponse(BaseModel):
     featured_works: list[FeaturedWorkRead]
     latest_works: list[RecentWorkRead]
-    popular_works: list[WorkSummaryRead]
+    popular_works: list[RankingEntryRead]

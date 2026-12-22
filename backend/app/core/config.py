@@ -1,14 +1,18 @@
 # Configuración y validación de ajustes desde variables de entorno.
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 # Ajustes cargados desde el entorno de la aplicación.
 class Settings(BaseSettings):
-    # Carga .env.local desde la raíz del proyecto con nombres sensibles a mayúsculas.
+    # Carga valores base de .env y deja que .env.local los sobrescriba localmente.
     model_config = SettingsConfigDict(
-        env_file=Path(__file__).resolve().parents[2] / ".env.local",
+        env_file=(
+            Path(__file__).resolve().parents[2] / ".env",
+            Path(__file__).resolve().parents[2] / ".env.local",
+        ),
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",
@@ -37,12 +41,17 @@ class Settings(BaseSettings):
     REFRESH_COOKIE_SAMESITE: str = "lax"
 
     # Almacenamiento de objetos.
-    STORAGE_ENDPOINT: str
-    STORAGE_ACCESS_KEY: str
-    STORAGE_SECRET_KEY: str
+    STORAGE_PROVIDER: Literal["s3", "azure"] = "s3"
+    STORAGE_ENDPOINT: str | None = None
+    STORAGE_ACCESS_KEY: str | None = None
+    STORAGE_SECRET_KEY: str | None = None
     STORAGE_CONTAINER: str
+    AZURE_STORAGE_ACCOUNT_NAME: str | None = None
+    AZURE_STORAGE_ACCOUNT_KEY: str | None = None
+    AZURE_STORAGE_ENDPOINT: str | None = None
 
     # CORS, proxies confiables, correo y URL del frontend.
+    EXPOSE_API_DOCS: bool = True
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
     TRUSTED_PROXIES: str = ""
     SMTP_HOST: str | None = None

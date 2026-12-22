@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- === SECCIÓN: METADATOS Y FUENTE ÚNICA (SPACE GROTESK) === -->
+    <!-- Metadatos y fuente única (space grotesk) -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0e17" />
     <title>LectorKami — El Santuario de la Lectura</title>
-    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,20 +14,22 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
     />
 
-    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y PORTADA === -->
+    <!-- Estilos base, estructura y portada -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
     <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
-    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/account-menu.css" />
+    <link rel="stylesheet" href="./css/layout/ranking-drawer.css" />
     <link rel="stylesheet" href="./css/layout/footer.css" />
     <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
     <link rel="stylesheet" href="./css/components/work-cards.css" />
     <link rel="stylesheet" href="./css/pages/home-page.css" />
   </head>
   <body>
-    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
+    <!-- Marco compartido de la aplicación -->
     <div id="appShell" class="app-shell sidebar-collapsed">
       <aside id="appSidebarMount" class="app-sidebar" aria-label="Menú lateral"></aside>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
@@ -35,7 +37,7 @@
       <div class="app-main-wrapper">
         <header id="appHeaderMount" class="app-header"></header>
 
-        <!-- === SECCIÓN: PORTADA HERO Y CAPÍTULOS RECIENTES === -->
+        <!-- Portada hero y capítulos recientes -->
         <main id="appContent" class="app-content home-page">
           <div class="home-container">
             <section
@@ -57,15 +59,26 @@
               </div>
             </section>
 
+            <section class="home-recent-section home-popular-section" aria-labelledby="popularWorksTitle">
+              <header class="home-section-header">
+                <div class="home-section-title-group home-popular-title-group">
+                  <h2 id="popularWorksTitle" class="home-section-title">Populares de hoy</h2>
+                  <span class="home-popular-badge"><span class="icon icon--flame" aria-hidden="true"></span>Top del día</span>
+                </div>
+              </header>
+
+              <div id="popularWorksTrack" class="home-popular-track" role="list" aria-label="Obras más populares de hoy" tabindex="0"></div>
+            </section>
+
             <section class="home-recent-section" aria-labelledby="recentUpdatesTitle">
               <header class="home-section-header">
                 <div class="home-section-title-group">
-                  <span class="icon icon--catalog" style="width: 22px; height: 22px; color: var(--turquoise);" aria-hidden="true"></span>
+                  <span class="icon icon--catalog icon--22 icon--accent" aria-hidden="true"></span>
                   <h2 id="recentUpdatesTitle" class="home-section-title">Capítulos Recientes</h2>
                 </div>
                 <a href="./works.html?sort=latest" class="section-link">
                   <span>Ver catálogo</span>
-                  <span class="icon icon--arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></span>
+                  <span class="icon icon--arrow-right icon--15" aria-hidden="true"></span>
                 </a>
               </header>
 
@@ -79,7 +92,7 @@
       </div>
     </div>
 
-    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <!-- Controlador de la página -->
     <script type="module" src="./js/pages/home-controller.js"></script>
   </body>
 </html>

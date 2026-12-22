@@ -1,8 +1,4 @@
-/* ==========================================================================
-   ARCHIVO: work-detail-page.css
-   QUÉ HACE: Diseña la ficha de obra como una cabecera visual y un espacio de
-             lectura con sinopsis, capítulos, estadísticas y recomendaciones.
-   ========================================================================== */
+/* Diseña la ficha de obra como una cabecera visual y un espacio de lectura con sinopsis, capítulos, estadísticas y recomendaciones. */
 
 .work-detail-page {
   width: 100%;
@@ -158,7 +154,7 @@
 }
 
 .work-demographic-badge {
-  color: #d7c6ff;
+  color: var(--on-violet-container);
 }
 
 .work-hero-genre {
@@ -279,7 +275,7 @@
 
 .work-synopsis {
   margin: 0;
-  color: #c7ccda;
+  color: var(--on-surface-variant);
   font-size: 12px;
   line-height: 1.75;
   white-space: pre-line;

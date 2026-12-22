@@ -1,17 +1,9 @@
-// ============================================================================
-// ARCHIVO: work-card.js
-// QUÉ HACE: Genera el HTML seguro de una tarjeta de obra con su portada 3:4,
-//           insignia de tipo, valoración y último capítulo con cifras tabulares.
-// SECCIONES:
-//   1. Formateo de fecha relativa corta
-//   2. Constructor de tarjeta de obra (createWorkCardHtml)
-//   3. Constructor de obra reciente horizontal con capítulos recientes
-// ============================================================================
+// Genera el HTML seguro de una tarjeta de obra con su portada 3:4, insignia de tipo, valoración y último capítulo con cifras tabulares.
 
 import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
-import { getDemographicLabel, getWorkTypeLabel } from "../utils/work-labels.js";
+import { getWorkTypeLabel } from "../utils/work-labels.js";
 
-// === SECCIÓN 1: FORMATO DE ACTUALIZACIÓN RECIENTE ===
+// Formato de actualización reciente
 function formatRelativeUpdate(isoDate) {
   if (!isoDate) return "";
   const date = new Date(isoDate);
@@ -31,19 +23,19 @@ function formatRelativeUpdate(isoDate) {
   });
 }
 
-// === SECCIÓN 2: CONSTRUCTOR DE TARJETA DE OBRA ===
+// Constructor de tarjeta de obra
 export function createWorkCardHtml(work) {
   const title = escapeHtml(work.title || "");
   const slug = encodeURIComponent(work.slug);
   const type = escapeHtml(getWorkTypeLabel(work.work_type));
-  const chapter = work.latest_chapter_number ?? "";
+  const chapter = work.latest_chapter_number != null ? formatChapterNumber(work.latest_chapter_number) : "";
   const rating = Number(work.rating_avg);
   const hasRating = Number.isFinite(rating) && Number(work.rating_count) > 0;
   const safeCover = safeHttpUrl(work.cover_url);
   const relativeDate = formatRelativeUpdate(work.latest_chapter_at);
 
   const coverHtml = safeCover
-    ? `<img src="${escapeHtml(safeCover)}" alt="Portada de ${title}" loading="lazy" />`
+    ? `<img src="${escapeHtml(safeCover)}" alt="Portada de ${title}" loading="lazy" decoding="async" />`
     : `<span class="work-cover-fallback">Sin portada</span>`;
 
   return `
@@ -74,42 +66,48 @@ export function createWorkCardHtml(work) {
   `;
 }
 
+function formatChapterNumber(value) {
+  return String(value ?? "").replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
+}
+
 export function createRecentWorkCardHtml(work) {
   const title = escapeHtml(work.title || "");
   const slug = encodeURIComponent(work.slug);
   const type = escapeHtml(getWorkTypeLabel(work.work_type));
-  const demographic = escapeHtml(getDemographicLabel(work.demographic));
-  const genre = escapeHtml(work.genres?.[0]?.name || "");
   const safeCover = safeHttpUrl(work.cover_url);
   const coverHtml = safeCover
-    ? `<img src="${escapeHtml(safeCover)}" alt="Portada de ${title}" loading="lazy" />`
+    ? `<img src="${escapeHtml(safeCover)}" alt="Portada de ${title}" loading="lazy" decoding="async" />`
     : `<span class="recent-work-cover-fallback">Sin portada</span>`;
-  const chapterRows = (work.recent_chapters || []).slice(0, 3).map((chapter) => {
-    const chapterTitle = chapter.title ? ` · ${escapeHtml(chapter.title)}` : "";
-    const relativeDate = formatRelativeUpdate(chapter.published_at);
-    return `
-      <span class="recent-work-chapter-row">
-        <strong>Capítulo ${escapeHtml(chapter.chapter_number)}${chapterTitle}</strong>
-        <small>${escapeHtml(relativeDate)}</small>
-      </span>
-    `;
-  });
-  const chaptersHtml = chapterRows.length
-    ? chapterRows.join("")
-    : '<span class="recent-work-chapter-empty">Aún no hay capítulos</span>';
+  const latestChapter = work.recent_chapters?.[0];
+  const chapterNum = latestChapter
+    ? escapeHtml(formatChapterNumber(latestChapter.chapter_number))
+    : work.latest_chapter_number != null
+      ? escapeHtml(formatChapterNumber(work.latest_chapter_number))
+      : "";
+  const chapterHref = latestChapter
+    ? `./reader.html?work=${slug}&chapter=${encodeURIComponent(latestChapter.id)}`
+    : `./work-detail.html?slug=${slug}`;
+  const latestUpdate = formatRelativeUpdate(
+    latestChapter?.published_at || work.latest_chapter_at
+  );
 
   return `
-    <a href="./work-detail.html?slug=${slug}" class="recent-work-card">
-      <span class="recent-work-cover">${coverHtml}</span>
-      <span class="recent-work-content">
-        <strong class="recent-work-title" title="${title}">${title}</strong>
-        <span class="recent-work-meta">
-          <span>${type}</span>
-          ${demographic ? `<span>${demographic}</span>` : ""}
-          ${genre ? `<span>${genre}</span>` : ""}
-        </span>
-        <span class="recent-work-chapters">${chaptersHtml}</span>
-      </span>
-    </a>
+    <article class="recent-work-card">
+      <div class="recent-work-media">
+        <a class="recent-work-cover" href="${chapterHref}">
+          ${coverHtml}
+          ${type ? `<span class="recent-work-type-badge">${type}</span>` : ""}
+          ${latestUpdate ? `<span class="recent-work-time">${escapeHtml(latestUpdate)}</span>` : ""}
+        </a>
+        ${
+          chapterNum
+            ? `<a class="recent-work-chapter-cutout" href="${chapterHref}">
+                <span class="recent-work-chapter-pill">Capítulo <strong>${chapterNum}</strong></span>
+              </a>`
+            : ""
+        }
+      </div>
+      <a class="recent-work-title" href="./work-detail.html?slug=${slug}" title="${title}">${title}</a>
+    </article>
   `;
 }

@@ -36,7 +36,6 @@ async def _ensure_target_exists(db: AsyncSession, target_type: str, target_id: i
         raise NotFoundException("El contenido reportado no existe")
 
 
-# Crea un registro nuevo.
 async def create_report(
     db: AsyncSession,
     reporter_id: int,

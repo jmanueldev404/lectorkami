@@ -1,31 +1,57 @@
-# Python-generated files
+# Python
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+htmlcov/
 
 # Virtual environments
 .venv/
+venv/
 **/.venv/
 
-# Local configuration and credentials
+# Environment & credentials
+.env
+.env.*
 **/.env
 **/.env.*
+!.env.example
+!.env.sample
 !**/.env.example
 !**/.env.sample
+*.pem
+*.key
 
-# Editor & OS files
+# Node / frontend tooling
+node_modules/
+**/node_modules/
+npm-debug.log*
+.vite/
+
+# Logs & temporary files
+*.log
+logs/
+tmp/
+*.tmp
+
+# Local databases
+*.sqlite3
+*.db
+
+# Editor & OS
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
+*~
 .vscode/
 .idea/
 
-# Local helper script
+# Local helper scripts
 /password-gen.py

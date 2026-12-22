@@ -1,15 +1,8 @@
-// ============================================================================
-// ARCHIVO: auth-api.js
-// QUÉ HACE: Contiene todas las llamadas HTTP relacionadas con inicio de sesión,
-//           registro, cierre de sesión, cuenta activa y recuperación de clave.
-// SECCIONES:
-//   1. Acceso, registro y sesión actual
-//   2. Cierre de sesión y recuperación de contraseña
-// ============================================================================
+// Contiene todas las llamadas HTTP relacionadas con inicio de sesión, registro, cierre de sesión, cuenta activa y recuperación de clave.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: ACCESO, REGISTRO Y SESIÓN ACTUAL ===
+// Acceso, registro y sesión actual
 export function loginUser(credentials) {
   return apiRequest("/auth/login", {
     method: "POST",
@@ -28,7 +21,7 @@ export function fetchCurrentUser() {
   return apiRequest("/auth/me");
 }
 
-// === SECCIÓN 2: CIERRE DE SESIÓN Y RECUPERACIÓN DE CLAVE ===
+// Cierre de sesión y recuperación de clave
 export function logoutUser() {
   return apiRequest("/auth/logout", {
     method: "POST",

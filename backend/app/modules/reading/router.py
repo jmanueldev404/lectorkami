@@ -54,7 +54,6 @@ async def save_to_library(
     return await upsert_library_entry(db, current_user.id, data)
 
 
-# Elimina el registro indicado.
 @router.delete("/library/{work_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_from_library(
     work_id: int,

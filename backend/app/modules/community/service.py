@@ -163,7 +163,6 @@ async def list_comments(
     )
 
 
-# Crea un registro nuevo.
 async def create_comment(
     db: AsyncSession,
     user_id: int,
@@ -276,7 +275,6 @@ async def create_comment(
     return _to_comment_read(loaded)
 
 
-# Actualiza un registro existente.
 async def update_comment(
     db: AsyncSession,
     comment_id: int,
@@ -303,7 +301,6 @@ async def update_comment(
     return _to_comment_read(refreshed)
 
 
-# Elimina el registro indicado.
 async def delete_comment(
     db: AsyncSession,
     comment_id: int,
@@ -321,7 +318,6 @@ async def delete_comment(
     await db.commit()
 
 
-# Establece el valor indicado.
 async def set_comment_reaction(
     db: AsyncSession,
     comment_id: int,
@@ -358,7 +354,6 @@ async def set_comment_reaction(
     return ReactionRead.model_validate(reaction)
 
 
-# Elimina el registro indicado.
 async def remove_comment_reaction(
     db: AsyncSession,
     comment_id: int,
@@ -381,7 +376,6 @@ async def remove_comment_reaction(
     await db.commit()
 
 
-# Registra el seguimiento del usuario.
 async def follow_user(
     db: AsyncSession,
     follower_id: int,
@@ -409,7 +403,6 @@ async def follow_user(
     return await get_follow_summary(db, following_id, current_user_id=follower_id)
 
 
-# Elimina el seguimiento del usuario.
 async def unfollow_user(
     db: AsyncSession,
     follower_id: int,

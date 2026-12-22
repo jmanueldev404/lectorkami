@@ -1,12 +1,4 @@
-// ============================================================================
-// ARCHIVO: app-shell.js
-// QUÉ HACE: Construye e inicializa el marco compartido de LectorKami (menú
-//           lateral fijo tipo overlay, cabecera con emblema torii y buscador,
-//           cajón del Ranking Top 100 y pie de página).
-// SECCIONES:
-//   1. Plantillas del menú lateral, cabecera con emblema Torii y pie de página
-//   2. Montaje del marco e inicialización de controladores compartidos
-// ============================================================================
+// Construye e inicializa el marco compartido de LectorKami (menú lateral fijo tipo overlay, cabecera con emblema torii y buscador, cajón de Top ranking y pie de página).
 
 import { initColombiaClock } from "./colombia-clock.js";
 import { initHeader } from "./topbar-search.js";
@@ -15,17 +7,23 @@ import { initRankingDrawer } from "./ranking-drawer.js";
 import { CURRENT_RELEASE } from "../data/releases.js";
 import { APP_CONFIG } from "../config.js";
 
-// === SECCIÓN 1: PLANTILLAS DEL MARCO COMPARTIDO ===
+// Plantillas del marco compartido
 function buildSidebarHtml() {
   return `
     <div class="sidebar-top-block">
       <div class="sidebar-brand" id="sidebarHeaderSlot">
-        <span class="sidebar-label sidebar-menu-heading">Menú</span>
+        <a href="./index.html" class="sidebar-brand-link" aria-label="LectorKami, santuario de la lectura" title="LectorKami · Santuario de la lectura">
+          <img class="sidebar-brand-logo" src="./assets/logo.svg" width="26" height="26" alt="" aria-hidden="true" />
+          <span class="sidebar-brand-wordmark">
+            <span class="sidebar-brand-title">Lector<span class="brand-title-accent">Kami</span></span>
+            <span class="sidebar-brand-subtitle">SANTUARIO</span>
+          </span>
+        </a>
         <button
           type="button"
           id="sidebarToggleBtn"
           class="sidebar-toggle-btn"
-          aria-label="Expandir menú"
+          aria-label="Expandir o contraer menú"
           title="Expandir / Colapsar menú"
           aria-controls="appSidebar"
           aria-expanded="false"
@@ -83,9 +81,8 @@ function buildHeaderHtml() {
         </button>
 
         <a href="./index.html" class="brand-home-link">
-          <img class="brand-torii-logo" src="./assets/icons/brand/kami-torii.svg" width="26" height="26" alt="" aria-hidden="true" />
           <span class="brand-wordmark">
-            <span class="brand-title">LectorKami</span>
+            <span class="brand-title">Lector<span class="brand-title-accent">Kami</span></span>
             <span class="brand-subtitle">SANTUARIO</span>
           </span>
         </a>
@@ -102,7 +99,7 @@ function buildHeaderHtml() {
             aria-expanded="false"
             title="Buscar"
           >
-            <span class="icon icon--search" style="width: 18px; height: 18px;" aria-hidden="true"></span>
+            <span class="icon icon--search icon--18" aria-hidden="true"></span>
           </button>
 
           <div id="headerSearchPopover" class="header-search-popover" hidden>
@@ -116,7 +113,7 @@ function buildHeaderHtml() {
                 aria-label="Buscar títulos o autores"
               />
               <button type="submit" class="header-search-btn" aria-label="Buscar">
-                <span class="icon icon--arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></span>
+                <span class="icon icon--arrow-right icon--15" aria-hidden="true"></span>
               </button>
             </form>
           </div>
@@ -126,12 +123,12 @@ function buildHeaderHtml() {
           id="rankingDrawerOpenBtn"
           type="button"
           class="header-icon-btn is-gold"
-          aria-label="Abrir Ranking Top 100"
+          aria-label="Abrir Top ranking"
           aria-controls="rankingDrawer"
           aria-expanded="false"
-          title="Ranking Top 100"
+          title="Top ranking"
         >
-          <span class="icon icon--trophy" style="width: 18px; height: 18px;" aria-hidden="true"></span>
+          <span class="icon icon--trophy icon--18" aria-hidden="true"></span>
         </button>
 
         <div id="headerAuthActions" class="header-auth-buttons">
@@ -148,8 +145,21 @@ function buildFooterHtml() {
   return `
     <div class="app-footer-inner">
       <div class="app-footer-brand">
-        <a href="./index.html" class="app-footer-wordmark">Lector<span>Kami</span></a>
-        <p>El santuario de la lectura.<br />Historias para leer, una comunidad para compartir.</p>
+        <div class="app-footer-brand-row">
+          <a href="./index.html" class="app-footer-brand-mark" aria-label="LectorKami, santuario de la lectura">
+            <img class="app-footer-logo" src="./assets/logo.svg" width="34" height="34" alt="" aria-hidden="true" />
+            <span class="app-footer-brand-copy">
+              <span class="app-footer-wordmark">Lector<span>Kami</span></span>
+              <span class="app-footer-subtitle">SANTUARIO</span>
+            </span>
+          </a>
+          <span class="app-footer-creator-mark" aria-label="Creado por MD Studios">
+            <span class="app-footer-creator-label">Desarrollado por</span>
+            <img class="app-footer-creator-logo" src="./assets/md-studio.png" width="20" height="20" alt="" aria-hidden="true" />
+            <a class="app-footer-creator-name" href="https://md-studio.pages.dev" target="_blank" rel="noopener noreferrer">MD Studios</a>
+          </span>
+        </div>
+        <p>Historias para leer, una comunidad para compartir.</p>
       </div>
       <nav class="app-footer-links" aria-label="Explorar LectorKami">
         <strong>Explorar</strong>
@@ -160,19 +170,31 @@ function buildFooterHtml() {
       </nav>
       <div class="app-footer-community">
         <strong>Comunidad y contacto</strong>
-        <a href="${links.discord}" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="app-footer-link-item" href="${links.discord}" target="_blank" rel="noopener noreferrer">
+          <span class="icon icon--discord icon--15" aria-hidden="true"></span>
+          <span>Discord</span>
+        </a>
         <div class="app-footer-socials" aria-label="Redes sociales">
-          <a href="${links.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="${links.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a class="app-footer-link-item" href="${links.instagram}" target="_blank" rel="noopener noreferrer">
+            <span class="icon icon--instagram icon--15" aria-hidden="true"></span>
+            <span>Instagram</span>
+          </a>
+          <a class="app-footer-link-item" href="${links.tiktok}" target="_blank" rel="noopener noreferrer">
+            <span class="icon icon--tiktok icon--15" aria-hidden="true"></span>
+            <span>TikTok</span>
+          </a>
         </div>
-        <a href="mailto:${links.email}">${links.email}</a>
+        <a class="app-footer-link-item" href="mailto:${links.email}">
+          <span class="icon icon--mail icon--15" aria-hidden="true"></span>
+          <span>${links.email}</span>
+        </a>
       </div>
     </div>
     <div class="app-footer-bottom">© ${new Date().getFullYear()} LectorKami · El santuario de la lectura</div>
   `;
 }
 
-// === SECCIÓN 2: MONTAJE E INICIALIZACIÓN ===
+// Montaje e inicialización
 export function initPageShell() {
   const sidebarMount = document.getElementById("appSidebarMount");
   if (sidebarMount) sidebarMount.innerHTML = buildSidebarHtml();

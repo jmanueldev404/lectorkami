@@ -1,12 +1,4 @@
-// ============================================================================
-// ARCHIVO: featured-carousel.js
-// QUÉ HACE: Dibuja el carrusel hero de obras destacadas en la portada con la
-//           estética Obsidiana, insignias por categoría, puntos y flechas.
-// SECCIONES:
-//   1. Configuración de categorías y formateadores
-//   2. Renderizado del slide activo e indicadores inferiores
-//   3. Eventos de flechas, puntos, gestos y rotación automática
-// ============================================================================
+// Dibuja el carrusel hero de obras destacadas en la portada con la estética Obsidiana, insignias por categoría, puntos y flechas.
 
 import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import {
@@ -15,7 +7,7 @@ import {
 } from "../utils/work-labels.js";
 import { bindCarouselGestures } from "../utils/carousel-gestures.js";
 
-// === SECCIÓN 1: CATEGORÍAS Y FORMATEADORES ===
+// Categorías y formateadores
 const CATEGORY_BADGES = {
   new: { label: "NUEVO LANZAMIENTO", className: "hero-badge--new" },
   popular: { label: "MÁS POPULARES", className: "hero-badge--popular" },
@@ -30,7 +22,7 @@ function formatCompactCount(value) {
   return count.toLocaleString("es-CO");
 }
 
-// === SECCIÓN 2 Y 3: CARRUSEL PRINCIPAL ===
+// Carrusel principal
 export function createPopularWorksCarousel({ section, slide, dots }) {
   let slides = [];
   let activeSlide = 0;
@@ -153,7 +145,7 @@ export function createPopularWorksCarousel({ section, slide, dots }) {
             ${statsHtml}
             <div class="popular-works-actions">
               <a href="${escapeHtml(destination)}" class="btn-solid-accent">
-                <span class="icon icon--catalog" style="width: 17px; height: 17px;" aria-hidden="true"></span>
+                <span class="icon icon--catalog icon--17" aria-hidden="true"></span>
                 <span>Ver obra</span>
               </a>
               <a href="./works.html" class="btn-outline-accent">Explorar catálogo</a>

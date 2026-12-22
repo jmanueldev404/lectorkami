@@ -1,11 +1,4 @@
-// ============================================================================
-// ARCHIVO: login-controller.js
-// QUÉ HACE: Coordina la página de inicio de sesión (login.html), envía las
-//           credenciales al backend y guarda los tokens al autenticar.
-// SECCIONES:
-//   1. Inicialización del marco y alternador de contraseña
-//   2. Envío del formulario y redirección al inicio
-// ============================================================================
+// Coordina el inicio de sesión (login.html).
 
 import { loginUser } from "../api/auth-api.js";
 import { initPageShell } from "../components/app-shell.js";
@@ -16,7 +9,7 @@ import {
 } from "../storage/session-store.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN ===
+// Inicialización
 initPageShell();
 initPasswordToggles();
 
@@ -24,7 +17,7 @@ const form = document.getElementById("loginForm");
 const message = document.getElementById("loginMessage");
 const submitButton = document.getElementById("loginSubmit");
 
-// === SECCIÓN 2: ENVÍO DEL FORMULARIO ===
+// Envío del formulario
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   message.textContent = "";

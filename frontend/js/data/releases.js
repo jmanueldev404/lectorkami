@@ -7,38 +7,34 @@ export const RELEASES = [
     date: "2026-12-20",
     dateLabel: "20 de diciembre de 2026",
     dateShort: "20 dic 2026",
-    summary: "Reunimos los ajustes de cuenta, mejoramos los rankings y aclaramos la carga de páginas.",
+    summary: "Ajustes de cuenta reunidos, rankings más claros y una carga más suave.",
     groups: [
       {
         kind: "new",
         title: "Nuevas funciones",
         changes: [
-          ["Ajustes de cuenta", "edita tu biografía, avatar y portada desde un solo lugar."],
-          ["Verificación de correo", "confirma tu correo desde el enlace que recibes."],
+          ["Ajustes de cuenta", "edita tu biografía, foto y portada desde un solo lugar."],
+          ["Verificación de correo", "confirma tu cuenta desde el enlace que recibes."],
         ],
       },
       {
         kind: "improved",
         title: "Mejoras",
         changes: [
-          ["Cuenta y perfil", "el ID aparece centrado en el perfil público y el menú de cuenta es más claro."],
-          ["Notificaciones", "contadores más claros y pestañas Sistema y Actividad del mismo tamaño."],
-          ["Rankings", "resultados más fáciles de leer; valoraciones y obras guardadas siguen el día, semana o mes elegido."],
-          ["Carga de páginas", "esqueletos mientras llegan los datos y una barra animada cuando corresponde."],
-          ["Navegación", "accesos útiles en la página 404 y enlaces más claros entre catálogo y obras."],
-          ["Avatar", "un aro turquesa deja más visible la imagen."],
+          ["Perfil y cuenta", "menú más ordenado y tu ID visible en el perfil."],
+          ["Notificaciones", "contadores más claros y pestañas equilibradas."],
+          ["Rankings", "valoraciones y guardados ajustados al periodo que elijas."],
+          ["Carga visual", "esqueletos suaves mientras aparecen los datos."],
+          ["Navegación", "enlaces más claros entre el inicio, el catálogo y las obras."],
         ],
       },
       {
         kind: "fixed",
         title: "Correcciones",
         changes: [
-          ["Notificaciones", "el chulo marca solo la notificación seleccionada."],
-          ["Verificación", "confirmar el correo no cambia la insignia de creador."],
-          ["Obras y capítulos", "los cambios recientes aparecen enseguida y la fecha refleja si un capítulo está publicado."],
-          ["Búsqueda", "los símbolos se interpretan como texto y los espacios se validan correctamente."],
-          ["Acceso y navegación", "mejor protección de la cuenta, solicitudes más fluidas y menú lateral sin desplazamiento."],
-          ["Insignia", "el icono se muestra completo en el perfil y el menú."],
+          ["Notificaciones", "marcar una como leída afecta solo a la elegida."],
+          ["Insignias", "confirmar el correo ya no altera la insignia de creador."],
+          ["Búsqueda y fechas", "resultados más precisos y fechas de capítulos al día."],
         ],
       },
     ],
@@ -49,36 +45,32 @@ export const RELEASES = [
     date: "2026-12-15",
     dateLabel: "15 de diciembre de 2026",
     dateShort: "15 dic 2026",
-    summary: "Renovamos perfiles y fichas de obra, y refinamos los fondos de portada para que se integren mejor con cada página.",
+    summary: "Nueva apariencia para perfiles y obras, con más opciones para tus avisos.",
     groups: [
       {
         kind: "new",
         title: "Nuevas funciones",
         changes: [
-          ["Obras guardadas", "ahora puedes consultar en la ficha cuántas veces se ha guardado cada obra."],
-          ["Recomendaciones", "encuentra otras obras relacionadas por género desde el detalle."],
-          ["Notificaciones", "cada aviso se puede marcar como leído o eliminar por separado."],
-          ["Kami Studio", "gestiona tus equipos y organiza sus obras y capítulos desde un espacio de trabajo dedicado."],
+          ["Obras guardadas", "consulta cuántas veces se ha guardado cada obra."],
+          ["Recomendaciones", "descubre historias similares desde cada ficha."],
+          ["Notificaciones", "marca como leída o elimina cada aviso por separado."],
+          ["Kami Studio", "espacio dedicado para que los equipos gestionen sus obras."],
         ],
       },
       {
         kind: "improved",
         title: "Mejoras",
         changes: [
-          ["Detalle de obra", "la imagen de fondo se muestra con más claridad, sin desenfoque y con un degradado que se integra con la ficha."],
-          ["Perfil de lector", "el banner se funde con el fondo de la página y mantiene la identidad del lector como centro."],
-          ["Portada", "el hero de inicio también se desvanece hacia el contenido para dar continuidad visual a la página."],
-          ["Edición de perfil", "foto, portada y biografía se editan en un modal sin ocupar la página."],
-          ["Centro de notificaciones", "las categorías y acciones individuales conviven con los controles para marcar o borrar toda la bandeja."],
-          ["Acciones de notificaciones", "marcar como leído conserva el aviso y eliminarlo lo quita de la cuenta; ambas opciones están separadas."],
-          ["Capítulos", "las lecturas y páginas de cada capítulo se distinguen mejor."],
+          ["Portadas y fondos", "se integran mejor con el diseño del inicio, perfil y fichas."],
+          ["Edición rápida", "cambia foto, portada y biografía sin salir de la página."],
+          ["Capítulos", "lecturas y páginas más fáciles de distinguir."],
         ],
       },
       {
         kind: "fixed",
         title: "Correcciones",
         changes: [
-          ["Valoraciones vacías", "las obras sin votos ya no aparecen con una nota de 0.0; se indica que aún no tienen valoraciones."],
+          ["Valoraciones vacías", "las obras sin votos ya no muestran 0.0."],
         ],
       },
     ],
@@ -89,55 +81,55 @@ export const RELEASES = [
     date: "2026-12-14",
     dateLabel: "14 de diciembre de 2026",
     dateShort: "14 dic 2026",
-    summary: "Renovamos la experiencia visual para que sea más sencillo encontrar las secciones y usar LectorKami desde celular o escritorio.",
+    summary: "Encontrar secciones y leer desde celular o escritorio ahora es más cómodo.",
     groups: [
       {
         kind: "new",
         title: "Nuevas funciones",
         changes: [
-          ["Historial de versiones", "consulta las novedades actuales y anteriores en una línea de tiempo."],
+          ["Historial de versiones", "revisa las novedades en una línea de tiempo clara."],
         ],
       },
       {
         kind: "improved",
         title: "Mejoras",
         changes: [
-          ["Menú y cabecera", "renovamos la navegación y dejamos la búsqueda y el ranking a mano en todas las páginas."],
-          ["Vista en celular", "el catálogo, los perfiles y las páginas de lectura se adaptan mejor a pantallas pequeñas."],
+          ["Menú y cabecera", "búsqueda y ranking siempre a mano en todas las páginas."],
+          ["Vista móvil", "catálogo, perfiles y lectura mejor adaptados a celular."],
         ],
       },
     ],
   },
   {
     version: "0.1.1",
-    title: "Mejoras del estudio, lectura y acceso",
+    title: "Mejoras de lectura, acceso y equipos",
     date: "2026-12-09",
     dateLabel: "9 de diciembre de 2026",
     dateShort: "9 dic 2026",
-    summary: "Una actualización menor que amplía las herramientas de administración y pule el flujo de lectura.",
+    summary: "Recuperación de contraseña y mejoras para publicar obras y capítulos.",
     groups: [
       {
         kind: "new",
         title: "Nuevas funciones",
         changes: [
-          ["Recuperación de contraseña", "solicita un enlace por correo para recuperar el acceso a tu cuenta."],
-          ["Kami Studio", "los administradores pueden gestionar equipos, obras, portadas, banners y capítulos desde un mismo espacio."],
+          ["Recuperar contraseña", "recibe un enlace por correo para volver a entrar."],
+          ["Kami Studio", "gestión centralizada de equipos, obras y capítulos."],
         ],
       },
       {
         kind: "improved",
         title: "Mejoras",
         changes: [
-          ["Acceso a la cuenta", "inicia sesión con tu nombre de usuario o correo."],
-          ["Capítulos", "los equipos pueden incorporar obras, subir páginas y publicar capítulos desde Kami Studio."],
+          ["Acceso", "inicia sesión con tu usuario o tu correo."],
+          ["Publicación", "subida más ordenada de obras y capítulos."],
         ],
       },
       {
         kind: "fixed",
         title: "Correcciones",
         changes: [
-          ["Registro", "se evita repetir nombres de usuario o correos, incluso si cambian mayúsculas y minúsculas."],
-          ["Imágenes", "al reemplazar una portada, un banner o una página, se muestra la versión nueva sin acumular copias anteriores."],
+          ["Registro", "evita usuarios o correos duplicados."],
+          ["Imágenes", "al cambiar una portada o página se muestra siempre la nueva."],
         ],
       },
     ],
@@ -148,30 +140,29 @@ export const RELEASES = [
     date: "2026-12-07",
     dateLabel: "7 de diciembre de 2026",
     dateShort: "7 dic 2026",
-    summary: "Catálogo, lectura y herramientas de comunidad reunidos en una plataforma.",
+    summary: "Catálogo, lectura y comunidad reunidos en un solo lugar.",
     groups: [
       {
         kind: "new",
         title: "Nuevas funciones",
         changes: [
-          ["Notificaciones", "separa avisos del sistema y actividad, con acciones para marcar como leídos o borrar."],
-          ["Contraseña", "puedes mostrarla u ocultarla al iniciar sesión o crear una cuenta."],
+          ["Notificaciones", "avisos del sistema y de actividad separados."],
+          ["Contraseña visible", "muestra u oculta tu clave al entrar o registrarte."],
         ],
       },
       {
         kind: "improved",
         title: "Mejoras",
         changes: [
-          ["Perfil", "reúne avatar, nombre, verificación, antigüedad y presentación en el banner."],
-          ["Edición del perfil", "organiza los campos y muestra una vista previa de las imágenes."],
-          ["Navegación", "el estado activo del menú lateral se distingue mejor y el menú móvil muestra su icono."],
+          ["Perfil", "foto, nombre, insignia, antigüedad y biografía en el banner."],
+          ["Navegación", "sección activa más clara y mejor acceso en celular."],
         ],
       },
       {
         kind: "fixed",
         title: "Correcciones",
         changes: [
-          ["Foto de perfil", "vuelve a mostrarse dentro del banner; si no carga, se conserva el avatar alternativo."],
+          ["Foto de perfil", "se muestra correctamente dentro del banner."],
         ],
       },
     ],
@@ -183,5 +174,40 @@ export const CURRENT_RELEASE = RELEASES[0];
 export const NEXT_RELEASE_PREVIEW = {
   version: "0.1.5",
   status: "Fecha por definir",
-  summary: "Estamos preparando la siguiente actualización. Compartiremos sus novedades cuando estén definidas.",
+  summary: "Diseño más limpio en toda la plataforma, lectura cómoda y carga más fluida.",
+  groups: [
+    {
+      kind: "new",
+      title: "Nuevas funciones",
+      changes: [
+        ["Populares de hoy", "descubre en el inicio las 12 obras más leídas del día."],
+        ["Filtros rápidos", "quita cualquier filtro activo del catálogo con un solo toque."],
+      ],
+    },
+    {
+      kind: "improved",
+      title: "Mejoras",
+      changes: [
+        ["Capítulos recientes", "tarjetas uniformes con portada limpia, último capítulo, hora y título."],
+        ["Catálogo", "buscador y filtros más ordenados, resultados al instante y portadas uniformes."],
+        ["Top ranking", "panel más limpio y elegante con hasta 30 obras según el periodo."],
+        ["Hilo de novedades", "diseño sin tarjetas más claro y fácil de recorrer."],
+        ["Lector", "lee sin el menú principal, ajusta el ancho y oculta la barra superior."],
+        ["Lectura continua", "páginas unidas con una carga centrada y más suave."],
+        ["Ajustes de cuenta", "edición más clara con mejor vista previa del perfil."],
+        ["Pie de página", "diseño renovado con los iconos de comunidad y redes."],
+        ["Carga y fluidez", "páginas, portadas, menús y pantallas de carga más suaves y rápidas."],
+      ],
+    },
+    {
+      kind: "fixed",
+      title: "Correcciones",
+      changes: [
+        ["Portadas y tarjetas", "todas mantienen el mismo tamaño sin deformarse."],
+        ["Números de capítulo", "se muestran limpios, sin ceros innecesarios."],
+        ["Filtros del catálogo", "se ignoran valores inválidos al abrir enlaces compartidos."],
+        ["Nombre de usuario", "ya no queda oculto detrás de la foto de perfil."],
+      ],
+    },
+  ],
 };

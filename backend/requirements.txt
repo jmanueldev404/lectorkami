@@ -22,6 +22,8 @@ argon2-cffi-bindings==26.2.0
     #   backend
 asyncpg==0.32.0
     # via backend
+azure-storage-blob==12.31.1
+    # via backend
 boto3==1.44.9
     # via backend
 botocore==1.44.9

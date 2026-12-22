@@ -1,39 +1,104 @@
-/* ==========================================================================
-   ARCHIVO: animations-and-skeletons.css
-   QUÉ HACE: Define los marcadores de carga sutiles (skeleton) con la paleta
-             Obsidiana y Surface Container mientras llegan datos de la API.
-   SECCIONES:
-     1. Tarjeta esqueleto de obra
-     2. Esqueleto de filas para el cajón del ranking
-     3. Animación shimmer sutil
-   ========================================================================== */
+/* Define los marcadores de carga sutiles (skeleton) con la paleta Obsidiana y Surface Container mientras llegan datos de la API. */
 
-/* === SECCIÓN 1: TARJETA ESQUELETO DE OBRA === */
+/* Tarjeta esqueleto de obra */
 .skeleton-card {
-  overflow: hidden;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface-container);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 0;
+  background-color: transparent;
 }
 
 .skeleton-cover {
   position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
+  border-radius: 12px;
   background-color: var(--surface-container-high);
 }
 
-.skeleton-cover::after {
+.skeleton-cover::after,
+.skeleton-avatar::after,
+.skeleton-text-line::after,
+.skeleton-heading-line::after,
+.skeleton-line::after,
+.skeleton-chapter span::after,
+.skeleton-cover-badge::after,
+.skeleton-ranking-thumb::after,
+.skeleton-ranking-pos::after,
+.skeleton-ranking-lines span::after,
+.scan-skeleton-logo::after,
+.notification-skeleton-row > span:first-child::after,
+.notification-skeleton-row i::after,
+.skeleton-chapter-row .skeleton-text-line::after,
+.hero-skeleton-pill::after,
+.hero-skeleton-title::after,
+.hero-skeleton-text::after,
+.recent-skeleton-cover::after,
+.recent-skeleton-pill::after,
+.recent-skeleton-line::after {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: linear-gradient(
     110deg,
     transparent 30%,
-    rgba(238, 240, 254, 0.04) 50%,
+    rgba(238, 240, 254, 0.07) 50%,
     transparent 70%
   );
   content: "";
-  animation: skeleton-shimmer 1.7s ease-in-out infinite;
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+.skeleton-cover::after {
+  z-index: 1;
+}
+
+.skeleton-text-line,
+.skeleton-heading-line,
+.skeleton-avatar,
+.skeleton-line,
+.skeleton-chapter span,
+.skeleton-cover-badge,
+.skeleton-ranking-thumb,
+.skeleton-ranking-pos,
+.skeleton-ranking-lines span,
+.scan-skeleton-logo,
+.notification-skeleton-row > span:first-child,
+.notification-skeleton-row i,
+.hero-skeleton-pill,
+.hero-skeleton-title,
+.hero-skeleton-text,
+.recent-skeleton-pill,
+.recent-skeleton-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-text-line,
+.skeleton-heading-line,
+.skeleton-avatar,
+.skeleton-line,
+.skeleton-chapter span,
+.skeleton-cover-badge,
+.skeleton-ranking-thumb,
+.skeleton-ranking-lines span,
+.scan-skeleton-logo,
+.notification-skeleton-row > span:first-child,
+.notification-skeleton-row i,
+.hero-skeleton-pill,
+.hero-skeleton-title,
+.hero-skeleton-text,
+.recent-skeleton-line,
+.recent-skeleton-chapter {
+  background: var(--surface-container-high);
+}
+
+/* El brillo se mueve dentro de cada forma; las tarjetas y filas permanecen quietas. */
+.skeleton-cover::after {
+  position: absolute;
+  inset: 0;
 }
 
 .skeleton-cover-badge {
@@ -52,16 +117,16 @@
 }
 
 .skeleton-cover-badge-rating {
-  right: 0.5rem;
-  bottom: 0.5rem;
-  width: 32px;
+  top: 0.55rem;
+  right: 0.55rem;
+  width: 34px;
 }
 
 .skeleton-info {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.9rem;
+  gap: 0.35rem;
+  padding-inline: 0.1rem;
 }
 
 .skeleton-line {
@@ -90,7 +155,7 @@
   background-color: var(--turquoise-container);
 }
 
-/* === SECCIÓN 2: ESQUELETO DEL RANKING === */
+/* Esqueleto del ranking */
 .skeleton-ranking-list {
   display: flex;
   flex-direction: column;
@@ -143,9 +208,6 @@
   width: 100%;
   height: 0.85rem;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--surface-container-high), var(--outline-variant), var(--surface-container-high));
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
 .skeleton-text-line:first-child { width: 88%; }
@@ -156,9 +218,6 @@
   width: min(18rem, 70%);
   height: 2rem;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--surface-container-high), var(--outline-variant), var(--surface-container-high));
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
 .scan-skeleton-card {
@@ -172,6 +231,8 @@
 }
 
 .scan-skeleton-logo {
+  position: relative;
+  overflow: hidden;
   width: 52px;
   height: 52px;
   flex: 0 0 52px;
@@ -205,6 +266,8 @@
 }
 
 .notification-skeleton-row > span:first-child {
+  position: relative;
+  overflow: hidden;
   width: 2rem;
   height: 2rem;
   flex: 0 0 2rem;
@@ -213,7 +276,7 @@
 }
 
 .notification-skeleton-row > span:last-child { display: grid; flex: 1; gap: 0.45rem; }
-.notification-skeleton-row i { display: block; width: 86%; height: 0.65rem; border-radius: var(--radius-sm); background: var(--surface-container-high); }
+.notification-skeleton-row i { position: relative; display: block; width: 86%; height: 0.65rem; overflow: hidden; border-radius: var(--radius-sm); background: var(--surface-container-high); }
 .notification-skeleton-row i:last-child { width: 54%; }
 
 .skeleton-chapter-row {
@@ -229,7 +292,7 @@
 .skeleton-chapter-row .skeleton-text-line { width: 36%; }
 .skeleton-chapter-row .skeleton-text-line.is-short { width: 16%; }
 
-/* === SECCIÓN 3: ANIMACIÓN SHIMMER === */
+/* Animación shimmer */
 @keyframes skeleton-shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
@@ -237,6 +300,21 @@
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton-cover::after,
-  .skeleton-text-line,
-  .skeleton-heading-line { animation-duration: 3s; }
+  .skeleton-avatar::after,
+  .skeleton-text-line::after,
+  .skeleton-heading-line::after,
+  .skeleton-line::after,
+  .skeleton-chapter span::after,
+  .skeleton-cover-badge::after,
+  .skeleton-ranking-thumb::after,
+  .skeleton-ranking-lines span::after,
+  .scan-skeleton-logo::after,
+  .notification-skeleton-row > span:first-child::after,
+  .notification-skeleton-row i::after,
+  .hero-skeleton-pill::after,
+  .hero-skeleton-title::after,
+  .hero-skeleton-text::after,
+  .recent-skeleton-cover::after,
+  .recent-skeleton-line::after,
+  .recent-skeleton-chapter::after { animation-duration: 3s; }
 }

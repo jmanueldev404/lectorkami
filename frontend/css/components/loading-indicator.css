@@ -1,31 +1,42 @@
-/* Barra de carga indeterminada usada por el componente kami-loading-bar. */
+/* Ecualizador horizontal de carga compartido por el componente kami-loading-bar. */
 kami-loading-bar {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 3px;
+  display: flex;
+  width: min(7.5rem, 100%);
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   overflow: hidden;
-  border-radius: 999px;
-  background: var(--surface-container-high);
+  margin-inline: auto;
+  background: transparent;
 }
 
-kami-loading-bar::after {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 38%;
-  border-radius: inherit;
+.loading-bar-segment {
+  display: block;
+  width: var(--loading-bar-width, 5px);
+  height: var(--loading-bar-height, 0.55rem);
+  flex: 0 0 var(--loading-bar-width, 5px);
+  border-radius: 999px;
   background: var(--turquoise);
-  content: "";
-  animation: loading-bar-slide 1.2s ease-in-out infinite;
+  opacity: 0.82;
+  transform: scaleY(0.45);
+  transform-origin: center;
+  animation: loading-equalizer 760ms ease-in-out infinite alternate;
 }
+
+.loading-bar-segment:nth-child(even) { --loading-bar-width: 3px; }
+.loading-bar-segment:nth-child(4n + 1) { --loading-bar-height: 0.7rem; animation-delay: -540ms; }
+.loading-bar-segment:nth-child(4n + 2) { --loading-bar-height: 1.2rem; animation-delay: -360ms; }
+.loading-bar-segment:nth-child(4n + 3) { --loading-bar-height: 0.9rem; animation-delay: -180ms; }
+.loading-bar-segment:nth-child(4n) { --loading-bar-height: 1.55rem; animation-delay: 0ms; }
 
 .loading-bar--spaced { margin-block: 0.75rem 1rem; }
 
-@keyframes loading-bar-slide {
-  0% { transform: translateX(-110%); }
-  100% { transform: translateX(280%); }
+@keyframes loading-equalizer {
+  from { opacity: 0.48; transform: scaleY(0.3); }
+  to { opacity: 1; transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  kami-loading-bar::after { animation-duration: 3s; }
+  .loading-bar-segment { animation: none; opacity: 0.8; transform: scaleY(0.72); }
 }

@@ -1,13 +1,6 @@
-// ============================================================================
-// ARCHIVO: colombia-clock.js
-// QUÉ HACE: Mantiene actualizado en tiempo real el reloj del pie de la barra
-//           lateral en la zona horaria America/Bogota.
-// SECCIONES:
-//   1. Formateador de hora para Colombia
-//   2. Actualización periódica optimizada por visibilidad de pestaña
-// ============================================================================
+// Mantiene actualizado en tiempo real el reloj del pie de la barra lateral en la zona horaria America/Bogota.
 
-// === SECCIÓN 1: FORMATEADOR DE HORA ===
+// Formateador de hora
 const TIME_ZONE = "America/Bogota";
 const colombiaTimeFormatter = new Intl.DateTimeFormat("en-US", {
   timeZone: TIME_ZONE,
@@ -17,7 +10,7 @@ const colombiaTimeFormatter = new Intl.DateTimeFormat("en-US", {
   hour12: true,
 });
 
-// === SECCIÓN 2: ACTUALIZACIÓN PERIÓDICA ===
+// Actualización periódica
 export function initColombiaClock() {
   const clock = document.getElementById("colombiaClock");
   const hour = clock?.querySelector('[data-clock-part="hour"]');

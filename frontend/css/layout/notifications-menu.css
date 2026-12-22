@@ -1,6 +1,6 @@
 /* Estilos del componente notifications menu. */
 
-/* === SECCIÓN 1: BOTÓN DE NOTIFICACIONES E INSIGNIA === */
+/* Botón de notificaciones e insignia */
 .notification-menu,
 .account-menu {
   position: relative;
@@ -25,7 +25,7 @@
   line-height: 1;
 }
 
-/* === SECCIÓN 2: PANEL DE NOTIFICACIONES === */
+/* Panel de notificaciones */
 .notification-panel {
   position: absolute;
   top: calc(100% + 0.55rem);
@@ -124,7 +124,7 @@
   cursor: default;
 }
 
-/* === SECCIÓN 3: PESTAÑAS === */
+/* Pestañas */
 .notification-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -189,7 +189,7 @@
   font-weight: 600;
 }
 
-/* === SECCIÓN 4: LISTA DE NOTIFICACIONES === */
+/* Lista de notificaciones */
 .notification-list {
   display: grid;
   min-height: 0;
@@ -376,7 +376,7 @@
   background-color: var(--turquoise);
 }
 
-/* === SECCIÓN 5: ESTADO VACÍO === */
+/* Estado vacío */
 .notification-empty-state {
   display: flex;
   min-height: 140px;
@@ -399,4 +399,48 @@
 
 .notification-empty-state.is-error {
   color: var(--ruby);
+}
+
+/* Ajuste responsivo */
+@media (max-width: 640px) {
+  .notification-panel {
+    position: fixed;
+    top: calc(var(--header-height) + 0.5rem);
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height) - 1rem);
+  }
+
+  .notification-panel-header {
+    padding-inline: 0.8rem;
+  }
+
+  .notification-panel-actions {
+    gap: 0.1rem;
+  }
+
+  .notification-panel-actions button {
+    font-size: 10px;
+  }
+
+  .notification-item {
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+  }
+
+  .notification-item-main {
+    gap: 0.5rem;
+  }
+
+  .notification-item-actions {
+    gap: 0.2rem;
+  }
+
+  .notification-mark-read,
+  .notification-delete-one {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
 }

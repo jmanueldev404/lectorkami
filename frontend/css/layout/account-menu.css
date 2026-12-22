@@ -36,7 +36,7 @@
 
 .account-menu-button:hover .account-avatar,
 .account-menu-button[aria-expanded="true"] .account-avatar {
-  outline-color: #2dd4bf;
+  outline-color: var(--on-turquoise-container);
 }
 
 .pm-avatar {
@@ -67,11 +67,11 @@
   overflow: auto;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
-  background-color: #0f131c;
+  background-color: var(--surface-container);
   box-shadow:
     0 24px 48px rgba(0, 0, 0, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.055);
-  color: #f4f4f5;
+  color: var(--on-surface);
 }
 
 .pm-body {
@@ -112,7 +112,7 @@
 
 .pm-username {
   overflow: hidden;
-  color: #f8fafc;
+  color: var(--on-surface);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -174,8 +174,8 @@
   padding: 9px 11px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  background: #232b3a;
-  color: rgba(226, 232, 240, 0.9);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
   text-align: left;
   cursor: pointer;
   transition: background-color var(--transition-state), border-color var(--transition-state);
@@ -185,7 +185,7 @@
 .pm-id-box:focus-visible {
   border-color: rgba(20, 184, 166, 0.38);
   outline: none;
-  background: #2b3445;
+  background: var(--surface-variant);
 }
 
 .pm-id-box code {
@@ -224,13 +224,13 @@
 }
 
 .pm-id-box.is-copied .pm-copy-icon {
-  color: #2dd4bf;
+  color: var(--on-turquoise-container);
 }
 
 .pm-copy-status {
   min-height: 1rem;
   margin: -0.4rem 0 0;
-  color: #2dd4bf;
+  color: var(--on-turquoise-container);
   font-size: 0.68rem;
 }
 
@@ -287,17 +287,17 @@
 .pm-action:focus-visible {
   outline: none;
   background: rgba(255, 255, 255, 0.055);
-  color: #f8fafc;
+  color: var(--on-surface);
 }
 
 .pm-logout {
-  color: #fb7185;
+  color: var(--ruby);
 }
 
 .pm-logout:hover,
 .pm-logout:focus-visible {
   background: rgba(244, 63, 94, 0.1);
-  color: #fda4af;
+  color: var(--on-ruby-container);
 }
 
 .pm-status {

@@ -69,6 +69,18 @@ def _extract_refresh_token(request: Request, data: RefreshTokenRequest | LogoutR
     )
 
 
+def _validate_cookie_origin(request: Request) -> None:
+    """Protege endpoints basados en cookie verificando el header Origin cuando está presente."""
+    origin = request.headers.get("origin")
+    if not origin:
+        return
+    allowed = settings.cors_origins_list
+    if "*" in allowed:
+        return
+    if origin not in allowed:
+        raise UnauthorizedException("Origen no autorizado")
+
+
 # Registra una nueva cuenta de usuario y devuelve sesión inicial (201 Created).
 @router.post("/register", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
 async def register(
@@ -107,6 +119,8 @@ async def refresh(
     db: Annotated[AsyncSession, Depends(get_db)],
     data: RefreshTokenRequest | None = None,
 ):
+    if request.cookies.get(settings.REFRESH_TOKEN_COOKIE_NAME):
+        _validate_cookie_origin(request)
     raw_refresh = _extract_refresh_token(request, data)
     if not raw_refresh:
         raise UnauthorizedException("Refresh token inválido o revocado")
@@ -127,6 +141,8 @@ async def logout(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)] = None,
     data: LogoutRequest | None = None,
 ):
+    if request.cookies.get(settings.REFRESH_TOKEN_COOKIE_NAME):
+        _validate_cookie_origin(request)
     if credentials is not None and credentials.scheme.lower() == "bearer":
         try:
             payload = decode_access_token(credentials.credentials)

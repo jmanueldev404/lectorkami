@@ -8,7 +8,6 @@ NotificationType = Literal["new_chapter", "comment_reply", "mention", "system", 
 NotificationCategory = Literal["system", "activity"]
 
 
-# Define el esquema o componente NotificationRead del módulo de notificaciones.
 class NotificationRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -24,11 +23,9 @@ class NotificationRead(BaseModel):
     read_at: datetime | None = None
 
 
-# Define el esquema o componente UnreadCountResponse del módulo de notificaciones.
 class UnreadCountResponse(BaseModel):
     unread_count: int
 
 
-# Define el esquema o componente DeleteNotificationsResponse del módulo de notificaciones.
 class DeleteNotificationsResponse(BaseModel):
     deleted_count: int

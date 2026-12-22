@@ -1,17 +1,6 @@
-/* ==========================================================================
-   ARCHIVO: app-shell-and-header.css
-   QUÉ HACE: Controla el marco principal de LectorKami: barra lateral fija tipo
-             overlay en escritorio (80px -> 224px sin mover el contenido),
-             cabecera fija con logotipo torii, buscador global y cajón móvil.
-   SECCIONES:
-     1. Contenedor principal y desplazamiento fijo del contenido
-     2. Barra lateral fija superpuesta (.app-sidebar)
-     3. Ranura superior, enlaces, etiquetas y reloj del santuario
-     4. Cabecera fija, logotipo Kami y buscador global
-     5. Adaptación responsiva en pantallas pequeñas (<= 768px)
-   ========================================================================== */
+/* Controla el marco principal de LectorKami: barra lateral fija tipo overlay en escritorio (80px -> 224px sin mover el contenido), cabecera fija con logotipo torii, buscador global y cajón móvil. */
 
-/* === SECCIÓN 1: CONTENEDOR PRINCIPAL === */
+/* Contenedor principal */
 .app-shell {
   min-height: 100dvh;
   width: 100%;
@@ -52,7 +41,7 @@
   margin: 0 auto;
 }
 
-/* === SECCIÓN 2: BARRA LATERAL FIJA SUPERPUESTA === */
+/* Barra lateral fija superpuesta */
 .app-sidebar {
   position: fixed;
   top: 0;
@@ -87,7 +76,7 @@
   flex: 1;
 }
 
-/* === SECCIÓN 3: RANURA SUPERIOR, ENLACES Y RELOJ === */
+/* Ranura superior, enlaces y reloj */
 .sidebar-brand {
   display: flex;
   height: var(--header-height);
@@ -102,11 +91,55 @@
   justify-content: center;
 }
 
-.sidebar-menu-heading {
+.sidebar-brand-link {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.sidebar-brand-link:hover {
+  opacity: 0.9;
+}
+
+.sidebar-brand-logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+.sidebar-brand-wordmark {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.sidebar-brand-title {
   color: var(--on-surface);
   font-family: var(--font-headline);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1;
+}
+
+.sidebar-brand-subtitle {
+  margin-top: 3px;
+  color: var(--turquoise);
+  font-family: var(--font-label);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1;
+}
+
+:root.sidebar-collapsed .sidebar-brand-link,
+.app-shell.sidebar-collapsed .sidebar-brand-link {
+  display: none;
 }
 
 .sidebar-toggle-btn {
@@ -262,7 +295,7 @@
   font-size: 10px;
 }
 
-/* === SECCIÓN 4: CABECERA FIJA, MARCA KAMI Y BUSCADOR === */
+/* Cabecera fija, marca kami y buscador */
 .app-header {
   position: sticky;
   top: 0;
@@ -306,13 +339,6 @@
   opacity: 0.92;
 }
 
-.brand-torii-logo {
-  display: block;
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
-}
-
 .brand-wordmark {
   display: flex;
   flex-direction: column;
@@ -327,11 +353,15 @@
   line-height: 1;
 }
 
+.brand-title-accent {
+  color: var(--turquoise);
+}
+
 .brand-subtitle {
   margin-top: 3px;
   color: var(--turquoise);
   font-family: var(--font-label);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.8px;
   line-height: 1;
@@ -479,12 +509,8 @@
   background-color: rgba(10, 14, 23, 0.72);
 }
 
-/* === SECCIÓN 5: ADAPTACIÓN RESPONSIVA (TABLET Y MÓVIL) === */
+/* Adaptación responsiva (tablet y móvil) */
 @media (max-width: 960px) {
-  .brand-subtitle {
-    display: none;
-  }
-
   .header-auth-buttons .btn-outline-accent,
   .header-auth-buttons .btn-solid-accent {
     height: 38px;
@@ -518,6 +544,11 @@
   .app-shell.sidebar-collapsed .sidebar-brand,
   :root.sidebar-collapsed .sidebar-brand {
     justify-content: space-between;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-brand-link,
+  :root.sidebar-collapsed .sidebar-brand-link {
+    display: inline-flex;
   }
 
   .app-shell.sidebar-collapsed .sidebar-link,
@@ -573,10 +604,6 @@
 }
 
 @media (max-width: 400px) {
-  .brand-wordmark {
-    display: none;
-  }
-
   .header-right {
     gap: 0.4rem;
   }

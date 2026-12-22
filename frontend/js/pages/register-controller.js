@@ -1,11 +1,4 @@
-// ============================================================================
-// ARCHIVO: register-controller.js
-// QUÉ HACE: Valida y envía el formulario de creación de cuenta (register.html)
-//           y guarda la sesión inicial cuando el registro tiene éxito.
-// SECCIONES:
-//   1. Inicialización del marco y alternadores de contraseña
-//   2. Validación de coincidencia de contraseñas y envío del formulario
-// ============================================================================
+// Valida y envía el registro de cuenta (register.html).
 
 import { registerUser } from "../api/auth-api.js";
 import { initPageShell } from "../components/app-shell.js";
@@ -16,7 +9,7 @@ import {
 } from "../storage/session-store.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN ===
+// Inicialización
 initPageShell();
 initPasswordToggles();
 
@@ -24,7 +17,7 @@ const form = document.getElementById("registerForm");
 const message = document.getElementById("registerMessage");
 const submitButton = document.getElementById("registerSubmit");
 
-// === SECCIÓN 2: VALIDACIÓN Y REGISTRO ===
+// Validación y registro
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   message.textContent = "";

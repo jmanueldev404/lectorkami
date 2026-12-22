@@ -5,7 +5,6 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-# Define el esquema o componente ChapterPageRead del módulo de capítulos.
 class ChapterPageRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -17,7 +16,6 @@ class ChapterPageRead(BaseModel):
     height: int | None = None
 
 
-# Define el esquema o componente ChapterSummaryRead del módulo de capítulos.
 class ChapterSummaryRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -34,14 +32,12 @@ class ChapterSummaryRead(BaseModel):
     published_at: datetime | None = None
 
 
-# Define el esquema o componente ChapterDetailRead del módulo de capítulos.
 class ChapterDetailRead(ChapterSummaryRead):
     pages: list[ChapterPageRead] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
 
 
-# Define el esquema o componente ChapterCreateRequest del módulo de capítulos.
 class ChapterCreateRequest(BaseModel):
     work_id: int = Field(..., gt=0)
     scan_group_id: int | None = Field(default=None, gt=0)
@@ -56,7 +52,6 @@ class ChapterCreateRequest(BaseModel):
         return value.strip() if value is not None else None
 
 
-# Define el esquema o componente ChapterUpdateRequest del módulo de capítulos.
 class ChapterUpdateRequest(BaseModel):
     scan_group_id: int | None = Field(default=None, gt=0)
     chapter_number: Decimal | None = Field(default=None, gt=0, max_digits=8, decimal_places=2)

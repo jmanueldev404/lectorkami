@@ -24,7 +24,7 @@ from app.modules.chapters.schemas import (
 )
 from app.shared.pagination import PaginatedResponse
 from app.shared.serializers import build_storage_url
-from app.shared.storage_assets import delete_storage_object, upload_storage_object
+from app.shared.storage_assets import safe_delete_storage_objects, upload_storage_object
 from app.utils.files import (
     build_chapter_page_key,
     extract_image_dimensions,
@@ -234,7 +234,6 @@ async def get_chapter_for_management(
     return _to_detail(chapter)
 
 
-# Crea un registro nuevo.
 async def create_chapter(
     db: AsyncSession,
     data: ChapterCreateRequest,
@@ -374,7 +373,6 @@ async def update_chapter_with_state(
     return _to_detail(refreshed), newly_published
 
 
-# Actualiza un registro existente.
 async def update_chapter(
     db: AsyncSession,
     chapter_id: int,
@@ -385,7 +383,6 @@ async def update_chapter(
     return detail
 
 
-# Elimina el registro indicado.
 async def delete_chapter(db: AsyncSession, chapter_id: int, current_user: User) -> None:
     chapter = await _load_chapter_with_pages(db, chapter_id)
     if chapter is None:
@@ -407,14 +404,9 @@ async def delete_chapter(db: AsyncSession, chapter_id: int, current_user: User) 
     await invalidate_content_cache()
 
     # La limpieza del almacenamiento es secundaria; si falla la eliminación del archivo, no se restaura el capítulo.
-    for key in page_keys:
-        try:
-            await anyio.to_thread.run_sync(delete_storage_object, key)
-        except Exception:
-            pass
+    await safe_delete_storage_objects(page_keys, context="borrado de capítulo")
 
 
-# Carga el recurso indicado.
 async def upload_chapter_pages(
     db: AsyncSession,
     chapter_id: int,
@@ -487,18 +479,10 @@ async def upload_chapter_pages(
         await db.commit()
     except Exception:
         await db.rollback()
-        for key in uploaded_keys:
-            try:
-                await anyio.to_thread.run_sync(delete_storage_object, key)
-            except Exception:
-                logger.exception("No se pudo limpiar la página %s tras fallo de subida", key)
+        await safe_delete_storage_objects(uploaded_keys, context="rollback de subida de páginas")
         raise
 
-    for old_key in old_keys_to_delete:
-        try:
-            await anyio.to_thread.run_sync(delete_storage_object, old_key)
-        except Exception:
-            logger.exception("No se pudo limpiar el objeto anterior %s", old_key)
+    await safe_delete_storage_objects(old_keys_to_delete, context="reemplazo de páginas")
 
     refreshed = await _load_chapter_with_pages(db, chapter.id)
     assert refreshed is not None

@@ -1,11 +1,6 @@
-// ============================================================================
-// ARCHIVO: config.js
-// QUÉ HACE: Centraliza la URL de API y preferencias del navegador.
-// SECCIONES:
-//   1. Configuración principal exportada (APP_CONFIG)
-// ============================================================================
+// Centraliza la URL de API y preferencias del navegador.
 
-// === SECCIÓN 1: CONFIGURACIÓN PRINCIPAL ===
+// Configuración principal
 export const APP_CONFIG = Object.freeze({
   apiBaseUrl: "http://192.168.1.38:8000/api/v1",
   userStorageKey: "lectorkami_session_user",
@@ -17,4 +12,5 @@ export const APP_CONFIG = Object.freeze({
   }),
   sidebarStorageKey: "lectorkami_sidebar_collapsed",
   readerModeStorageKey: "lectorkami_reader_mode",
+  readerTopbarStorageKey: "lectorkami_reader_topbar",
 });

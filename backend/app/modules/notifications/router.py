@@ -78,7 +78,6 @@ async def delete_my_notification(
     return await delete_notification(db, current_user.id, notification_id)
 
 
-# Elimina el registro indicado.
 @router.delete("", response_model=DeleteNotificationsResponse)
 async def delete_my_notifications(
     current_user: Annotated[User, Depends(get_current_user)],

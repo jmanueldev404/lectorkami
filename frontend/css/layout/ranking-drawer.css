@@ -1,10 +1,10 @@
-/* Panel de ranking: superficie opaca, jerarquía clara y filas ligeras. */
+/* Panel lateral de obras populares con diseño editorial limpio sin tarjetas. */
 .ranking-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 45;
-  background: rgba(5, 8, 14, 0.68);
-  backdrop-filter: blur(3px);
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(4px);
 }
 
 .ranking-drawer {
@@ -12,15 +12,13 @@
   inset: 0 0 0 auto;
   z-index: 50;
   display: flex;
-  width: min(28rem, 100vw);
+  width: min(26rem, 100vw);
   flex-direction: column;
   overflow: hidden;
-  border-left: 1px solid rgba(45, 212, 191, 0.18);
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(20, 184, 166, 0.13), transparent 48%),
-    linear-gradient(155deg, #14212b 0%, #121b27 45%, #131925 100%);
-  color: #f4f4f5;
-  box-shadow: -18px 0 44px rgba(0, 0, 0, 0.34);
+  border-left: 1px solid var(--outline-variant);
+  background: var(--obsidian);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-lg);
 }
 
 .ranking-drawer-header {
@@ -31,78 +29,76 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0 1.25rem;
-  border-bottom: 1px solid rgba(148, 190, 194, 0.12);
+  background: var(--obsidian);
 }
 
 .ranking-drawer-title-group {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.7rem;
 }
 
 .ranking-drawer-trophy {
-  width: 19px;
-  height: 19px;
-  color: #d7b76b;
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
 }
 
 .ranking-drawer-title-group h2 {
   margin: 0;
-  color: #f4f4f5;
-  font-size: 1rem;
-  font-weight: 650;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 1.05rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .ranking-drawer-title-group p {
-  margin: 2px 0 0;
-  color: #a1acbb;
-  font-size: 0.75rem;
+  margin: 0.15rem 0 0;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
 }
 
 .ranking-drawer-close-icon {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .ranking-drawer-tabs {
   display: grid;
   flex-shrink: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0 1rem;
-  border-bottom: 1px solid rgba(148, 190, 194, 0.12);
-  background: rgba(8, 18, 27, 0.24);
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--outline-variant);
+  background: var(--obsidian);
 }
 
 .ranking-drawer-tab {
   position: relative;
-  min-height: 46px;
-  padding: 0.5rem 0.35rem;
+  min-height: 38px;
+  padding: 0.45rem 0.5rem 0.6rem;
   border: 0;
+  border-bottom: 2px solid transparent;
   background: transparent;
-  color: #a1acbb;
-  font: inherit;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
   font-size: 0.78rem;
-  font-weight: 550;
+  font-weight: 600;
   cursor: pointer;
-  transition: color var(--transition-state);
+  transition: color var(--transition-state), border-color var(--transition-state);
 }
 
-.ranking-drawer-tab:hover,
+.ranking-drawer-tab:hover {
+  color: var(--on-surface);
+}
+
 .ranking-drawer-tab.is-active {
-  color: #e9f5f3;
-}
-
-.ranking-drawer-tab.is-active::after {
-  position: absolute;
-  right: 18%;
-  bottom: -1px;
-  left: 18%;
-  height: 2px;
-  border-radius: 2px 2px 0 0;
-  background: #22b8a8;
-  content: "";
+  border-bottom-color: var(--turquoise);
+  color: var(--on-surface);
 }
 
 .ranking-drawer-list {
@@ -111,161 +107,234 @@
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.25rem 1.25rem 1rem;
-  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  padding: 0.35rem 1.25rem 0.75rem;
+  scrollbar-color: color-mix(in srgb, var(--outline) 70%, transparent) transparent;
   scrollbar-width: thin;
 }
 
-.ranking-drawer-list > .skeleton-ranking-list {
-  gap: 0;
-}
-
-.ranking-drawer-list .skeleton-ranking-row {
-  min-height: 64px;
-  padding: 0.7rem 0.1rem;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
-  border-radius: 0;
-  background: transparent;
-}
-
-.ranking-drawer-list .skeleton-ranking-thumb {
-  width: 2rem;
-  height: 0.65rem;
-  flex: 0 0 2rem;
-  border-radius: 3px;
-}
-
-.ranking-drawer-list .skeleton-ranking-lines span {
-  height: 0.65rem;
-}
-
 .ranking-drawer-row {
-  display: flex;
-  min-height: 64px;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 1.85rem 3.1rem minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0.1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+  gap: 0.85rem;
+  padding: 0.78rem 0.35rem;
+  border-bottom: 1px solid var(--outline-variant);
   color: inherit;
   text-decoration: none;
-  transition: background-color var(--transition-state);
+  transition: background-color var(--transition-state), padding-inline var(--transition-state);
+}
+
+.ranking-drawer-row:last-child {
+  border-bottom: 0;
 }
 
 .ranking-drawer-row:hover {
-  background: rgba(45, 212, 191, 0.045);
+  border-radius: 10px;
+  border-bottom-color: transparent;
+  background: rgba(22, 31, 48, 0.55);
+  padding-inline: 0.55rem;
 }
 
 .ranking-drawer-row:focus-visible {
-  position: relative;
-  z-index: 1;
-  border-radius: 5px;
-  outline: 2px solid #22b8a8;
+  border-radius: 10px;
+  outline: 2px solid var(--turquoise);
   outline-offset: -2px;
 }
 
-.ranking-drawer-left {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.8rem;
-}
-
 .ranking-drawer-pos {
-  width: 2rem;
-  flex: 0 0 2rem;
-  color: #9aa9b7;
+  color: var(--on-surface-variant);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.92rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: center;
+  opacity: 0.72;
 }
 
 .ranking-drawer-pos.is-first {
-  color: #d7b76b;
+  color: var(--gold);
+  font-size: 1.05rem;
+  opacity: 1;
 }
 
 .ranking-drawer-pos.is-second {
-  color: #b9c2d0;
+  color: var(--text-soft);
+  font-size: 1rem;
+  opacity: 0.95;
 }
 
 .ranking-drawer-pos.is-third {
-  color: #c98d68;
+  color: var(--turquoise);
+  font-size: 0.98rem;
+  opacity: 1;
+}
+
+.ranking-drawer-cover {
+  display: block;
+  width: 3.1rem;
+  height: 4.15rem;
+  border-radius: 7px;
+  background: var(--surface-container-high);
+  object-fit: cover;
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ranking-drawer-row:hover .ranking-drawer-cover {
+  transform: scale(1.04);
+}
+
+.ranking-drawer-cover--empty {
+  display: grid;
+  place-items: center;
+  color: var(--on-surface-variant);
+}
+
+.ranking-drawer-cover--empty .icon {
+  width: 18px;
+  height: 18px;
 }
 
 .ranking-drawer-info {
+  display: grid;
   min-width: 0;
+  align-content: center;
+  gap: 0.4rem;
 }
 
-.ranking-drawer-info strong {
-  display: block;
+.ranking-drawer-info > strong {
+  display: -webkit-box;
   overflow: hidden;
-  color: #edf0f5;
-  font-size: 0.83rem;
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1.3;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color var(--transition-state);
 }
 
-.ranking-drawer-info span {
-  color: #a1acbb;
-  font-size: 0.72rem;
+.ranking-drawer-row:hover .ranking-drawer-info > strong {
+  color: var(--on-turquoise-container);
 }
 
 .ranking-drawer-metrics {
   display: flex;
-  flex: 0 0 auto;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.8rem;
+  color: var(--on-surface-variant);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-variant-numeric: tabular-nums;
 }
 
-.ranking-drawer-rating,
-.ranking-drawer-views {
+.ranking-drawer-metrics span,
+.ranking-drawer-footer span {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
-.ranking-drawer-rating {
-  color: #e2c47b;
+.ranking-drawer-metrics .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
 }
 
-.ranking-drawer-rating .icon,
-.ranking-drawer-views .icon {
-  width: 12px;
-  height: 12px;
+.ranking-drawer-bookmarks .icon {
+  color: var(--turquoise);
 }
 
-.ranking-drawer-views {
-  color: #a1acbb;
+.ranking-drawer-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  min-height: 40px;
+  padding: 0.45rem 1.25rem;
+  border-top: 1px solid var(--outline-variant);
+  background: var(--obsidian);
+  color: var(--on-surface-variant);
+  font-size: 0.68rem;
 }
 
-.ranking-drawer-views .icon {
-  opacity: 0.75;
+.ranking-drawer-footer .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+}
+
+.ranking-drawer-footer span + span .icon {
+  color: var(--turquoise);
+}
+
+.ranking-drawer-list > .skeleton-ranking-list {
+  display: grid;
+  gap: 0;
+}
+
+.ranking-drawer-list .skeleton-ranking-row {
+  display: grid;
+  grid-template-columns: 1.85rem 3.1rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.78rem 0.35rem;
+  border: 0;
+  border-bottom: 1px solid var(--outline-variant);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ranking-drawer-list .skeleton-ranking-pos {
+  width: 1.35rem;
+  height: 1rem;
+  justify-self: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-high);
+}
+
+.ranking-drawer-list .skeleton-ranking-row:last-child {
+  border-bottom: 0;
+}
+
+.ranking-drawer-list .skeleton-ranking-thumb {
+  width: 3.1rem;
+  height: 4.15rem;
+  border-radius: 7px;
+}
+
+.ranking-drawer-list .skeleton-ranking-lines {
+  gap: 0.5rem;
+}
+
+.ranking-drawer-list .skeleton-ranking-lines span {
+  height: 0.68rem;
 }
 
 @media (max-width: 380px) {
-  .ranking-drawer-header {
-    padding-inline: 1rem;
-  }
-
+  .ranking-drawer-header,
+  .ranking-drawer-tabs,
   .ranking-drawer-list {
-    padding-inline: 1rem;
+    padding-inline: 0.9rem;
   }
 
-  .ranking-drawer-row {
-    gap: 0.4rem;
+  .ranking-drawer-row,
+  .ranking-drawer-list .skeleton-ranking-row {
+    grid-template-columns: 1.65rem 2.75rem minmax(0, 1fr);
+    gap: 0.65rem;
   }
 
-  .ranking-drawer-left {
-    gap: 0.55rem;
+  .ranking-drawer-cover,
+  .ranking-drawer-list .skeleton-ranking-thumb {
+    width: 2.75rem;
+    height: 3.7rem;
   }
 
   .ranking-drawer-metrics {
-    gap: 0.45rem;
+    gap: 0.55rem;
   }
 }

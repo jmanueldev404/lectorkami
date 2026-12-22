@@ -23,7 +23,6 @@ async def edit_my_profile(
     return await update_my_profile(db, current_user, data)
 
 
-# Carga el recurso indicado.
 @router.post("/me/asset", response_model=PublicUserProfileRead)
 async def upload_my_asset(
     current_user: Annotated[User, Depends(get_current_user)],

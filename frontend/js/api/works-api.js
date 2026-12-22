@@ -1,15 +1,8 @@
-// ============================================================================
-// ARCHIVO: works-api.js
-// QUÉ HACE: Realiza las consultas al catálogo de historias: búsqueda paginada
-//           con filtros, lista de géneros y ficha individual por slug.
-// SECCIONES:
-//   1. Búsqueda y filtrado del catálogo
-//   2. Géneros y detalle de una obra
-// ============================================================================
+// Realiza las consultas al catálogo de historias: búsqueda paginada con filtros, lista de géneros y ficha individual por slug.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: BÚSQUEDA Y FILTRADO DEL CATÁLOGO ===
+// Búsqueda y filtrado del catálogo
 export function fetchWorks({
   page = 1,
   pageSize = 16,
@@ -18,6 +11,7 @@ export function fetchWorks({
   status = "",
   genre = "",
   sort = "latest",
+  signal,
 } = {}) {
   const params = new URLSearchParams({
     page: String(page),
@@ -30,10 +24,10 @@ export function fetchWorks({
   if (status) params.set("status", status);
   if (genre) params.set("genre", genre);
 
-  return apiRequest(`/works?${params.toString()}`);
+  return apiRequest(`/works?${params.toString()}`, { signal });
 }
 
-// === SECCIÓN 2: GÉNEROS Y DETALLE DE OBRA ===
+// Géneros y detalle de obra
 export function fetchGenres() {
   return apiRequest("/works/genres");
 }

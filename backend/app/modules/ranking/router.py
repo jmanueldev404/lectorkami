@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.modules.ranking.schemas import DailyStatRead, RankingEntryRead, RankingMetric, RankingPeriod
 from app.modules.ranking.service import get_work_daily_stats, get_work_ranking
-from app.shared.pagination import PaginatedResponse, PaginationParams
+from app.shared.pagination import PaginatedResponse
 
 router = APIRouter()
 
@@ -15,7 +15,8 @@ router = APIRouter()
 @router.get("/works", response_model=PaginatedResponse[RankingEntryRead])
 async def works_ranking(
     db: Annotated[AsyncSession, Depends(get_db)],
-    pagination: Annotated[PaginationParams, Depends()],
+    page: int = Query(default=1, ge=1, description="Número de página"),
+    page_size: int = Query(default=30, ge=1, le=30, description="Máximo 30 obras por página"),
     metric: RankingMetric = Query(default="views"),
     period: RankingPeriod = Query(default="all"),
     include_nsfw: bool = Query(default=False),
@@ -24,8 +25,8 @@ async def works_ranking(
         db,
         metric=metric,
         period=period,
-        page=pagination.page,
-        page_size=pagination.page_size,
+        page=page,
+        page_size=page_size,
         include_nsfw=include_nsfw,
     )
 

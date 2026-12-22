@@ -11,7 +11,6 @@ RankingMetric = Literal["views", "rating", "bookmarks", "trending"]
 RankingPeriod = Literal["day", "week", "month", "all"]
 
 
-# Define el esquema o componente RankingEntryRead del módulo de clasificación.
 class RankingEntryRead(BaseModel):
     rank: int
     period_views: int | None = None
@@ -20,7 +19,6 @@ class RankingEntryRead(BaseModel):
     work: WorkSummaryRead
 
 
-# Define el esquema o componente DailyStatRead del módulo de clasificación.
 class DailyStatRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

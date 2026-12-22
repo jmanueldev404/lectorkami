@@ -49,7 +49,6 @@ async def get_reports(
     )
 
 
-# Actualiza un registro existente.
 @router.patch(
     "/reports/{report_id}",
     response_model=ReportRead,

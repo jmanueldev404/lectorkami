@@ -1,12 +1,6 @@
-// ============================================================================
-// ARCHIVO: error-messages.js
-// QUÉ HACE: Traduce errores de red, tiempos de espera y fallos de la API a
-//           mensajes claros y amigables para la persona lectora.
-// SECCIONES:
-//   1. Función principal de formato de errores
-// ============================================================================
+// Traduce errores de red, tiempos de espera y fallos de la API a mensajes claros y amigables para la persona lectora.
 
-// === SECCIÓN 1: FORMATO AMIGABLE DE ERRORES ===
+// Formato amigable de errores
 export function getFriendlyErrorMessage(error) {
   if (error?.name === "AbortError") {
     return "La solicitud tardó demasiado. Inténtalo de nuevo.";

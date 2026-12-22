@@ -1,13 +1,4 @@
-// ============================================================================
-// ARCHIVO: http-client.js
-// QUÉ HACE: Gestiona todas las peticiones HTTP al backend FastAPI: agrega el
-//           token Bearer, aplica tiempo límite (timeout), extrae errores y
-//           renueva automáticamente el token JWT cuando expira.
-// SECCIONES:
-//   1. Extracción de mensajes de error y control de tiempo límite
-//   2. Renovación automática de token de acceso
-//   3. Función principal apiRequest exportada
-// ============================================================================
+// Gestiona todas las peticiones HTTP al backend FastAPI: agrega el token Bearer, aplica tiempo límite (timeout), extrae errores y renueva automáticamente el token JWT cuando expira.
 
 import { APP_CONFIG } from "../config.js";
 import {
@@ -27,7 +18,7 @@ const NON_REFRESHABLE_AUTH_ENDPOINTS = new Set([
 ]);
 let refreshInFlight = null;
 
-// === SECCIÓN 1: EXTRACCIÓN DE ERRORES Y CONTROL DE TIMEOUT ===
+// Extracción de errores y control de timeout
 function extractErrorMessage(errorData) {
   if (errorData?.error?.message) {
     return errorData.error.message;
@@ -64,7 +55,7 @@ async function fetchWithTimeout(url, options = {}) {
   }
 }
 
-// === SECCIÓN 2: RENOVACIÓN AUTOMÁTICA DE TOKEN JWT ===
+// Renovación automática de token jwt
 async function refreshAccessToken() {
   if (!refreshInFlight) {
     refreshInFlight = (async () => {
@@ -111,7 +102,7 @@ function sendRequest(endpoint, options, token) {
   });
 }
 
-// === SECCIÓN 3: FUNCIÓN PRINCIPAL DE PETICIONES A LA API ===
+// Función principal de peticiones a la api
 export async function apiRequest(endpoint, options = {}) {
   const token = getToken();
   let response = await sendRequest(endpoint, options, token);

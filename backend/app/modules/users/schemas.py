@@ -7,7 +7,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app.shared.validators import validate_http_url
 
 
-# Define el esquema o componente PublicUserProfileRead del módulo de usuarios.
 class PublicUserProfileRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -21,7 +20,6 @@ class PublicUserProfileRead(BaseModel):
     created_at: datetime
 
 
-# Define el esquema o componente UserProfileUpdateRequest del módulo de usuarios.
 class UserProfileUpdateRequest(BaseModel):
     bio: str | None = Field(default=None, max_length=1000)
     avatar_url: str | None = Field(default=None, max_length=500)

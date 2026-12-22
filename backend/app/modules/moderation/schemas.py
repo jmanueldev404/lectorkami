@@ -8,7 +8,6 @@ ReportTargetType = Literal["work", "chapter", "comment", "user", "scan_group"]
 ReportStatus = Literal["pending", "reviewing", "resolved", "dismissed"]
 
 
-# Define el esquema o componente ReportCreateRequest del módulo de moderación.
 class ReportCreateRequest(BaseModel):
     target_type: ReportTargetType
     target_id: int = Field(..., gt=0)
@@ -34,12 +33,10 @@ class ReportCreateRequest(BaseModel):
         return cleaned or None
 
 
-# Define el esquema o componente ReportReviewRequest del módulo de moderación.
 class ReportReviewRequest(BaseModel):
     status: Literal["reviewing", "resolved", "dismissed"]
 
 
-# Define el esquema o componente ReportRead del módulo de moderación.
 class ReportRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

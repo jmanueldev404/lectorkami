@@ -12,7 +12,6 @@ WorkStatus = Literal["ongoing", "completed", "hiatus", "cancelled"]
 DemographicType = Literal["shonen", "shojo", "seinen", "josei", "kodomo", "none"]
 
 
-# Define el esquema o componente GenreRead del módulo de obras.
 class GenreRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -21,7 +20,6 @@ class GenreRead(BaseModel):
     slug: str
 
 
-# Define el esquema o componente WorkCreateRequest del módulo de obras.
 class WorkCreateRequest(BaseModel):
     title: str = Field(..., min_length=1, max_length=255)
     alternative_titles: list[str] = Field(default_factory=list)
@@ -49,7 +47,6 @@ class WorkCreateRequest(BaseModel):
         return validate_http_url(value, field_label="La imagen")
 
 
-# Define el esquema o componente WorkUpdateRequest del módulo de obras.
 class WorkUpdateRequest(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=255)
     alternative_titles: list[str] | None = None
@@ -77,7 +74,6 @@ class WorkUpdateRequest(BaseModel):
         return validate_http_url(value, field_label="La imagen")
 
 
-# Define el esquema o componente WorkSummaryRead del módulo de obras.
 class WorkSummaryRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -99,7 +95,6 @@ class WorkSummaryRead(BaseModel):
     genres: list[GenreRead] = Field(default_factory=list)
 
 
-# Define el esquema o componente WorkDetailRead del módulo de obras.
 class WorkDetailRead(WorkSummaryRead):
     alternative_titles: list[str] = Field(default_factory=list)
     synopsis: str | None = None
@@ -112,7 +107,6 @@ class WorkDetailRead(WorkSummaryRead):
     updated_at: datetime
 
 
-# Define el esquema o componente WorkStorageAssetRead del módulo de obras.
 class WorkStorageAssetRead(BaseModel):
     key: str
     url: str

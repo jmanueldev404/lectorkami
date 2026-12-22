@@ -1,11 +1,4 @@
-// ============================================================================
-// ARCHIVO: scan-detail-controller.js
-// QUÉ HACE: Carga y muestra la ficha pública de un equipo scanlation
-//           (scan.html): portada, descripción, enlaces externos e integrantes.
-// SECCIONES:
-//   1. Inicialización y constructor de enlaces externos
-//   2. Renderizado y carga del equipo por slug
-// ============================================================================
+// Carga la ficha pública de un equipo scanlation (scan.html).
 
 import { fetchScanGroupBySlug } from "../api/scans-api.js";
 import { initPageShell } from "../components/app-shell.js";
@@ -13,7 +6,7 @@ import { createLoadingBar } from "../components/loading-indicator.js";
 import { createLinesSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN Y ENLACES SEGUROS ===
+// Inicialización y enlaces seguros
 initPageShell();
 
 const container = document.getElementById("scanGroupContent");
@@ -34,7 +27,7 @@ function externalLink(url, label) {
   `;
 }
 
-// === SECCIÓN 2: RENDERIZADO Y CONSULTA POR SLUG ===
+// Renderizado y consulta por slug
 function renderScanGroup(group) {
   const safeBanner = safeHttpUrl(group.banner_url);
   const safeLogo = safeHttpUrl(group.logo_url);

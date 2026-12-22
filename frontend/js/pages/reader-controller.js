@@ -1,56 +1,108 @@
-// ============================================================================
-// ARCHIVO: reader-controller.js
-// QUÉ HACE: Controla la lectura de un capítulo (reader.html): muestra páginas,
-//           permite elegir modo de ancho/webtoon, habilita atajos de teclado y
-//           guarda el progreso cuando hay sesión iniciada.
-// SECCIONES:
-//   1. Inicialización, barra de modos de lectura y enlace de retorno
-//   2. Navegación entre capítulo anterior y siguiente (con atajos de teclado)
-//   3. Carga del capítulo, manejo de errores por imagen y guardado de progreso
-// ============================================================================
+// Controla el lector de capítulos (reader.html).
 
 import { fetchChapter, fetchWorkChapters } from "../api/chapters-api.js";
-import { saveReadProgress } from "../api/reading-api.js";
-import { initPageShell } from "../components/app-shell.js";
+import { fetchWorkReadProgress, saveReadProgress } from "../api/reading-api.js";
+import { fetchWorkBySlug } from "../api/works-api.js";
 import { createLoadingBar } from "../components/loading-indicator.js";
 import {
   getReaderModePreference,
+  getReaderTopbarPreference,
   hasSession,
   saveReaderModePreference,
+  saveReaderTopbarPreference,
 } from "../storage/session-store.js";
 import { createLinesSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN Y MODOS DE LECTURA ===
-initPageShell();
-
+// Inicialización y modos de lectura
 const readerParams = new URLSearchParams(window.location.search);
 const chapterId = readerParams.get("chapter");
 const workSlug = readerParams.get("work");
 
 const backLink = document.getElementById("backToWork");
 const title = document.getElementById("chapterTitle");
-const details = document.getElementById("chapterDetails");
 const pagesContainer = document.getElementById("readerPages");
-const navContainers = document.querySelectorAll("[data-reader-nav]");
+const settingsToggle = document.getElementById("readerSettingsToggle");
+const settingsPanel = document.getElementById("readerSettingsPanel");
+const settingsClose = document.getElementById("readerSettingsClose");
+const fullscreenToggle = document.getElementById("readerFullscreenToggle");
+const readerApp = document.querySelector(".reader-app");
+const readerTopbar = document.querySelector(".reader-topbar");
+const prevChapterControl = document.getElementById("readerPrevChapter");
+const nextChapterControl = document.getElementById("readerNextChapter");
 const modeButtons = document.querySelectorAll("[data-reader-mode]");
+const topbarButtons = document.querySelectorAll("[data-reader-topbar]");
 
 let prevChapterHref = "";
 let nextChapterHref = "";
+let totalChapterPages = 0;
+let highestViewedPage = 0;
+let savedReadPage = 0;
+let pendingReadPage = 0;
+let readProgressTimer = null;
+let isSavingReadProgress = false;
 
 if (workSlug && backLink) {
   backLink.href = `./work-detail.html?slug=${encodeURIComponent(workSlug)}`;
+  fetchWorkBySlug(workSlug)
+    .then((work) => {
+      backLink.textContent = work.title || "Volver a la obra";
+    })
+    .catch(() => {});
 }
 
+settingsToggle.addEventListener("click", () => {
+  const isOpen = settingsToggle.getAttribute("aria-expanded") === "true";
+  settingsToggle.setAttribute("aria-expanded", String(!isOpen));
+  settingsPanel.hidden = isOpen;
+  if (!isOpen) readerTopbar.classList.remove("is-hidden");
+});
+
+function closeReaderSettings() {
+  settingsPanel.hidden = true;
+  settingsToggle.setAttribute("aria-expanded", "false");
+}
+
+settingsClose.addEventListener("click", closeReaderSettings);
+
+document.addEventListener("click", (event) => {
+  if (
+    !settingsPanel.hidden &&
+    !settingsPanel.contains(event.target) &&
+    !settingsToggle.contains(event.target)
+  ) closeReaderSettings();
+});
+
+function updateFullscreenButton() {
+  const isFullscreen = Boolean(document.fullscreenElement);
+  fullscreenToggle.setAttribute(
+    "aria-label",
+    isFullscreen ? "Salir de pantalla completa" : "Activar pantalla completa",
+  );
+  fullscreenToggle.title = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
+}
+
+fullscreenToggle.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch {
+    // El lector sigue disponible si el navegador bloquea el modo de pantalla completa.
+  }
+});
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+
 function applyReaderMode(mode) {
-  pagesContainer.classList.remove("mode-wide", "mode-webtoon");
-  if (mode === "wide") pagesContainer.classList.add("mode-wide");
-  if (mode === "webtoon") pagesContainer.classList.add("mode-webtoon");
+  const selectedMode = ["wide", "webtoon"].includes(mode) ? "complete" : mode;
+  pagesContainer.classList.remove("mode-compact", "mode-wide");
+  if (selectedMode === "compact") pagesContainer.classList.add("mode-compact");
+  if (selectedMode === "complete") pagesContainer.classList.add("mode-wide");
 
   modeButtons.forEach((button) => {
-    const isActive = button.dataset.readerMode === mode;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
+    button.setAttribute("aria-pressed", String(button.dataset.readerMode === selectedMode));
   });
 }
 
@@ -64,7 +116,37 @@ modeButtons.forEach((button) => {
   });
 });
 
-// === SECCIÓN 2: NAVEGACIÓN ENTRE CAPÍTULOS Y TECLADO ===
+function applyReaderTopbarBehavior(behavior) {
+  readerApp.classList.toggle("reader-app--auto-hide", behavior === "auto-hide");
+  readerTopbar.classList.remove("is-hidden");
+  topbarButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.readerTopbar === behavior));
+  });
+}
+
+let readerTopbarBehavior = getReaderTopbarPreference();
+let lastReaderScrollY = window.scrollY;
+applyReaderTopbarBehavior(readerTopbarBehavior);
+topbarButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    readerTopbarBehavior = button.dataset.readerTopbar || "fixed";
+    saveReaderTopbarPreference(readerTopbarBehavior);
+    applyReaderTopbarBehavior(readerTopbarBehavior);
+  });
+});
+
+window.addEventListener("scroll", () => {
+  if (readerTopbarBehavior !== "auto-hide" || !settingsPanel.hidden) return;
+  const currentScrollY = window.scrollY;
+  if (currentScrollY < 60 || currentScrollY < lastReaderScrollY - 4) {
+    readerTopbar.classList.remove("is-hidden");
+  } else if (currentScrollY > lastReaderScrollY + 4) {
+    readerTopbar.classList.add("is-hidden");
+  }
+  lastReaderScrollY = currentScrollY;
+}, { passive: true });
+
+// Navegación entre capítulos y teclado
 function buildChapterHref(targetChapterId) {
   const params = new URLSearchParams({ chapter: String(targetChapterId) });
   if (workSlug) params.set("work", workSlug);
@@ -72,42 +154,85 @@ function buildChapterHref(targetChapterId) {
 }
 
 function renderChapterNav(prevChapter, nextChapter) {
-  const workHref = workSlug ? `./work-detail.html?slug=${encodeURIComponent(workSlug)}` : "./works.html";
   prevChapterHref = prevChapter ? buildChapterHref(prevChapter.id) : "";
   nextChapterHref = nextChapter ? buildChapterHref(nextChapter.id) : "";
 
-  const html = `
-    <div class="reader-nav-group">
-      ${
-        prevChapter
-          ? `<a class="btn-outline-accent" href="${escapeHtml(prevChapterHref)}">← Cap. ${escapeHtml(prevChapter.chapter_number)}</a>`
-          : '<span class="btn-outline-accent is-disabled" aria-disabled="true">← Anterior</span>'
-      }
-      <a class="btn-outline-accent" href="${escapeHtml(workHref)}">Índice</a>
-      ${
-        nextChapter
-          ? `<a class="btn-solid-accent" href="${escapeHtml(nextChapterHref)}">Cap. ${escapeHtml(nextChapter.chapter_number)} →</a>`
-          : '<span class="btn-outline-accent is-disabled" aria-disabled="true">Siguiente →</span>'
-      }
-    </div>
-  `;
+  [
+    [prevChapterControl, prevChapter, prevChapterHref, "Capítulo anterior"],
+    [nextChapterControl, nextChapter, nextChapterHref, "Capítulo siguiente"],
+  ].forEach(([control, chapter, href, label]) => {
+    if (!chapter) {
+      control.removeAttribute("href");
+      control.classList.add("is-disabled");
+      control.setAttribute("aria-disabled", "true");
+      control.setAttribute("aria-label", `No hay ${label.toLowerCase()}`);
+      control.removeAttribute("title");
+      return;
+    }
 
-  navContainers.forEach((container) => {
-    container.innerHTML = html;
-    container.hidden = false;
+    control.href = href;
+    control.classList.remove("is-disabled");
+    control.removeAttribute("aria-disabled");
+    control.setAttribute("aria-label", label);
+    control.title = `Capítulo ${chapter.chapter_number}`;
   });
 }
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !settingsPanel.hidden) {
+    closeReaderSettings();
+    settingsToggle.focus();
+    return;
+  }
+
   const activeTag = document.activeElement?.tagName;
-  if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+  if (
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    document.activeElement?.isContentEditable ||
+    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(activeTag)
+  ) return;
 
   if (event.key === "ArrowLeft" && prevChapterHref) {
+    event.preventDefault();
     window.location.assign(prevChapterHref);
   } else if (event.key === "ArrowRight" && nextChapterHref) {
+    event.preventDefault();
     window.location.assign(nextChapterHref);
   }
 });
+
+async function flushReadProgress() {
+  if (!hasSession() || isSavingReadProgress || pendingReadPage <= savedReadPage) return;
+  isSavingReadProgress = true;
+
+  try {
+    while (pendingReadPage > savedReadPage) {
+      const pageToSave = pendingReadPage;
+      pendingReadPage = savedReadPage;
+      await saveReadProgress({
+        chapterId,
+        lastPageRead: pageToSave,
+        isCompleted: pageToSave >= totalChapterPages,
+      });
+      savedReadPage = pageToSave;
+    }
+  } catch {
+    pendingReadPage = Math.max(pendingReadPage, highestViewedPage);
+  } finally {
+    isSavingReadProgress = false;
+  }
+}
+
+function recordViewedPage(pageNumber) {
+  highestViewedPage = Math.max(highestViewedPage, pageNumber);
+  if (!hasSession() || highestViewedPage <= savedReadPage) return;
+
+  pendingReadPage = Math.max(pendingReadPage, highestViewedPage);
+  window.clearTimeout(readProgressTimer);
+  readProgressTimer = window.setTimeout(() => void flushReadProgress(), 700);
+}
 
 async function loadSiblingChapters(chapter) {
   try {
@@ -126,7 +251,7 @@ async function loadSiblingChapters(chapter) {
   }
 }
 
-// === SECCIÓN 3: CARGA DEL CAPÍTULO Y PROGRESO ===
+// Carga del capítulo y progreso
 async function loadChapter() {
   if (!chapterId) {
     title.textContent = "No encontramos el capítulo.";
@@ -141,12 +266,12 @@ async function loadChapter() {
 
   try {
     const chapter = await fetchChapter(chapterId);
-    title.textContent = chapter.title || `Capítulo ${chapter.chapter_number}`;
+    title.textContent = `Capítulo ${chapter.chapter_number}`;
     title.classList.remove("skeleton-heading-line");
-    document.title = `${title.textContent} — LectorKami`;
+    document.title = `${chapter.title || title.textContent} — LectorKami`;
 
     const totalPages = chapter.page_count ?? chapter.pages.length;
-    details.textContent = `${totalPages} ${totalPages === 1 ? "página" : "páginas"}`;
+    totalChapterPages = totalPages;
 
     if (!chapter.pages.length) {
       pagesContainer.innerHTML =
@@ -193,21 +318,44 @@ async function loadChapter() {
       );
     });
 
-    loadSiblingChapters(chapter);
-
     if (hasSession()) {
-      saveReadProgress({
-        chapterId: chapter.id,
-        lastPageRead: Math.max(1, totalPages),
-        isCompleted: true,
-      }).catch(() => {});
+      try {
+        const progressItems = await fetchWorkReadProgress(chapter.work_id);
+        const savedProgress = progressItems.find((item) => item.chapter_id === chapter.id);
+        if (savedProgress) {
+          savedReadPage = Number(savedProgress.last_page_read) || 0;
+          highestViewedPage = Math.min(savedReadPage, totalChapterPages);
+        }
+      } catch {
+        // El lector puede continuar aunque no se pueda consultar el progreso guardado.
+      }
     }
+
+    const pageObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const pageNumber = Number(entry.target.dataset.readerPage);
+          if (Number.isFinite(pageNumber) && pageNumber > 0) recordViewedPage(pageNumber);
+        });
+      },
+      { rootMargin: "-12% 0px -75% 0px", threshold: 0 },
+    );
+    pagesContainer.querySelectorAll(".reader-page-figure").forEach((figure, index) => {
+      figure.dataset.readerPage = String(Number(chapter.pages[index]?.page_number) || index + 1);
+      pageObserver.observe(figure);
+    });
+
+    loadSiblingChapters(chapter);
   } catch (error) {
     title.textContent = "No pudimos abrir el capítulo.";
     title.classList.remove("skeleton-heading-line");
-    details.textContent = getFriendlyErrorMessage(error);
-    details.classList.add("is-error");
+    const errorMessage = getFriendlyErrorMessage(error);
     pagesContainer.innerHTML = "";
+    const errorStatus = document.createElement("p");
+    errorStatus.className = "page-status is-error";
+    errorStatus.textContent = errorMessage;
+    pagesContainer.append(errorStatus);
     pagesContainer.removeAttribute("aria-busy");
   }
 }

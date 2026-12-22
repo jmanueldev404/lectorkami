@@ -13,6 +13,7 @@ from app.core.redis import get_redis
 from app.models.chapters import Chapter
 from app.models.community import WorkRating
 from app.models.works import Work, WorkGenre
+from app.modules.ranking.service import get_work_ranking
 from app.modules.home.schemas import (
     FeaturedWorkCategory,
     FeaturedWorkRead,
@@ -59,7 +60,7 @@ async def _get_recent_chapters(
             ranked_chapters.c.title,
             ranked_chapters.c.published_at,
         )
-        .where(ranked_chapters.c.chapter_rank <= 3)
+        .where(ranked_chapters.c.chapter_rank <= 2)
         .order_by(ranked_chapters.c.work_id, ranked_chapters.c.chapter_rank)
     )
 
@@ -119,12 +120,6 @@ async def get_home_feed(
         .order_by(Work.latest_chapter_at.desc().nullslast(), Work.id.desc())
         .limit(min(limit, 16))
     )
-    popular_stmt = (
-        base_works.options(eager_load)
-        .order_by(Work.views_count.desc(), Work.id.desc())
-        .limit(min(limit, 12))
-    )
-
     # Ordena esta sección por las valoraciones actualizadas en los últimos 90 días, no por los totales históricos.
     recent_rating_stats = (
         select(
@@ -172,15 +167,28 @@ async def get_home_feed(
         selected_ids.update(work.id for work in works)
 
     latest_works = list((await db.scalars(latest_stmt)).unique().all())
-    popular_works = list((await db.scalars(popular_stmt)).unique().all())
+    popular_ranking = await get_work_ranking(
+        db,
+        metric="trending",
+        period="day",
+        page=1,
+        page_size=12,
+        include_nsfw=include_nsfw,
+    )
+    popular_works = popular_ranking.items
 
-    all_work_ids = [
-        *[w.id for _, w in featured_raw],
-        *[w.id for w in latest_works],
-        *[w.id for w in popular_works],
-    ]
-    latest_numbers = await get_latest_chapter_numbers(db, all_work_ids)
     recent_chapters = await _get_recent_chapters(db, [work.id for work in latest_works])
+    featured_ids = [w.id for _, w in featured_raw]
+    missing_latest_ids = [
+        work.id for work in latest_works if not recent_chapters.get(work.id)
+    ]
+    latest_numbers = await get_latest_chapter_numbers(db, [*featured_ids, *missing_latest_ids])
+
+    def _latest_number_for(work: Work) -> Decimal | None:
+        chapters = recent_chapters.get(work.id)
+        if chapters:
+            return chapters[0].chapter_number
+        return latest_numbers.get(work.id)
 
     response = HomeFeedResponse(
         featured_works=[
@@ -189,15 +197,12 @@ async def get_home_feed(
         ],
         latest_works=[
             RecentWorkRead(
-                **_to_summary(w, latest_chapter_number=latest_numbers.get(w.id)).model_dump(),
+                **_to_summary(w, latest_chapter_number=_latest_number_for(w)).model_dump(),
                 recent_chapters=recent_chapters.get(w.id, []),
             )
             for w in latest_works
         ],
-        popular_works=[
-            _to_summary(w, latest_chapter_number=latest_numbers.get(w.id))
-            for w in popular_works
-        ],
+        popular_works=popular_works,
     )
 
     try:
