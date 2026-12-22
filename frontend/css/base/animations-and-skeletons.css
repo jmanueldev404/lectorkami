@@ -34,6 +34,9 @@
 .hero-skeleton-pill::after,
 .hero-skeleton-title::after,
 .hero-skeleton-text::after,
+.hero-skeleton-credits::after,
+.hero-skeleton-stat::after,
+.hero-skeleton-btn::after,
 .recent-skeleton-cover::after,
 .recent-skeleton-pill::after,
 .recent-skeleton-line::after {
@@ -70,6 +73,9 @@
 .hero-skeleton-pill,
 .hero-skeleton-title,
 .hero-skeleton-text,
+.hero-skeleton-credits,
+.hero-skeleton-stat,
+.hero-skeleton-btn,
 .recent-skeleton-pill,
 .recent-skeleton-line {
   position: relative;
@@ -90,6 +96,9 @@
 .hero-skeleton-pill,
 .hero-skeleton-title,
 .hero-skeleton-text,
+.hero-skeleton-credits,
+.hero-skeleton-stat,
+.hero-skeleton-btn,
 .recent-skeleton-line,
 .recent-skeleton-chapter {
   background: var(--surface-container-high);

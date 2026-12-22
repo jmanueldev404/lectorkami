@@ -34,16 +34,39 @@ export function createPopularWorksCarousel({ section, slide, dots }) {
 
   function setLoading() {
     section.hidden = false;
-    dots.innerHTML = "";
+    dots.innerHTML = Array.from(
+      { length: 5 },
+      (_, index) =>
+        `<span class="hero-skeleton-dot${index === 0 ? " is-active" : ""}" aria-hidden="true"></span>`,
+    ).join("");
     slide.innerHTML = `
       <div class="popular-works-slide-wrap" aria-hidden="true">
         <div class="popular-works-image-fallback"></div>
+        <div class="popular-works-scrim"></div>
         <div class="popular-works-copy-container">
-          <div class="popular-works-copy">
-            <div class="hero-skeleton-pill"></div>
+          <div class="popular-works-copy is-loading">
+            <div class="popular-works-badges">
+              <div class="hero-skeleton-pill"></div>
+              <div class="hero-skeleton-pill is-narrow"></div>
+              <div class="hero-skeleton-pill is-narrow"></div>
+              <div class="hero-skeleton-pill is-medium"></div>
+            </div>
             <div class="hero-skeleton-title"></div>
-            <div class="hero-skeleton-text"></div>
-            <div class="hero-skeleton-text is-short"></div>
+            <div class="hero-skeleton-synopsis">
+              <div class="hero-skeleton-text"></div>
+              <div class="hero-skeleton-text"></div>
+              <div class="hero-skeleton-text is-short"></div>
+            </div>
+            <div class="hero-skeleton-credits"></div>
+            <div class="popular-works-stats">
+              <div class="hero-skeleton-stat"></div>
+              <div class="hero-skeleton-stat is-wide"></div>
+              <div class="hero-skeleton-stat is-wide"></div>
+            </div>
+            <div class="popular-works-actions">
+              <div class="hero-skeleton-btn"></div>
+              <div class="hero-skeleton-btn is-secondary"></div>
+            </div>
           </div>
         </div>
       </div>

@@ -74,28 +74,105 @@
 }
 
 .hero-skeleton-pill {
-  width: 140px;
-  height: 26px;
+  position: relative;
+  overflow: hidden;
+  width: 148px;
+  height: 24px;
   border-radius: var(--radius-full);
   background-color: var(--surface-container-high);
 }
 
+.hero-skeleton-pill.is-narrow {
+  width: 78px;
+}
+
+.hero-skeleton-pill.is-medium {
+  width: 110px;
+}
+
 .hero-skeleton-title {
-  width: min(460px, 85%);
-  height: 48px;
+  position: relative;
+  overflow: hidden;
+  width: min(480px, 88%);
+  height: clamp(36px, 5vw, 52px);
   border-radius: var(--radius-md);
   background-color: var(--surface-container-high);
 }
 
-.hero-skeleton-text {
+.hero-skeleton-synopsis {
+  display: grid;
   width: min(560px, 95%);
-  height: 18px;
+  gap: 0.45rem;
+}
+
+.hero-skeleton-text {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 16px;
   border-radius: var(--radius-sm);
   background-color: var(--surface-container-high);
 }
 
 .hero-skeleton-text.is-short {
-  width: min(380px, 70%);
+  width: 68%;
+}
+
+.hero-skeleton-credits {
+  position: relative;
+  overflow: hidden;
+  width: min(260px, 65%);
+  height: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-container-high);
+}
+
+.hero-skeleton-stat {
+  position: relative;
+  overflow: hidden;
+  width: 48px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-container-high);
+}
+
+.hero-skeleton-stat.is-wide {
+  width: 96px;
+}
+
+.hero-skeleton-btn {
+  position: relative;
+  overflow: hidden;
+  width: 132px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-container-high);
+}
+
+.hero-skeleton-btn.is-secondary {
+  width: 158px;
+  border: 1px solid var(--outline-variant);
+  background-color: transparent;
+}
+
+.hero-skeleton-dot {
+  width: 7px;
+  height: 7px;
+  margin-inline: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--outline);
+}
+
+.hero-skeleton-dot.is-active {
+  width: 20px;
+  height: 5px;
+  margin-inline: 3px;
+  background-color: var(--surface-container-high);
+}
+
+.popular-works-copy.is-loading {
+  width: 100%;
+  animation: none;
 }
 
 .popular-works-copy-container {
