@@ -1,15 +1,6 @@
-/* ==========================================================================
-   ARCHIVO: reset-and-icons.css
-   QUÉ HACE: Normaliza estilos base del navegador, define las utilidades de
-             tipografía del sistema de diseño e integra los iconos SVG locales.
-   SECCIONES:
-     1. Normalización base y tipografía unificada Space Grotesk
-     2. Foco accesible, selección en turquesa y atributos ocultos
-     3. Sistema de iconos SVG por máscara CSS
-     4. Respeto por movimiento reducido
-   ========================================================================== */
+/* Normaliza estilos base del navegador, define las utilidades de tipografía del sistema de diseño e integra los iconos SVG locales. */
 
-/* === SECCIÓN 1: NORMALIZACIÓN BASE === */
+/* Normalización base */
 *,
 *::before,
 *::after {
@@ -56,7 +47,7 @@ textarea {
   font-family: inherit;
 }
 
-/* === SECCIÓN 2: FOCO ACCESIBLE Y SELECCIÓN === */
+/* Foco accesible y selección */
 ::selection {
   background-color: var(--turquoise);
   color: var(--on-turquoise);
@@ -75,7 +66,7 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* === SECCIÓN 3: ICONOS SVG POR MÁSCARA CSS === */
+/* Iconos svg por máscara css */
 .icon {
   display: inline-block;
   flex: 0 0 auto;
@@ -83,6 +74,12 @@ textarea {
   -webkit-mask: var(--icon-mask) center / contain no-repeat;
   mask: var(--icon-mask) center / contain no-repeat;
 }
+
+.icon--15 { width: 15px; height: 15px; }
+.icon--17 { width: 17px; height: 17px; }
+.icon--18 { width: 18px; height: 18px; }
+.icon--22 { width: 22px; height: 22px; }
+.icon--accent { color: var(--turquoise); }
 
 .verified-badge-icon {
   display: inline-block;
@@ -98,6 +95,10 @@ textarea {
 .icon--scanlations { --icon-mask: url("../../assets/icons/navigation/scanlations.svg"); }
 .icon--updates { --icon-mask: url("../../assets/icons/navigation/updates.svg"); }
 .icon--menu { --icon-mask: url("../../assets/icons/ui/menu.svg"); }
+.icon--settings { --icon-mask: url("../../assets/icons/ui/settings.svg"); }
+.icon--fullscreen { --icon-mask: url("../../assets/icons/ui/fullscreen.svg"); }
+.icon--chevron-left { --icon-mask: url("../../assets/icons/ui/chevron-left.svg"); }
+.icon--chevron-right { --icon-mask: url("../../assets/icons/ui/chevron-right.svg"); }
 .icon--arrow-right { --icon-mask: url("../../assets/icons/ui/arrow-right.svg"); }
 .icon--chevron-down { --icon-mask: url("../../assets/icons/ui/chevron-down.svg"); }
 .icon--calendar { --icon-mask: url("../../assets/icons/ui/calendar.svg"); }
@@ -114,10 +115,16 @@ textarea {
 .icon--search { --icon-mask: url("../../assets/icons/ui/search.svg"); }
 .icon--clock { --icon-mask: url("../../assets/icons/content/clock.svg"); }
 .icon--rocket { --icon-mask: url("../../assets/icons/content/rocket.svg"); }
+.icon--flame { --icon-mask: url("../../assets/icons/content/flame.svg"); }
+.icon--bookmark { --icon-mask: url("../../assets/icons/content/bookmark.svg"); }
 .icon--star { --icon-mask: url("../../assets/icons/content/star.svg"); }
 .icon--trophy { --icon-mask: url("../../assets/icons/content/trophy.svg"); }
+.icon--discord { --icon-mask: url("../../assets/icons/social/discord.svg"); }
+.icon--instagram { --icon-mask: url("../../assets/icons/social/instagram.svg"); }
+.icon--tiktok { --icon-mask: url("../../assets/icons/social/tiktok.svg"); }
+.icon--mail { --icon-mask: url("../../assets/icons/social/mail.svg"); }
 
-/* === SECCIÓN 4: MOVIMIENTO REDUCIDO === */
+/* Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

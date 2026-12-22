@@ -83,7 +83,6 @@ async def get_chapter(
     background_tasks.add_task(record_chapter_view, chapter_id=chapter_id, viewer_key=viewer_key)
     return chapter
 
-# Crea un registro nuevo.
 @router.post("", response_model=ChapterDetailRead, status_code=status.HTTP_201_CREATED)
 async def create_new_chapter(
     data: ChapterCreateRequest,
@@ -121,7 +120,6 @@ async def patch_chapter(
     return updated
 
 
-# Elimina el registro indicado.
 @router.delete(
     "/{chapter_id}",
     status_code=status.HTTP_204_NO_CONTENT,
@@ -135,7 +133,6 @@ async def remove_chapter(
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-# Carga el recurso indicado.
 @router.post(
     "/{chapter_id}/pages",
     response_model=ChapterDetailRead,

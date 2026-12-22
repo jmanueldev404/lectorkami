@@ -6,13 +6,11 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-# Define el esquema o componente RatingUpsertRequest del módulo de comunidad.
 class RatingUpsertRequest(BaseModel):
     work_id: int = Field(..., gt=0)
     score: Decimal = Field(..., ge=Decimal("1.0"), le=Decimal("10.0"), max_digits=3, decimal_places=1)
 
 
-# Define el esquema o componente RatingRead del módulo de comunidad.
 class RatingRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -23,7 +21,6 @@ class RatingRead(BaseModel):
     updated_at: datetime
 
 
-# Define el esquema o componente CommentCreateRequest del módulo de comunidad.
 class CommentCreateRequest(BaseModel):
     work_id: int = Field(..., gt=0)
     chapter_id: int | None = Field(default=None, gt=0)
@@ -42,7 +39,6 @@ class CommentCreateRequest(BaseModel):
         return cleaned
 
 
-# Define el esquema o componente CommentUpdateRequest del módulo de comunidad.
 class CommentUpdateRequest(BaseModel):
     content: str | None = Field(default=None, min_length=1, max_length=2000)
     is_spoiler: bool | None = None
@@ -58,7 +54,6 @@ class CommentUpdateRequest(BaseModel):
         return cleaned
 
 
-# Define el esquema o componente CommentAuthorRead del módulo de comunidad.
 class CommentAuthorRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -68,7 +63,6 @@ class CommentAuthorRead(BaseModel):
     is_verified: bool
 
 
-# Define el esquema o componente CommentRead del módulo de comunidad.
 class CommentRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -87,12 +81,10 @@ class CommentRead(BaseModel):
     author: CommentAuthorRead | None = None
 
 
-# Define el esquema o componente ReactionUpsertRequest del módulo de comunidad.
 class ReactionUpsertRequest(BaseModel):
     reaction: Literal[1, -1]
 
 
-# Define el esquema o componente ReactionRead del módulo de comunidad.
 class ReactionRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -103,7 +95,6 @@ class ReactionRead(BaseModel):
     updated_at: datetime
 
 
-# Define el esquema o componente FollowSummaryRead del módulo de comunidad.
 class FollowSummaryRead(BaseModel):
     user_id: int
     followers_count: int

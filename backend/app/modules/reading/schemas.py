@@ -9,7 +9,6 @@ from app.modules.works.schemas import WorkSummaryRead
 LibraryStatus = Literal["reading", "plan_to_read", "completed", "on_hold", "dropped"]
 
 
-# Define el esquema o componente LibraryUpsertRequest del módulo de lectura.
 class LibraryUpsertRequest(BaseModel):
     work_id: int = Field(..., gt=0)
     status: LibraryStatus = "reading"
@@ -17,7 +16,6 @@ class LibraryUpsertRequest(BaseModel):
     notify_new_chapters: bool = True
 
 
-# Define el esquema o componente LibraryEntryRead del módulo de lectura.
 class LibraryEntryRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -31,14 +29,12 @@ class LibraryEntryRead(BaseModel):
     work: WorkSummaryRead | None = None
 
 
-# Define el esquema o componente ReadProgressUpsertRequest del módulo de lectura.
 class ReadProgressUpsertRequest(BaseModel):
     chapter_id: int = Field(..., gt=0)
     last_page_read: int = Field(..., ge=1)
     is_completed: bool = False
 
 
-# Define el esquema o componente ReadProgressRead del módulo de lectura.
 class ReadProgressRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

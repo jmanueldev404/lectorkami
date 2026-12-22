@@ -1,17 +1,10 @@
-// ============================================================================
-// ARCHIVO: reset-password-controller.js
-// QUÉ HACE: Valida el token recibido por URL y envía la nueva contraseña en
-//           reset-password.html.
-// SECCIONES:
-//   1. Lectura segura del token desde la URL
-//   2. Confirmación y actualización de la nueva contraseña
-// ============================================================================
+// Valida el token recibido por URL y envía la nueva contraseña en reset-password.
 
 import { confirmPasswordReset } from "../api/auth-api.js";
 import { initPasswordToggles } from "../components/password-toggle.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: LECTURA SEGURA DEL TOKEN ===
+// Lectura segura del token
 initPasswordToggles();
 
 const params = new URLSearchParams(window.location.search);
@@ -30,7 +23,7 @@ if (!token) {
     "Abre el enlace que recibiste por correo para cambiar tu contraseña.";
 }
 
-// === SECCIÓN 2: CONFIRMACIÓN DE NUEVA CONTRASEÑA ===
+// Confirmación de nueva contraseña
 confirmForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const formData = new FormData(confirmForm);

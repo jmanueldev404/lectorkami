@@ -1,15 +1,8 @@
-// ============================================================================
-// ARCHIVO: sidebar.js
-// QUÉ HACE: Gestiona el estado colapsado/expandido de la barra lateral fija
-//           sin desplazar el contenido, el cajón en móvil y la ruta activa.
-// SECCIONES:
-//   1. Resaltado de la ruta actual
-//   2. Estado inicial y alternancia escritorio / móvil
-// ============================================================================
+// Gestiona el estado colapsado/expandido de la barra lateral fija sin desplazar el contenido, el cajón en móvil y la ruta activa.
 
 import { APP_CONFIG } from "../config.js";
 
-// === SECCIÓN 1 Y 2: CONTROL DEL MENÚ LATERAL ===
+// Control del menú lateral
 export function initSidebar() {
   const shell = document.getElementById("appShell");
   const toggleBtn = document.getElementById("sidebarToggleBtn");

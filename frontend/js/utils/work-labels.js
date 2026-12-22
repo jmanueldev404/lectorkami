@@ -1,13 +1,6 @@
-// ============================================================================
-// ARCHIVO: work-labels.js
-// QUÉ HACE: Centraliza los diccionarios de traducción para tipos de obra,
-//           estados de publicación y demografías devueltas por el backend.
-// SECCIONES:
-//   1. Catálogos de etiquetas constantes
-//   2. Funciones auxiliares de traducción
-// ============================================================================
+// Centraliza los diccionarios de traducción para tipos de obra, estados de publicación y demografías devueltas por el backend.
 
-// === SECCIÓN 1: CATÁLOGOS DE ETIQUETAS CONSTANTES ===
+// Catálogos de etiquetas constantes
 export const WORK_TYPES = Object.freeze([
   { value: "manga", label: "Manga" },
   { value: "manhwa", label: "Manhwa" },
@@ -31,7 +24,7 @@ export const DEMOGRAPHIC_LABELS = Object.freeze({
   kodomo: "Kodomo",
 });
 
-// === SECCIÓN 2: FUNCIONES AUXILIARES DE TRADUCCIÓN ===
+// Funciones auxiliares de traducción
 export function getWorkTypeLabel(type = "") {
   const match = WORK_TYPES.find(
     (workType) => workType.value === String(type).toLowerCase(),

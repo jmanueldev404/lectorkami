@@ -1,14 +1,6 @@
-/* ==========================================================================
-   ARCHIVO: auth-forms.css
-   QUÉ HACE: Da estilo limpio y sobrio a las pantallas de acceso, registro y
-             recuperación de contraseña sobre superficies sólidas #111827.
-   SECCIONES:
-     1. Contenedor centrado y tarjeta de autenticación
-     2. Campos de formulario y botón de ver contraseña
-     3. Enlaces auxiliares
-   ========================================================================== */
+/* Da estilo limpio y sobrio a las pantallas de acceso, registro y recuperación de contraseña sobre superficies sólidas #111827. */
 
-/* === SECCIÓN 1: CONTENEDOR CENTRADO Y TARJETA === */
+/* Contenedor centrado y tarjeta */
 .auth-standalone-page {
   display: grid;
   min-height: 100dvh;
@@ -49,7 +41,7 @@
   text-decoration: none;
 }
 
-/* === SECCIÓN 2: FORMULARIO Y CAMPO DE CONTRASEÑA === */
+/* Formulario y campo de contraseña */
 .page-form {
   display: grid;
   gap: 0.4rem;
@@ -103,7 +95,7 @@
   margin-top: 0.5rem;
 }
 
-/* === SECCIÓN 3: ENLACES AUXILIARES === */
+/* Enlaces auxiliares */
 .auth-inline-row {
   display: flex;
   justify-content: flex-end;

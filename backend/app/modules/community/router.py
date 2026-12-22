@@ -92,7 +92,6 @@ async def edit_comment(
     return await update_comment(db, comment_id, current_user, data)
 
 
-# Elimina el registro indicado.
 @router.delete("/comments/{comment_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def remove_comment(
     comment_id: int,
@@ -119,7 +118,6 @@ async def react_to_comment(
     return await set_comment_reaction(db, comment_id, current_user.id, data)
 
 
-# Elimina el registro indicado.
 @router.delete("/comments/{comment_id}/reactions", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_comment_reaction(
     comment_id: int,
@@ -148,7 +146,6 @@ async def unfollow(
     return await unfollow_user(db, current_user.id, user_id)
 
 
-# Registra el seguimiento del usuario.
 @router.get("/follows/{user_id}/summary", response_model=FollowSummaryRead)
 async def follow_summary(
     user_id: int,

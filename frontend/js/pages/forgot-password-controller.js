@@ -1,15 +1,9 @@
-// ============================================================================
-// ARCHIVO: forgot-password-controller.js
-// QUÉ HACE: Gestiona el formulario de solicitud de enlace para recuperar la
-//           contraseña (forgot-password.html).
-// SECCIONES:
-//   1. Envío del correo electrónico al endpoint de recuperación
-// ============================================================================
+// Solicitud de enlace para recuperar contraseña (forgot-password.html).
 
 import { requestPasswordReset } from "../api/auth-api.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: SOLICITUD DE ENLACE DE RECUPERACIÓN ===
+// Solicitud de enlace de recuperación
 const form = document.getElementById("resetRequestForm");
 const button = document.getElementById("resetRequestSubmit");
 const message = document.getElementById("resetRequestMessage");

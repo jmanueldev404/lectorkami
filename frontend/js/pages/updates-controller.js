@@ -1,21 +1,10 @@
-// ============================================================================
-// ARCHIVO: updates-controller.js
-// QUÉ HACE: Renderiza el historial de versiones y resalta la sección visible.
-// ============================================================================
+// Renderiza el historial de versiones y resalta la sección visible.
 
 import { initPageShell } from "../components/app-shell.js";
 import { CURRENT_RELEASE, NEXT_RELEASE_PREVIEW, RELEASES } from "../data/releases.js";
+import { escapeHtml } from "../utils/html-url-helpers.js";
 
 initPageShell();
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
 
 function getReleaseId(release) {
   return `version-${release.version.replaceAll(".", "-")}`;
@@ -101,6 +90,7 @@ const upcomingNavStatus = document.getElementById("upcomingNavStatus");
 const upcomingReleaseLabel = document.getElementById("upcomingReleaseLabel");
 const upcomingReleaseSummary = document.getElementById("upcomingReleaseSummary");
 const upcomingReleaseStatus = document.getElementById("upcomingReleaseStatus");
+const upcomingReleaseGroups = document.getElementById("upcomingReleaseGroups");
 
 if (NEXT_RELEASE_PREVIEW) {
   const upcomingVersion = `v${escapeHtml(NEXT_RELEASE_PREVIEW.version)}`;
@@ -109,6 +99,17 @@ if (NEXT_RELEASE_PREVIEW) {
   if (upcomingReleaseLabel) upcomingReleaseLabel.textContent = `PRÓXIMA VERSIÓN · ${upcomingVersion}`;
   if (upcomingReleaseSummary) upcomingReleaseSummary.textContent = NEXT_RELEASE_PREVIEW.summary;
   if (upcomingReleaseStatus) upcomingReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
+  if (upcomingReleaseGroups) {
+    upcomingReleaseGroups.innerHTML = NEXT_RELEASE_PREVIEW.groups
+      .map((group, index) => {
+        const headingId = `upcoming-release-group-${index + 1}`;
+        const changes = group.changes
+          .map(([name, description]) => `<li><strong>${escapeHtml(name)}:</strong> ${escapeHtml(description)}</li>`)
+          .join("");
+        return `<section class="changelog-change-group is-${escapeHtml(group.kind)}" aria-labelledby="${headingId}"><h3 id="${headingId}">${escapeHtml(group.title)}</h3><ul class="changelog-feature-list">${changes}</ul></section>`;
+      })
+      .join("");
+  }
 }
 
 const releaseCount = document.getElementById("releaseCount");

@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- === SECCIÓN: METADATOS Y FUENTES === -->
+    <!-- Metadatos y fuentes -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0e17" />
     <title>Lectura — LectorKami</title>
-    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,62 +14,80 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
     />
 
-    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y LECTOR === -->
+    <!-- Estilos base y lector -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
     <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
     <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
-    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
-    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
-    <link rel="stylesheet" href="./css/layout/footer.css" />
     <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
     <link rel="stylesheet" href="./css/pages/reader-page.css" />
   </head>
   <body>
-    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
-    <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside id="appSidebarMount" class="app-sidebar"></aside>
-      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+    <main class="reader-app">
+      <header class="reader-topbar">
+        <nav class="reader-breadcrumbs" aria-label="Ruta de navegación">
+          <a class="reader-home-link" href="./index.html"><span class="icon icon--home" aria-hidden="true"></span>Inicio</a>
+          <span class="reader-breadcrumb-separator icon icon--arrow-right" aria-hidden="true"></span>
+          <a id="backToWork" class="reader-work-link" href="./works.html">Volver a la obra</a>
+        </nav>
 
-      <div class="app-main-wrapper">
-        <header id="appHeaderMount" class="app-header"></header>
+        <nav class="reader-topbar-center" aria-label="Cambiar capítulo">
+          <a id="readerPrevChapter" class="reader-chapter-arrow is-disabled" aria-disabled="true" aria-label="No hay capítulo anterior"><span class="icon icon--chevron-left" aria-hidden="true"></span></a>
+          <h1 id="chapterTitle" class="reader-chapter-title skeleton-heading-line" aria-label="Capítulo cargando"></h1>
+          <a id="readerNextChapter" class="reader-chapter-arrow is-disabled" aria-disabled="true" aria-label="No hay capítulo siguiente"><span class="icon icon--chevron-right" aria-hidden="true"></span></a>
+        </nav>
 
-        <!-- === SECCIÓN: CONTENIDO DEL LECTOR DE CAPÍTULOS === -->
-        <main class="app-content interior-page">
-          <div class="page-container reader-container">
-            <a id="backToWork" class="page-back-link" href="./works.html">← Volver a la obra</a>
+        <div class="reader-top-actions">
+          <button
+            id="readerSettingsToggle"
+            class="reader-action-btn"
+            type="button"
+            aria-label="Ajustes del lector"
+            aria-controls="readerSettingsPanel"
+            aria-expanded="false"
+            title="Ajustes del lector"
+          ><span class="icon icon--settings" aria-hidden="true"></span></button>
+          <button
+            id="readerFullscreenToggle"
+            class="reader-action-btn"
+            type="button"
+            aria-label="Activar pantalla completa"
+            title="Pantalla completa"
+          ><span class="icon icon--fullscreen" aria-hidden="true"></span></button>
+        </div>
+      </header>
 
-            <header class="page-heading">
-              <h1 id="chapterTitle" class="page-title skeleton-heading-line" aria-label="Capítulo cargando"></h1>
-              <p id="chapterDetails" class="page-intro"></p>
-            </header>
+      <div class="reader-container">
+        <section id="readerSettingsPanel" class="reader-settings-panel" aria-label="Ajustes del lector" hidden>
+          <header class="reader-settings-heading">
+            <h2>Ajustes del lector</h2>
+            <button id="readerSettingsClose" class="reader-settings-close" type="button" aria-label="Cerrar ajustes"><span class="icon icon--close" aria-hidden="true"></span></button>
+          </header>
 
-            <div class="reader-toolbar" aria-label="Opciones de visualización">
-              <span class="form-help">Modo de lectura (teclas ← / → para cambiar capítulo)</span>
-              <div class="reader-mode-group" role="group" aria-label="Ancho y espaciado de páginas">
-                <button type="button" class="reader-mode-btn is-active" data-reader-mode="standard" aria-pressed="true">
-                  Estándar
-                </button>
-                <button type="button" class="reader-mode-btn" data-reader-mode="wide" aria-pressed="false">
-                  Amplio
-                </button>
-                <button type="button" class="reader-mode-btn" data-reader-mode="webtoon" aria-pressed="false">
-                  Webtoon
-                </button>
-              </div>
+          <div class="reader-setting-section">
+            <p class="reader-setting-label">Ancho de lectura</p>
+            <div class="reader-segmented-control" role="group" aria-label="Ancho de lectura">
+              <button type="button" data-reader-mode="compact" aria-pressed="false">Compacto</button>
+              <button type="button" data-reader-mode="standard" aria-pressed="true">Estándar</button>
+              <button type="button" data-reader-mode="complete" aria-pressed="false">Completo</button>
             </div>
-
-            <nav class="reader-nav" aria-label="Navegación entre capítulos" data-reader-nav hidden></nav>
-            <div id="readerPages" class="reader-pages" aria-live="polite" aria-busy="true"><kami-loading-bar class="loading-bar--spaced"></kami-loading-bar><div class="reader-loading-skeleton" aria-hidden="true"><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div></div>
-            <nav class="reader-nav" aria-label="Navegación entre capítulos" data-reader-nav hidden></nav>
           </div>
-        </main>
 
-        <footer id="appFooterMount" class="app-footer"></footer>
+          <div class="reader-setting-section">
+            <p class="reader-setting-label">Barra superior al leer</p>
+            <div class="reader-segmented-control" role="group" aria-label="Comportamiento de la barra superior">
+              <button type="button" data-reader-topbar="fixed" aria-pressed="true">Fija</button>
+              <button type="button" data-reader-topbar="auto-hide" aria-pressed="false">Autoocultar</button>
+            </div>
+          </div>
+
+        </section>
+
+        <div id="readerPages" class="reader-pages" aria-live="polite" aria-busy="true"><kami-loading-bar class="loading-bar--spaced"></kami-loading-bar><div class="reader-loading-skeleton" aria-hidden="true"><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div></div>
       </div>
-    </div>
+    </main>
 
-    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <!-- Controlador de la página -->
     <script type="module" src="./js/pages/reader-controller.js"></script>
   </body>
 </html>

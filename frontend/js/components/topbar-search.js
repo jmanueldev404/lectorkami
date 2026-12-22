@@ -1,12 +1,4 @@
-// ============================================================================
-// ARCHIVO: topbar-search.js
-// QUÉ HACE: Conecta el buscador global de la cabecera, muestra los botones de
-//           acceso cuando no hay sesión y gestiona el menú de cuenta + campana
-//           de notificaciones cuando la persona está autenticada.
-// SECCIONES:
-//   1. Inicialización del buscador y estado de sesión
-//   2. Menú desplegable de cuenta y cierre de sesión
-// ============================================================================
+// Conecta el buscador global de la cabecera, muestra los botones de acceso cuando no hay sesión y gestiona el menú de cuenta + campana de notificaciones cuando la persona está autenticada.
 
 import { fetchCurrentUser, logoutUser } from "../api/auth-api.js";
 import {
@@ -20,7 +12,7 @@ import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 import { initNotificationMenu } from "./notifications-menu.js";
 import "./loading-indicator.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN DE BÚSQUEDA Y SESIÓN ===
+// Inicialización de búsqueda y sesión
 export function initHeader() {
   const actionsContainer = document.getElementById("headerAuthActions");
   const searchMenu = document.querySelector(".header-search-menu");
@@ -85,7 +77,7 @@ export function initHeader() {
   });
 }
 
-// === SECCIÓN 2: MENÚ DESPLEGABLE DE CUENTA ===
+// Menú desplegable de cuenta
 async function copyTextToClipboard(value) {
   if (navigator.clipboard?.writeText && window.isSecureContext) {
     await navigator.clipboard.writeText(value);

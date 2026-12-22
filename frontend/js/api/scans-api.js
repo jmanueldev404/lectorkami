@@ -1,15 +1,9 @@
-// ============================================================================
-// ARCHIVO: scans-api.js
-// QUÉ HACE: Consulta el directorio público de equipos de scanlation y el
-//           detalle individual de cada equipo por su slug.
-// SECCIONES:
-//   1. Listado y detalle de equipos scanlation
-// ============================================================================
+// Consulta el directorio público de equipos de scanlation y el detalle individual de cada equipo por su slug.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: LISTADO Y DETALLE DE EQUIPOS ===
-export function fetchScanGroups({ page = 1, pageSize = 16, q = "" } = {}) {
+// Listado y detalle de equipos
+export function fetchScanGroups({ page = 1, pageSize = 16, q = "", signal } = {}) {
   const params = new URLSearchParams({
     page: String(page),
     page_size: String(pageSize),
@@ -19,7 +13,7 @@ export function fetchScanGroups({ page = 1, pageSize = 16, q = "" } = {}) {
     params.set("q", q.trim());
   }
 
-  return apiRequest(`/scans?${params.toString()}`);
+  return apiRequest(`/scans?${params.toString()}`, { signal });
 }
 
 export function fetchScanGroupBySlug(slug) {

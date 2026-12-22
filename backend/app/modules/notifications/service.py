@@ -87,7 +87,6 @@ async def mark_all_read(db: AsyncSession, user_id: int) -> UnreadCountResponse:
     return UnreadCountResponse(unread_count=0)
 
 
-# Elimina el registro indicado.
 async def delete_all_notifications(
     db: AsyncSession,
     user_id: int,

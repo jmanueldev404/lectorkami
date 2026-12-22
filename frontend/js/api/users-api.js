@@ -1,15 +1,8 @@
-// ============================================================================
-// ARCHIVO: users-api.js
-// QUÉ HACE: Obtiene perfiles públicos de lectores, actualiza la biografía del
-//           usuario actual y sube nuevas imágenes de avatar o portada.
-// SECCIONES:
-//   1. Consulta pública y actualización de perfil
-//   2. Subida de archivos de imagen (avatar y portada)
-// ============================================================================
+// Obtiene perfiles públicos de lectores, actualiza la biografía del usuario actual y sube nuevas imágenes de avatar o portada.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: CONSULTA PÚBLICA Y ACTUALIZACIÓN ===
+// Consulta pública y actualización
 export function fetchUserProfile(username) {
   return apiRequest(`/users/${encodeURIComponent(username)}`);
 }
@@ -21,7 +14,7 @@ export function updateMyProfile(profile) {
   });
 }
 
-// === SECCIÓN 2: SUBIDA DE AVATAR Y PORTADA ===
+// Subida de avatar y portada
 function uploadMyAsset(file, assetType) {
   const formData = new FormData();
   formData.set("file", file);

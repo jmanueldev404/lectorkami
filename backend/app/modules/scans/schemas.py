@@ -9,7 +9,6 @@ from app.shared.validators import validate_http_url
 ApplicationStatus = Literal["pending", "approved", "rejected"]
 
 
-# Define el esquema o componente ScanRoleRead del módulo de grupos de traducción.
 class ScanRoleRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -18,7 +17,6 @@ class ScanRoleRead(BaseModel):
     display_name: str
 
 
-# Define el esquema o componente ScanMemberUserRead del módulo de grupos de traducción.
 class ScanMemberUserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -28,7 +26,6 @@ class ScanMemberUserRead(BaseModel):
     is_verified: bool
 
 
-# Define el esquema o componente ScanMemberRead del módulo de grupos de traducción.
 class ScanMemberRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -41,7 +38,6 @@ class ScanMemberRead(BaseModel):
     scan_role: ScanRoleRead | None = None
 
 
-# Define el esquema o componente ScanGroupCreateRequest del módulo de grupos de traducción.
 class ScanGroupCreateRequest(BaseModel):
     name: str = Field(..., min_length=2, max_length=100)
     description: str | None = None
@@ -62,7 +58,6 @@ class ScanGroupCreateRequest(BaseModel):
         return validate_http_url(value, field_label="La URL")
 
 
-# Define el esquema o componente ScanGroupUpdateRequest del módulo de grupos de traducción.
 class ScanGroupUpdateRequest(BaseModel):
     name: str | None = Field(default=None, min_length=2, max_length=100)
     description: str | None = None
@@ -84,7 +79,6 @@ class ScanGroupUpdateRequest(BaseModel):
         return validate_http_url(value, field_label="La URL")
 
 
-# Define el esquema o componente ScanGroupSummaryRead del módulo de grupos de traducción.
 class ScanGroupSummaryRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -98,7 +92,6 @@ class ScanGroupSummaryRead(BaseModel):
     is_active: bool
 
 
-# Define el esquema o componente ScanGroupDetailRead del módulo de grupos de traducción.
 class ScanGroupDetailRead(ScanGroupSummaryRead):
     banner_url: str | None = None
     website_url: str | None = None
@@ -109,24 +102,20 @@ class ScanGroupDetailRead(ScanGroupSummaryRead):
     members: list[ScanMemberRead] = Field(default_factory=list)
 
 
-# Define el esquema o componente ScanMemberUpsertRequest del módulo de grupos de traducción.
 class ScanMemberUpsertRequest(BaseModel):
     user_id: int = Field(..., gt=0)
     scan_role_id: int = Field(..., gt=0)
 
 
-# Define el esquema o componente ScanApplicationCreateRequest del módulo de grupos de traducción.
 class ScanApplicationCreateRequest(BaseModel):
     message: str | None = Field(default=None, max_length=1000)
 
 
-# Define el esquema o componente ScanApplicationReviewRequest del módulo de grupos de traducción.
 class ScanApplicationReviewRequest(BaseModel):
     status: Literal["approved", "rejected"]
     scan_role_id: int | None = Field(default=None, gt=0)
 
 
-# Define el esquema o componente ScanApplicationRead del módulo de grupos de traducción.
 class ScanApplicationRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

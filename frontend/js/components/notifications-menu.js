@@ -1,12 +1,4 @@
-// ============================================================================
-// ARCHIVO: notifications-menu.js
-// QUÉ HACE: Renderiza la campana de notificaciones, sus pestañas (Sistema y
-//           Actividad), conteo en vivo y acciones de lectura o borrado.
-// SECCIONES:
-//   1. Montaje del botón y panel de notificaciones
-//   2. Clasificación, formato de fechas y renderizado de lista
-//   3. Carga periódica y manejo de eventos del usuario
-// ============================================================================
+// Renderiza la campana de notificaciones, sus pestañas (Sistema y Actividad), conteo en vivo y acciones de lectura o borrado.
 
 import {
   deleteAllNotifications,
@@ -19,7 +11,7 @@ import {
 import { escapeHtml } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: MONTAJE DEL BOTÓN Y PANEL ===
+// Montaje del botón y panel
 export function initNotificationMenu(container) {
   container.insertAdjacentHTML(
     "afterbegin",
@@ -33,7 +25,7 @@ export function initNotificationMenu(container) {
           aria-controls="notificationPanel"
           aria-expanded="false"
         >
-          <span class="icon icon--bell" style="width: 18px; height: 18px;" aria-hidden="true"></span>
+          <span class="icon icon--bell icon--18" aria-hidden="true"></span>
           <span id="notificationUnreadBadge" class="notification-unread-badge" hidden></span>
         </button>
 
@@ -80,7 +72,7 @@ export function initNotificationMenu(container) {
   let isLoading = false;
   let errorMessage = "";
 
-  // === SECCIÓN 2: CLASIFICACIÓN, FECHAS Y RENDERIZADO ===
+  // Clasificación, fechas y renderizado
   function getCategory(notification) {
     if (notification.category === "system" || notification.category === "activity") {
       return notification.category;
@@ -213,7 +205,7 @@ export function initNotificationMenu(container) {
       .join("");
   }
 
-  // === SECCIÓN 3: CARGA PERIÓDICA Y EVENTOS ===
+  // Carga periódica y eventos
   async function refreshNotifications() {
     if (isLoading) return;
     isLoading = true;

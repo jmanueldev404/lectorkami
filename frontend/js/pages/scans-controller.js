@@ -1,10 +1,4 @@
-// ============================================================================
-// ARCHIVO: scans-controller.js
-// QUÉ HACE: Lista y busca equipos de scanlation en scans.html con paginación.
-// SECCIONES:
-//   1. Inicialización y referencias de búsqueda
-//   2. Renderizado de tarjetas y carga paginada de equipos
-// ============================================================================
+// Lista y busca equipos de scanlation en scans.
 
 import { fetchScanGroups } from "../api/scans-api.js";
 import { initPageShell } from "../components/app-shell.js";
@@ -12,7 +6,7 @@ import { createLoadingBar } from "../components/loading-indicator.js";
 import { createScanSkeletonCardsHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN ===
+// Inicialización
 initPageShell();
 
 const form = document.getElementById("scanSearchForm");
@@ -24,16 +18,16 @@ const searchButton = form.querySelector('button[type="submit"]');
 
 let searchText = new URLSearchParams(window.location.search).get("q") || "";
 let currentPage = 0;
-let isLoading = false;
+let activeController = null;
 
 searchInput.value = searchText;
 
-// === SECCIÓN 2: RENDERIZADO Y CARGA DE EQUIPOS ===
+// Renderizado y carga de equipos
 function renderScanGroup(group) {
   const name = escapeHtml(group.name);
   const safeLogo = safeHttpUrl(group.logo_url);
   const logo = safeLogo
-    ? `<img class="scan-group-logo" src="${escapeHtml(safeLogo)}" alt="" loading="lazy" />`
+    ? `<img class="scan-group-logo" src="${escapeHtml(safeLogo)}" alt="" loading="lazy" decoding="async" />`
     : `<span class="scan-group-logo scan-group-placeholder icon icon--scanlations" aria-hidden="true"></span>`;
   const verifiedLabel = group.is_verified
     ? '<span class="verified-label">Equipo verificado</span>'
@@ -57,12 +51,11 @@ function showStatus(message, isError = false) {
 }
 
 async function loadScanGroups(resetList) {
-  if (isLoading) return;
+  if (activeController) activeController.abort();
+  const controller = new AbortController();
+  activeController = controller;
 
-  isLoading = true;
   loadMoreButton.disabled = true;
-  searchInput.disabled = true;
-  searchButton.disabled = true;
 
   if (resetList) {
     currentPage = 0;
@@ -70,7 +63,9 @@ async function loadScanGroups(resetList) {
     scansGrid.innerHTML = "";
     scanStatus.textContent = "";
     scansGrid.innerHTML = createScanSkeletonCardsHtml(8);
+    document.querySelector(".scans-loading-bar")?.remove();
   } else {
+    document.querySelector(".scans-loading-bar")?.remove();
     scansGrid.insertAdjacentElement("beforebegin", createLoadingBar("loading-bar--spaced scans-loading-bar"));
   }
 
@@ -79,7 +74,9 @@ async function loadScanGroups(resetList) {
       page: currentPage + 1,
       pageSize: 16,
       q: searchText,
+      signal: controller.signal,
     });
+    if (activeController !== controller) return;
     const cards = result.items.map(renderScanGroup).join("");
 
     if (resetList) {
@@ -106,6 +103,7 @@ async function loadScanGroups(resetList) {
       );
     }
   } catch (error) {
+    if (error?.name === "AbortError" || activeController !== controller) return;
     if (resetList) {
       scansGrid.innerHTML = "";
       scansGrid.removeAttribute("aria-busy");
@@ -113,11 +111,11 @@ async function loadScanGroups(resetList) {
     showStatus(getFriendlyErrorMessage(error), true);
     loadMoreButton.hidden = true;
   } finally {
-    document.querySelector(".scans-loading-bar")?.remove();
-    isLoading = false;
-    loadMoreButton.disabled = false;
-    searchInput.disabled = false;
-    searchButton.disabled = false;
+    if (activeController === controller) {
+      document.querySelector(".scans-loading-bar")?.remove();
+      activeController = null;
+      loadMoreButton.disabled = false;
+    }
   }
 }
 

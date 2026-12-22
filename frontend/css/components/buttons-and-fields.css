@@ -1,16 +1,6 @@
-/* ==========================================================================
-   ARCHIVO: buttons-and-fields.css
-   QUÉ HACE: Define los controles reutilizables con estilo sobrio y limpio:
-             botones Turquesa/Superficie, encabezados de página, campos de texto
-             y mensajes de estado.
-   SECCIONES:
-     1. Botones principales, secundarios e iconográficos
-     2. Encabezados de página y enlaces de retorno
-     3. Campos de entrada, buscadores y mensajes de estado
-     4. Adaptación responsiva en móvil
-   ========================================================================== */
+/* Define los controles reutilizables con estilo sobrio y limpio: botones Turquesa/Superficie, encabezados de página, campos de texto y mensajes de estado. */
 
-/* === SECCIÓN 1: BOTONES PRINCIPALES, SECUNDARIOS E ICONOGRÁFICOS === */
+/* Botones principales, secundarios e iconográficos */
 .btn-solid-accent,
 .btn-outline-accent {
   display: inline-flex;
@@ -61,7 +51,7 @@
   cursor: not-allowed;
 }
 
-/* === SECCIÓN 2: ENCABEZADOS DE PÁGINA Y ENLACES === */
+/* Encabezados de página y enlaces */
 .page-heading {
   max-width: 720px;
   margin-bottom: 1.75rem;
@@ -127,7 +117,7 @@
   margin: 1.75rem auto 0;
 }
 
-/* === SECCIÓN 3: CAMPOS DE ENTRADA Y MENSAJES DE ESTADO === */
+/* Campos de entrada y mensajes de estado */
 .page-search-form {
   margin-bottom: 1rem;
 }
@@ -221,7 +211,7 @@
   color: var(--on-turquoise-container);
 }
 
-/* === SECCIÓN 4: ADAPTACIÓN RESPONSIVA === */
+/* Adaptación responsiva */
 @media (max-width: 640px) {
   .page-search-row {
     flex-direction: column;

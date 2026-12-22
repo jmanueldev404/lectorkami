@@ -1,19 +1,13 @@
-// ============================================================================
-// ARCHIVO: ranking-api.js
-// QUÉ HACE: Consulta al backend las listas de clasificación de obras (Top 100)
-//           por vistas, valoración, favoritos o tendencia.
-// SECCIONES:
-//   1. Consulta paginada al ranking de obras
-// ============================================================================
+// Consulta al backend listas de hasta 30 obras por criterio y periodo.
 
 import { apiRequest } from "./http-client.js";
 
-// === SECCIÓN 1: CONSULTA AL RANKING DE OBRAS ===
+// Consulta al ranking de obras
 export function fetchRankingWorks({
   metric = "views",
   period = "all",
   page = 1,
-  pageSize = 100,
+  pageSize = 30,
 } = {}) {
   const params = new URLSearchParams({
     metric,

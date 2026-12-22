@@ -246,7 +246,6 @@ async def get_scan_group_by_slug(db: AsyncSession, slug: str) -> ScanGroupDetail
     return _to_detail(group)
 
 
-# Crea un registro nuevo.
 async def create_scan_group(
     db: AsyncSession,
     data: ScanGroupCreateRequest,
@@ -303,7 +302,6 @@ async def create_scan_group(
     return _to_detail(loaded)
 
 
-# Actualiza un registro existente.
 async def update_scan_group(
     db: AsyncSession,
     group_id: int,
@@ -411,7 +409,6 @@ async def upsert_scan_member(
     return _to_detail(refreshed)
 
 
-# Elimina el registro indicado.
 async def remove_scan_member(
     db: AsyncSession,
     group_id: int,
@@ -448,7 +445,6 @@ async def remove_scan_member(
     await db.commit()
 
 
-# Crea un registro nuevo.
 async def create_application(
     db: AsyncSession,
     group_id: int,

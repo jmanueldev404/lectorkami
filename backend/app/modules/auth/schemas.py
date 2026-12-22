@@ -5,7 +5,6 @@ import uuid
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
-# Define el esquema o componente RegisterRequest del módulo de autenticación.
 class RegisterRequest(BaseModel):
     username: str = Field(..., min_length=3, max_length=50, pattern=r"^[a-zA-Z0-9_.-]+$")
     email: EmailStr
@@ -22,7 +21,6 @@ class RegisterRequest(BaseModel):
         return str(value).strip().lower()
 
 
-# Define el esquema o componente LoginRequest del módulo de autenticación.
 class LoginRequest(BaseModel):
     login: str = Field(..., min_length=3, max_length=255)
     password: str = Field(..., min_length=1, max_length=128)
@@ -33,7 +31,6 @@ class LoginRequest(BaseModel):
         return value.strip() if isinstance(value, str) else value
 
 
-# Define el esquema o componente RefreshTokenRequest del módulo de autenticación.
 class RefreshTokenRequest(BaseModel):
     refresh_token: str = Field(..., min_length=10)
 
@@ -53,12 +50,10 @@ class EmailVerificationConfirmRequest(BaseModel):
     token: str = Field(..., min_length=20, max_length=255)
 
 
-# Define el esquema o componente LogoutRequest del módulo de autenticación.
 class LogoutRequest(BaseModel):
     refresh_token: str = Field(..., min_length=10)
 
 
-# Define el esquema o componente PasswordResetRequest del módulo de autenticación.
 class PasswordResetRequest(BaseModel):
     email: EmailStr
 
@@ -68,13 +63,11 @@ class PasswordResetRequest(BaseModel):
         return str(value).strip().lower()
 
 
-# Define el esquema o componente PasswordResetConfirmRequest del módulo de autenticación.
 class PasswordResetConfirmRequest(BaseModel):
     token: str = Field(..., min_length=20, max_length=255)
     password: str = Field(..., min_length=8, max_length=128)
 
 
-# Define el esquema o componente TokenPairResponse del módulo de autenticación.
 # El refresh token viaja en una cookie HttpOnly y no se expone en el cuerpo JSON.
 class TokenPairResponse(BaseModel):
     access_token: str
@@ -82,7 +75,6 @@ class TokenPairResponse(BaseModel):
     expires_in: int
 
 
-# Define el esquema o componente UserReadResponse del módulo de autenticación.
 class UserReadResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -100,7 +92,6 @@ class UserReadResponse(BaseModel):
     created_at: datetime
 
 
-# Define el esquema o componente AuthResponse del módulo de autenticación.
 class AuthResponse(BaseModel):
     user: UserReadResponse
     tokens: TokenPairResponse

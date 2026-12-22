@@ -28,8 +28,8 @@ from app.shared.pagination import PaginatedResponse
 from app.shared.query import count_statement_rows
 from app.shared.serializers import build_storage_url
 from app.shared.storage_assets import (
-    delete_storage_object,
     list_storage_objects,
+    safe_delete_storage_objects,
     upload_storage_object,
 )
 from app.modules.scans.service import (
@@ -265,7 +265,6 @@ async def get_work_by_slug(
     return _to_detail(work, latest_chapter_number=latest_numbers.get(work.id))
 
 
-# Crea un registro nuevo.
 async def create_work(
     db: AsyncSession,
     data: WorkCreateRequest,
@@ -318,7 +317,6 @@ async def create_work(
     return _to_detail(loaded)
 
 
-# Actualiza un registro existente.
 async def update_work(
     db: AsyncSession,
     work_id: int,
@@ -426,7 +424,6 @@ async def list_scan_group_works(
     ]
 
 
-# Carga el recurso indicado.
 async def upload_work_asset(
     db: AsyncSession,
     work_id: int,
@@ -473,17 +470,11 @@ async def upload_work_asset(
     except Exception:
         await db.rollback()
         if object_key != old_key:
-            try:
-                await anyio.to_thread.run_sync(delete_storage_object, object_key)
-            except Exception:
-                logger.exception("No se pudo limpiar el asset recién subido %s tras fallo de BD", object_key)
+            await safe_delete_storage_objects([object_key], context="rollback de asset de obra")
         raise
 
-    if old_key and old_key != object_key and not old_key.startswith(("http://", "https://")):
-        try:
-            await anyio.to_thread.run_sync(delete_storage_object, old_key)
-        except Exception:
-            logger.exception("No se pudo limpiar el asset anterior de la obra %s", work_id)
+    if old_key and old_key != object_key:
+        await safe_delete_storage_objects([old_key], context=f"reemplazo de asset obra {work_id}")
     await invalidate_content_cache()
     refreshed = await _load_work(db, work_id)
     assert refreshed is not None

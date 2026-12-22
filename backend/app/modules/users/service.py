@@ -8,7 +8,7 @@ from app.core.logging import get_logger
 from app.models.auth import User
 from app.modules.users.schemas import PublicUserProfileRead, UserProfileUpdateRequest
 from app.shared.serializers import build_storage_url
-from app.shared.storage_assets import delete_storage_object, upload_storage_object
+from app.shared.storage_assets import safe_delete_storage_objects, upload_storage_object
 from app.utils.files import build_asset_key, validate_image_upload
 
 logger = get_logger(__name__)
@@ -36,7 +36,6 @@ async def get_user_by_username(db: AsyncSession, username: str) -> PublicUserPro
     return _to_public_profile(user)
 
 
-# Actualiza un registro existente.
 async def update_my_profile(
     db: AsyncSession,
     user: User,
@@ -51,7 +50,6 @@ async def update_my_profile(
     return _to_public_profile(user)
 
 
-# Carga el recurso indicado.
 async def upload_user_asset(
     db: AsyncSession,
     user: User,
@@ -81,17 +79,11 @@ async def upload_user_asset(
         await db.commit()
     except Exception:
         await db.rollback()
-        try:
-            await anyio.to_thread.run_sync(delete_storage_object, object_key)
-        except Exception:
-            logger.exception("No se pudo limpiar el asset recién subido %s tras fallo de BD", object_key)
+        await safe_delete_storage_objects([object_key], context="rollback de asset de usuario")
         raise
 
     if old_key and old_key != object_key:
-        try:
-            await anyio.to_thread.run_sync(delete_storage_object, old_key)
-        except Exception:
-            logger.exception("No se pudo limpiar el asset anterior del usuario %s", user.id)
+        await safe_delete_storage_objects([old_key], context=f"reemplazo de asset usuario {user.id}")
 
     await db.refresh(user)
     return _to_public_profile(user)

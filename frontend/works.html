@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- === SECCIÓN: METADATOS Y FUENTES === -->
+    <!-- Metadatos y fuentes -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0e17" />
     <title>Catálogo — LectorKami</title>
-    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,20 +14,22 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
     />
 
-    <!-- === SECCIÓN: ESTILOS BASE, ESTRUCTURA Y CATÁLOGO === -->
+    <!-- Estilos base, estructura y catálogo -->
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
     <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
     <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
-    <link rel="stylesheet" href="./css/layout/account-and-notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/notifications-menu.css" />
+    <link rel="stylesheet" href="./css/layout/account-menu.css" />
+    <link rel="stylesheet" href="./css/layout/ranking-drawer.css" />
     <link rel="stylesheet" href="./css/layout/footer.css" />
     <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
     <link rel="stylesheet" href="./css/components/work-cards.css" />
     <link rel="stylesheet" href="./css/pages/catalog-and-scans-page.css" />
   </head>
   <body>
-    <!-- === SECCIÓN: MARCO COMPARTIDO DE LA APLICACIÓN === -->
+    <!-- Marco compartido de la aplicación -->
     <div id="appShell" class="app-shell sidebar-collapsed">
       <aside id="appSidebarMount" class="app-sidebar"></aside>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
@@ -35,26 +37,29 @@
       <div class="app-main-wrapper">
         <header id="appHeaderMount" class="app-header"></header>
 
-        <!-- === SECCIÓN: CONTENIDO DEL CATÁLOGO === -->
+        <!-- Contenido del catálogo -->
         <main class="app-content interior-page">
           <div class="page-container">
-            <header class="page-heading">
+            <header class="page-heading catalog-page-heading">
               <p class="page-kicker">Explora el santuario</p>
               <h1 class="page-title">Catálogo</h1>
               <p class="page-intro">Busca historias por título o autor y combina filtros para encontrar tu próxima lectura.</p>
             </header>
 
             <section class="catalog-toolbar" aria-label="Búsqueda y filtros del catálogo">
-              <form id="workSearchForm" class="page-search-form">
-                <label for="workSearchInput">¿Qué te gustaría leer?</label>
-                <div class="page-search-row">
-                  <input
-                    id="workSearchInput"
-                    name="q"
-                    type="search"
-                    maxlength="200"
-                    placeholder="Escribe un título o autor"
-                  />
+              <form id="workSearchForm" class="catalog-search-form">
+                <div class="catalog-search-row">
+                  <div class="catalog-search-field">
+                    <span class="icon icon--search icon--18" aria-hidden="true"></span>
+                    <input
+                      id="workSearchInput"
+                      name="q"
+                      type="search"
+                      maxlength="200"
+                      aria-label="Buscar por título o autor"
+                      placeholder="Buscar por título o autor..."
+                    />
+                  </div>
                   <button type="submit" class="btn-solid-accent">Buscar</button>
                 </div>
 
@@ -85,12 +90,12 @@
                   <label class="catalog-filter">
                     <span>Género</span>
                     <select id="workGenreFilter" name="genre">
-                      <option value="">Todos los géneros</option>
+                      <option value="">Todos</option>
                     </select>
                   </label>
 
                   <label class="catalog-filter">
-                    <span>Ordenar por</span>
+                    <span>Ordenar</span>
                     <select id="workSortFilter" name="sort">
                       <option value="latest">Más recientes</option>
                       <option value="popular">Más populares</option>
@@ -105,8 +110,11 @@
             </section>
 
             <div class="catalog-status-bar">
-              <p id="worksStatus" class="page-status" aria-live="polite"></p>
-              <button id="clearCatalogFilters" type="button" class="btn-outline-accent" hidden>
+              <div class="catalog-status-left">
+                <p id="worksStatus" class="page-status" aria-live="polite"></p>
+                <div id="catalogActiveChips" class="catalog-active-chips" aria-label="Filtros activos"></div>
+              </div>
+              <button id="clearCatalogFilters" type="button" class="catalog-clear-link" hidden>
                 Limpiar filtros
               </button>
             </div>
@@ -122,7 +130,7 @@
       </div>
     </div>
 
-    <!-- === SECCIÓN: CONTROLADOR DE LA PÁGINA === -->
+    <!-- Controlador de la página -->
     <script type="module" src="./js/pages/catalog-controller.js"></script>
   </body>
 </html>

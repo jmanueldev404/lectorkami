@@ -145,7 +145,6 @@ async def upsert_library_entry(
     return _to_library_read(loaded, latest_chapter_number=latest_numbers.get(data.work_id))
 
 
-# Elimina el registro indicado.
 async def remove_library_entry(
     db: AsyncSession,
     user_id: int,

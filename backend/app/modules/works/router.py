@@ -137,7 +137,6 @@ async def read_work(
     return await get_work_by_slug(db, slug)
 
 
-# Carga el recurso indicado.
 @router.post("/{work_id}/assets", response_model=WorkDetailRead)
 async def upload_work_asset_file(
     work_id: int,
@@ -158,7 +157,6 @@ async def upload_work_asset_file(
     )
 
 
-# Crea un registro nuevo.
 @router.post(
     "",
     response_model=WorkDetailRead,

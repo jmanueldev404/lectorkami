@@ -1,13 +1,6 @@
-// ============================================================================
-// ARCHIVO: carousel-gestures.js
-// QUÉ HACE: Habilita el arrastre con ratón y deslizamiento táctil horizontal en
-//           cualquier carrusel sin interferir con clics en enlaces o botones.
-// SECCIONES:
-//   1. Constantes de umbral y cálculo de dirección
-//   2. Enlace de eventos de puntero (ratón) y tacto (pantalla táctil)
-// ============================================================================
+// Habilita el arrastre con ratón y deslizamiento táctil horizontal en cualquier carrusel sin interferir con clics en enlaces o botones.
 
-// === SECCIÓN 1: CONSTANTES DE UMBRAL Y DIRECCIÓN ===
+// Constantes de umbral y dirección
 const DRAG_THRESHOLD = 5;
 const SWIPE_THRESHOLD = 45;
 
@@ -16,7 +9,7 @@ function getSwipeDirection(distance) {
   return distance < 0 ? 1 : -1;
 }
 
-// === SECCIÓN 2: CONTROLADOR DE GESTOS REUTILIZABLE ===
+// Controlador de gestos reutilizable
 export function bindCarouselGestures(
   element,
   { ignoreSelector, onDragStart, onDrag, onDragEnd, onSwipe } = {},

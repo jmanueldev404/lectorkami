@@ -1,15 +1,6 @@
-/* ==========================================================================
-   ARCHIVO: profile-page.css
-   QUÉ HACE: Estiliza la página de perfil (profile.html) con banner Obsidiana,
-             avatar circular bordeado en oro y paneles de cuenta.
-   SECCIONES:
-     1. Contenedor de ancho completo y banner panorámico
-     2. Identidad del lector, avatar circular y biografía
-     3. Paneles de edición de imágenes y presentación
-     4. Ajuste responsivo en móvil
-   ========================================================================== */
+/* Estilos de la página de perfil (profile.html). */
 
-/* === SECCIÓN 1: CONTENEDOR Y BANNER === */
+/* Contenedor y banner */
 .profile-content-shell {
   width: 100%;
   max-width: none;
@@ -79,7 +70,7 @@
   gap: 0.7rem;
 }
 
-/* === SECCIÓN 2: IDENTIDAD Y AVATAR === */
+/* Identidad y avatar */
 .profile-banner-identity {
   display: flex;
   flex-direction: column;
@@ -200,7 +191,7 @@
   white-space: pre-wrap;
 }
 
-/* === SECCIÓN 3: INFORMACIÓN PÚBLICA DEL PERFIL === */
+/* Información pública del perfil */
 .profile-information-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -314,7 +305,7 @@
   font-weight: 600;
 }
 
-/* === SECCIÓN 4: PANEL DE EDICIÓN PROPIA === */
+/* Panel de edición propia */
 .profile-editor-panel {
   display: grid;
   width: 100%;
@@ -494,7 +485,7 @@
   background: var(--surface-container);
 }
 
-/* === SECCIÓN 5: AJUSTE RESPONSIVO === */
+/* Ajuste responsivo */
 @media (max-width: 720px) {
   .profile-verification-notice,
   .account-verification-state {

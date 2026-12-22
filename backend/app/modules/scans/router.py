@@ -75,7 +75,6 @@ async def read_scan_group(
     return await get_scan_group_by_slug(db, slug)
 
 
-# Crea un registro nuevo.
 @router.post(
     "",
     response_model=ScanGroupDetailRead,
@@ -111,7 +110,6 @@ async def save_group_member(
     return await upsert_scan_member(db, group_id, current_user, data)
 
 
-# Elimina el registro indicado.
 @router.delete("/{group_id}/members/{member_user_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_group_member(
     group_id: int,

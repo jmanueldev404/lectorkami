@@ -1,13 +1,6 @@
-// ============================================================================
-// ARCHIVO: html-url-helpers.js
-// QUÉ HACE: Provee utilidades seguras para escapar texto antes de insertarlo en
-//           HTML, validar enlaces HTTP(S) y generar esqueletos de carga.
-// SECCIONES:
-//   1. Saneamiento de texto y validación de URLs
-//   2. Generadores de esqueletos de carga (tarjetas y ranking)
-// ============================================================================
+// Provee utilidades seguras para escapar texto antes de insertarlo en HTML, validar enlaces HTTP(S) y generar esqueletos de carga.
 
-// === SECCIÓN 1: SANEAMIENTO DE TEXTO Y VALIDACIÓN DE URLS ===
+// Saneamiento de texto y validación de urls
 export function escapeHtml(value = "") {
   return String(value).replaceAll(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -34,7 +27,7 @@ export function safeHttpUrl(value) {
   return "";
 }
 
-// === SECCIÓN 2: GENERADORES DE ESQUELETOS DE CARGA ===
+// Generadores de esqueletos de carga
 export function createSkeletonCardsHtml(count = 8) {
   return Array.from({ length: count }, () => `
     <div class="skeleton-card" aria-hidden="true">
@@ -58,6 +51,7 @@ export function createRankingSkeletonHtml(count = 5) {
     <div class="skeleton-ranking-list" aria-hidden="true">
       ${Array.from({ length: count }, () => `
         <div class="skeleton-ranking-row">
+          <div class="skeleton-ranking-pos"></div>
           <div class="skeleton-ranking-thumb"></div>
           <div class="skeleton-ranking-lines">
             <span></span>

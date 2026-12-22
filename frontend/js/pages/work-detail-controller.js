@@ -1,12 +1,4 @@
-// ============================================================================
-// ARCHIVO: work-detail-controller.js
-// QUÉ HACE: Carga la ficha completa de una obra (work-detail.html), muestra un acceso
-//           directo al último capítulo disponible y pagina su lista de capítulos.
-// SECCIONES:
-//   1. Inicialización y renderizado de la ficha técnica con fondo ambiental
-//   2. Renderizado y carga paginada de capítulos
-//   3. Flujo principal de carga de la página
-// ============================================================================
+// Carga la ficha completa de una obra (work-detail.html).
 
 import { fetchWorkChapters } from "../api/chapters-api.js";
 import { fetchWorkBySlug, fetchWorks } from "../api/works-api.js";
@@ -22,7 +14,7 @@ import { createChapterSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/htm
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 import { hasSession } from "../storage/session-store.js";
 
-// === SECCIÓN 1: INICIALIZACIÓN Y FICHA DE OBRA ===
+// Inicialización y ficha de obra
 initPageShell();
 
 const workContent = document.getElementById("workContent");
@@ -48,7 +40,7 @@ function renderWorkDetails(item) {
   const safeBackdrop = safeHttpUrl(item.banner_url) || safeCover;
 
   const backdropHtml = safeBackdrop
-    ? `<div class="work-detail-backdrop" style="background-image: url('${escapeHtml(safeBackdrop)}')" aria-hidden="true"></div>`
+    ? `<div class="work-detail-backdrop" aria-hidden="true"></div>`
     : "";
 
   const coverHtml = safeCover
@@ -125,6 +117,11 @@ function renderWorkDetails(item) {
     </section>
   `;
 
+  if (safeBackdrop) {
+    const backdropEl = workContent.querySelector(".work-detail-backdrop");
+    if (backdropEl) backdropEl.style.backgroundImage = `url(${JSON.stringify(safeBackdrop)})`;
+  }
+
   workSynopsisPanel.innerHTML = `
     <div class="work-panel-heading">
       <div class="work-panel-title-group">
@@ -179,7 +176,7 @@ function renderWorkDetails(item) {
   workDetailLayout.hidden = false;
 }
 
-// === SECCIÓN 2: LISTA PAGINADA DE CAPÍTULOS ===
+// Lista paginada de capítulos
 function renderChapter(chapter) {
   const chapterNumber = String(chapter.chapter_number ?? "");
   const title = escapeHtml(chapter.title || `Capítulo ${chapterNumber}`);
@@ -222,7 +219,7 @@ function updateQuickReadAction(chapter = latestChapter) {
     <a class="btn-solid-accent work-read-button" href="${escapeHtml(href)}">
       <span class="icon icon--catalog" aria-hidden="true"></span>
       ${actionLabel}
-      <span class="icon icon--arrow-right" style="width: 15px; height: 15px;" aria-hidden="true"></span>
+      <span class="icon icon--arrow-right icon--15" aria-hidden="true"></span>
     </a>
   `;
 }
@@ -290,7 +287,7 @@ function renderRelatedWork(item) {
   const cover = safeHttpUrl(item.cover_url);
   const ratingCount = Number(item.rating_count || 0);
   const coverHtml = cover
-    ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" />`
+    ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" decoding="async" />`
     : '<span class="related-work-fallback">Sin portada</span>';
   const rating = ratingCount > 0 ? `★ ${Number(item.rating_avg || 0).toFixed(1)}` : "Sin valoraciones";
 
@@ -331,7 +328,7 @@ async function loadRelatedWorks(item) {
   }
 }
 
-// === SECCIÓN 3: CARGA PRINCIPAL ===
+// Carga principal
 async function loadWorkPage() {
   if (!slug) {
     workContent.innerHTML =

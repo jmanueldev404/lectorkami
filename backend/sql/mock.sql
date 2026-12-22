@@ -26,7 +26,7 @@ ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO users (id, username, email, hashed_password, is_active, is_verified, email_verified, avatar_url, banner_url)
 OVERRIDING SYSTEM VALUE VALUES
-    (1, 'manuel7xs', 'manuel7xs@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$PfLZwyoPAv/rl4sDGprmLg$DQiCSysgYFHWdXPCWXUBym9iARCR5yR6mwWOXuQjsKg', true, true, false, 'https://s2.cdnlxd.xyz/avatars/gqjoqnqwzqr3z42t_1787169934547.webp?v=1787169934793', 'https://picsum.photos/seed/lectorkami-banner/1200/500'),
+    (1, 'manuel7xs', 'manuel7xs@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$PfLZwyoPAv/rl4sDGprmLg$DQiCSysgYFHWdXPCWXUBym9iARCR5yR6mwWOXuQjsKg', true, true, false, 'https://s2.cdnlxd.xyz/avatars/gqjoqnqwzqr3z42t_1787169934547.webp?v=1787169934793', 'https://yumezone.page/assets/images/shop/banner4.webp'),
     (2, 'scanmaster', 'scan@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
     (3, 'lector01', 'lector01@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
     (4, 'lector02', 'lector02@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
