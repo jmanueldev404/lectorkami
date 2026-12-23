@@ -46,16 +46,19 @@
             </header>
 
             <section class="catalog-toolbar" aria-label="Buscador de equipos">
-              <form id="scanSearchForm" class="page-search-form">
-                <label for="scanSearchInput">Buscar un equipo</label>
-                <div class="page-search-row">
-                  <input
-                    id="scanSearchInput"
-                    name="q"
-                    type="search"
-                    maxlength="100"
-                    placeholder="Escribe el nombre de un equipo"
-                  />
+              <form id="scanSearchForm" class="catalog-search-form">
+                <div class="catalog-search-row">
+                  <div class="catalog-search-field">
+                    <span class="icon icon--search icon--18" aria-hidden="true"></span>
+                    <input
+                      id="scanSearchInput"
+                      name="q"
+                      type="search"
+                      maxlength="100"
+                      aria-label="Buscar un equipo"
+                      placeholder="Buscar un equipo..."
+                    />
+                  </div>
                   <button type="submit" class="btn-solid-accent">Buscar</button>
                 </div>
               </form>

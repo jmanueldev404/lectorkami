@@ -170,14 +170,12 @@ function initAccountMenu(container) {
                    ${memberSince ? `<span class="pm-since"><span class="icon icon--calendar" aria-hidden="true"></span><span>Desde ${escapeHtml(memberSince)}</span></span>` : ""}
                  </div>
                </div>
-               ${accountId ? `<section class="pm-section" aria-label="ID de cuenta">
-                 <span class="pm-label">ID de cuenta</span>
-                 <button class="pm-id-box" type="button" data-copy-account-id data-account-id="${escapeHtml(accountId)}" title="Copiar ID de cuenta" aria-label="Copiar ID de cuenta">
-                   <code>${escapeHtml(accountId)}</code>
-                   <span class="icon icon--copy pm-copy-icon" aria-hidden="true"></span>
-                 </button>
-                 <span class="pm-copy-status" role="status" aria-live="polite" hidden></span>
-               </section>` : ""}
+               ${accountId ? `<button class="pm-id-box" type="button" data-copy-account-id data-account-id="${escapeHtml(accountId)}" title="Copiar ID de cuenta" aria-label="Copiar ID de cuenta">
+                 <span class="pm-label">ID</span>
+                 <code>${escapeHtml(accountId)}</code>
+                 <span class="icon icon--copy pm-copy-icon" aria-hidden="true"></span>
+               </button>
+               <span class="pm-copy-status" role="status" aria-live="polite" hidden></span>` : ""}
                ${bio ? `<p class="pm-bio">${escapeHtml(bio)}</p>` : ""}
              </div>
              <div class="pm-divider" aria-hidden="true"></div>

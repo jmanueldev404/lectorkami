@@ -45,7 +45,7 @@ CREATE TABLE roles (
 
 CREATE TABLE users (
     id               INTEGER      GENERATED ALWAYS AS IDENTITY NOT NULL,
-    uuid             UUID         NOT NULL DEFAULT gen_random_uuid(),
+    uuid             VARCHAR(16)  NOT NULL DEFAULT upper(substring(replace(gen_random_uuid()::text, '-', ''), 1, 16)),
     username         CITEXT       NOT NULL,
     email            CITEXT       NOT NULL,
     hashed_password  VARCHAR(255) NOT NULL,
@@ -61,6 +61,7 @@ CREATE TABLE users (
     CONSTRAINT users_uuid_key      UNIQUE (uuid),
     CONSTRAINT users_username_key  UNIQUE (username),
     CONSTRAINT users_email_key     UNIQUE (email),
+    CONSTRAINT users_uuid_hex_chk  CHECK (uuid ~ '^[0-9A-F]{16}$'),
     CONSTRAINT users_username_len  CHECK (char_length(username) <= 50),
     CONSTRAINT users_email_len     CHECK (char_length(email) <= 255)
 );

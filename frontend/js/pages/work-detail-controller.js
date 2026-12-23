@@ -177,8 +177,12 @@ function renderWorkDetails(item) {
 }
 
 // Lista paginada de capítulos
+function formatChapterNumber(value) {
+  return String(value ?? "").replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
+}
+
 function renderChapter(chapter) {
-  const chapterNumber = String(chapter.chapter_number ?? "");
+  const chapterNumber = formatChapterNumber(chapter.chapter_number);
   const title = escapeHtml(chapter.title || `Capítulo ${chapterNumber}`);
   const publishedAt = chapter.published_at ? new Date(chapter.published_at) : null;
   const publishedLabel =
@@ -214,7 +218,7 @@ function updateQuickReadAction(chapter = latestChapter) {
   const href = `./reader.html?work=${encodeURIComponent(work.slug)}&chapter=${encodeURIComponent(targetChapterId)}`;
   const actionLabel = resumeChapterId
     ? "Continuar leyendo"
-    : `Leer capítulo ${escapeHtml(chapter.chapter_number)}`;
+    : `Leer capítulo ${escapeHtml(formatChapterNumber(chapter.chapter_number))}`;
   quickActions.innerHTML = `
     <a class="btn-solid-accent work-read-button" href="${escapeHtml(href)}">
       <span class="icon icon--catalog" aria-hidden="true"></span>

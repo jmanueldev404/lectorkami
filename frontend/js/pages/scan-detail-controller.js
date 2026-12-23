@@ -45,37 +45,44 @@ function renderScanGroup(group) {
     ? `
         <ul class="scan-member-list">
           ${group.members
-            .map(
-              (member) => `
-                <li>
-                  <span>${escapeHtml(member.user?.username || "Integrante")}</span>
-                  <span>${escapeHtml(member.scan_role?.display_name || "")}</span>
-                </li>
-              `,
-            )
+            .map((member) => {
+              const username = member.user?.username || "Integrante";
+              const role = member.scan_role?.display_name || "";
+              const inner = `
+                <span class="scan-member-name">${escapeHtml(username)}</span>
+                <span class="scan-member-role">${escapeHtml(role)}</span>
+              `;
+              return member.user?.username
+                ? `<li><a class="scan-member-link" href="./profile.html?username=${encodeURIComponent(member.user.username)}">${inner}</a></li>`
+                : `<li><div class="scan-member-link">${inner}</div></li>`;
+            })
             .join("")}
         </ul>
       `
     : '<p class="page-status">Este equipo aún no ha presentado a sus integrantes.</p>';
 
+  const linksHtml = [
+    externalLink(group.website_url, "Visitar sitio"),
+    externalLink(group.discord_url, "Comunidad"),
+    externalLink(group.donation_url, "Apoyar al equipo"),
+  ]
+    .filter(Boolean)
+    .join("");
+
   container.innerHTML = `
     <article class="scan-group-detail">
       ${banner}
       <div class="scan-group-detail-heading">
-        ${logo}
-        <div>
+        ${logo || '<span class="scan-group-logo scan-group-placeholder icon icon--scanlations" aria-hidden="true"></span>'}
+        <div class="scan-group-detail-title">
           <h1 class="page-title">${escapeHtml(group.name)}</h1>
           ${verified}
         </div>
       </div>
-      <p class="page-intro">${escapeHtml(group.description || "Este equipo aún no agregó una descripción.")}</p>
-      <div class="scan-group-links">
-        ${externalLink(group.website_url, "Visitar sitio")}
-        ${externalLink(group.discord_url, "Comunidad")}
-        ${externalLink(group.donation_url, "Apoyar al equipo")}
-      </div>
-      <section class="page-section">
-        <h2 class="section-title">Integrantes</h2>
+      <p class="scan-group-detail-description">${escapeHtml(group.description || "Este equipo aún no agregó una descripción.")}</p>
+      ${linksHtml ? `<div class="scan-group-links">${linksHtml}</div>` : ""}
+      <section class="scan-members-section">
+        <h2 class="scan-members-title">Integrantes</h2>
         ${memberList}
       </section>
     </article>

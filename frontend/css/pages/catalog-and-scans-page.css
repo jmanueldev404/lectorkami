@@ -191,143 +191,201 @@
   }
 }
 
-/* Tarjetas de scanlation */
+/* Directorio editorial de scanlation */
 .scan-groups-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 1rem;
-}
-
-.scan-group-card,
-.scan-group-detail {
-  padding: 1.25rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface-container);
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 0.25rem 1.75rem;
 }
 
 .scan-group-card {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
+  padding: 1.15rem 0.5rem;
+  margin-inline: -0.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+  border-radius: 0;
+  background: transparent;
   color: inherit;
   text-decoration: none;
-  transition: border-color var(--transition-state), transform var(--transition-surface);
+  transition: background-color var(--transition-state), padding-inline var(--transition-state);
 }
 
 .scan-group-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--turquoise);
+  border-radius: 10px;
+  border-bottom-color: transparent;
+  background-color: rgba(22, 31, 48, 0.55);
+  padding-inline: 0.85rem;
 }
 
 .scan-group-logo {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 12px;
   object-fit: cover;
   background-color: var(--surface-container-high);
 }
 
 .scan-group-placeholder {
-  padding: 0.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0.85rem;
   color: var(--turquoise);
 }
 
 .scan-group-name {
   margin: 0;
   color: var(--on-surface);
+  font-family: var(--font-headline);
   font-size: 16px;
   font-weight: 600;
+  transition: color var(--transition-state);
+}
+
+.scan-group-card:hover .scan-group-name {
+  color: var(--on-turquoise-container);
 }
 
 .scan-group-description {
-  margin: 0.4rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--on-surface-variant);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
 }
 
 .verified-label {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 0.55rem;
-  padding: 0.2rem 0.6rem;
+  margin: 0.5rem 0 0;
+  padding: 0.18rem 0.55rem;
   border-radius: var(--radius-full);
   background-color: var(--turquoise-container);
   color: var(--on-turquoise-container);
   font-family: var(--font-label);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-/* Detalle de equipo e integrantes */
+/* Detalle editorial de equipo e integrantes */
 .scan-group-detail {
-  margin-top: 0.5rem;
-  padding: clamp(1.15rem, 3vw, 1.75rem);
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .scan-group-banner {
+  display: block;
   width: 100%;
-  max-height: 280px;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
+  max-height: 260px;
+  margin-bottom: 1.75rem;
+  border-radius: 14px;
   object-fit: cover;
 }
 
 .scan-group-detail-heading {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .scan-group-detail-heading .scan-group-logo {
-  flex: 0 0 68px;
-  width: 68px;
-  height: 68px;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+}
+
+.scan-group-detail-title {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.scan-group-detail-title .page-title {
+  margin: 0;
+}
+
+.scan-group-detail-description {
+  max-width: 68ch;
+  margin: 1.15rem 0 0;
+  color: var(--text-soft);
+  font-size: 14.5px;
+  line-height: 1.7;
 }
 
 .scan-group-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.scan-members-section {
+  margin-top: 2.5rem;
+}
+
+.scan-members-title {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .scan-member-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 0 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .scan-member-list li {
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.scan-member-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
-  font-size: 14px;
-  font-weight: 500;
+  padding: 0.85rem 0.4rem;
+  margin-inline: -0.4rem;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--transition-state), padding-inline var(--transition-state);
 }
 
-.scan-member-list li span:last-child {
+a.scan-member-link:hover {
+  background-color: rgba(22, 31, 48, 0.55);
+  padding-inline: 0.7rem;
+}
+
+.scan-member-name {
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.scan-member-role {
   color: var(--turquoise);
   font-family: var(--font-label);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
