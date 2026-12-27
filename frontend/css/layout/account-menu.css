@@ -59,77 +59,77 @@
 
 .account-menu-panel {
   position: absolute;
-  top: calc(100% + 0.65rem);
+  top: calc(100% + 0.6rem);
   right: 0;
   z-index: 45;
-  width: min(340px, calc(100vw - 1.5rem));
-  max-height: min(600px, calc(100dvh - var(--header-height) - 1rem));
+  width: min(304px, calc(100vw - 1.5rem));
+  max-height: min(560px, calc(100dvh - var(--header-height) - 1rem));
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  background-color: var(--surface-container);
-  box-shadow:
-    0 24px 48px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--outline-variant);
+  border-radius: 14px;
+  background-color: var(--obsidian);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.56);
   color: var(--on-surface);
 }
 
 .pm-body {
-  padding: 18px 20px;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem 0.9rem;
 }
 
 .pm-header {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.8rem;
   min-width: 0;
-  margin-bottom: 18px;
+  margin: 0;
 }
 
 .pm-avatar-wrap {
-  width: 64px;
-  height: 64px;
-  flex: 0 0 64px;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
   padding: 2px;
   border-radius: 50%;
   background: var(--turquoise);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
 }
 
 .pm-identity {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .pm-name-row {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .pm-username {
   overflow: hidden;
   color: var(--on-surface);
-  font-size: 1rem;
+  font-family: var(--font-headline);
+  font-size: 0.94rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .pm-verified {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 
 .pm-email {
   overflow: hidden;
-  color: rgba(203, 213, 225, 0.72);
-  font-size: 0.76rem;
+  color: var(--on-surface-variant);
+  font-size: 0.74rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -137,31 +137,26 @@
 .pm-since {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   margin-top: 2px;
-  color: rgba(148, 163, 184, 0.72);
-  font-size: 0.7rem;
+  color: rgba(168, 171, 183, 0.72);
+  font-size: 0.68rem;
 }
 
 .pm-since .icon {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
-}
-
-.pm-section {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 13px;
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
 }
 
 .pm-label {
-  color: rgba(148, 163, 184, 0.72);
-  font-size: 0.63rem;
-  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  opacity: 0.75;
 }
 
 .pm-id-box {
@@ -169,58 +164,59 @@
   width: 100%;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  background: var(--surface-container-high);
-  color: var(--on-surface);
+  gap: 8px;
+  padding: 0.48rem 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(22, 31, 48, 0.65);
+  color: var(--text-soft);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--transition-state), border-color var(--transition-state);
+  transition: background-color var(--transition-state), color var(--transition-state);
 }
 
 .pm-id-box:hover,
 .pm-id-box:focus-visible {
-  border-color: rgba(20, 184, 166, 0.38);
   outline: none;
-  background: var(--surface-variant);
+  background: rgba(20, 184, 166, 0.12);
+  color: var(--on-turquoise-container);
 }
 
 .pm-id-box code {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   color: inherit;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-overflow: ellipsis;
   white-space: nowrap;
   user-select: all;
 }
 
 .pm-copy-icon {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
-  color: rgba(148, 163, 184, 0.75);
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  color: var(--on-surface-variant);
   transition: color var(--transition-state);
 }
 
-.pm-since .icon {
-  width: 12px;
-  height: 12px;
+.pm-id-box:hover .pm-copy-icon {
+  color: var(--turquoise);
 }
 
 .pm-action-icon {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   opacity: 0.8;
 }
 
 .pm-id-box.is-copied {
-  border-color: rgba(20, 184, 166, 0.5);
-  background: rgba(20, 184, 166, 0.08);
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--on-turquoise-container);
 }
 
 .pm-id-box.is-copied .pm-copy-icon {
@@ -228,18 +224,18 @@
 }
 
 .pm-copy-status {
-  min-height: 1rem;
-  margin: -0.4rem 0 0;
-  color: var(--on-turquoise-container);
-  font-size: 0.68rem;
+  margin: -0.55rem 0 0;
+  color: var(--turquoise);
+  font-size: 0.67rem;
+  font-weight: 600;
 }
 
 .pm-bio {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  color: rgba(203, 213, 225, 0.82);
-  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+  font-size: 0.76rem;
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -247,28 +243,28 @@
 
 .pm-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--outline-variant);
 }
 
 .pm-actions {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px;
+  padding: 0.45rem;
 }
 
 .pm-action {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 9px;
+  padding: 0.55rem 0.7rem;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
-  color: rgba(241, 245, 249, 0.9);
+  color: var(--text-soft);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   text-align: left;
   text-decoration: none;
@@ -277,16 +273,16 @@
 }
 
 .pm-action svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
   opacity: 0.78;
 }
 
 .pm-action:hover,
 .pm-action:focus-visible {
   outline: none;
-  background: rgba(255, 255, 255, 0.055);
+  background: rgba(22, 31, 48, 0.7);
   color: var(--on-surface);
 }
 
@@ -296,23 +292,23 @@
 
 .pm-logout:hover,
 .pm-logout:focus-visible {
-  background: rgba(244, 63, 94, 0.1);
+  background: rgba(244, 63, 94, 0.12);
   color: var(--on-ruby-container);
 }
 
 .pm-status {
   margin: 0;
-  padding: 1rem 20px;
-  color: rgba(203, 213, 225, 0.78);
+  padding: 0.85rem 1.05rem;
+  color: var(--on-surface-variant);
   font-size: 0.78rem;
 }
 
 @media (max-width: 400px) {
   .account-menu-panel {
-    width: min(340px, calc(100vw - 1rem));
+    width: min(304px, calc(100vw - 1rem));
   }
 
   .pm-body {
-    padding-inline: 16px;
+    padding-inline: 0.9rem;
   }
 }

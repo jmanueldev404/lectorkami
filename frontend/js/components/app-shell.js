@@ -1,7 +1,7 @@
 // Construye e inicializa el marco compartido de LectorKami (menú lateral fijo tipo overlay, cabecera con emblema torii y buscador, cajón de Top ranking y pie de página).
 
 import { initColombiaClock } from "./colombia-clock.js";
-import { initHeader } from "./topbar-search.js";
+import { initHeader } from "./header-search.js";
 import { initSidebar } from "./sidebar.js";
 import { initRankingDrawer } from "./ranking-drawer.js";
 import { CURRENT_RELEASE } from "../data/releases.js";
@@ -167,6 +167,13 @@ function buildFooterHtml() {
         <a href="./works.html">Catálogo</a>
         <a href="./scans.html">Scanlations</a>
         <a href="./updates.html">Novedades v${CURRENT_RELEASE.version}</a>
+      </nav>
+      <nav class="app-footer-links" aria-label="Información legal">
+        <strong>Legal</strong>
+        <a href="./legal.html#terminos">Términos de uso</a>
+        <a href="./legal.html#privacidad">Privacidad</a>
+        <a href="./legal.html#cookies">Cookies</a>
+        <a href="./legal.html#dmca">Derechos de autor</a>
       </nav>
       <div class="app-footer-community">
         <strong>Comunidad y contacto</strong>

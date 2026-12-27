@@ -1,6 +1,5 @@
 # Define y valida los datos de entrada y salida del módulo de usuarios.
 from datetime import datetime
-import uuid
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -11,7 +10,7 @@ class PublicUserProfileRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    uuid: uuid.UUID
+    uuid: str
     username: str
     avatar_url: str | None = None
     banner_url: str | None = None

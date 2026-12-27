@@ -16,6 +16,7 @@ anyio==4.16.0
     #   watchfiles
 argon2-cffi==25.1.0
     # via backend
+    
 argon2-cffi-bindings==26.2.0
     # via
     #   argon2-cffi

@@ -1,27 +1,8 @@
 // Genera el HTML seguro de una tarjeta de obra con su portada 3:4, insignia de tipo, valoración y último capítulo con cifras tabulares.
 
+import { formatChapterNumber, formatRelativeUpdate } from "../utils/formatters.js";
 import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getWorkTypeLabel } from "../utils/work-labels.js";
-
-// Formato de actualización reciente
-function formatRelativeUpdate(isoDate) {
-  if (!isoDate) return "";
-  const date = new Date(isoDate);
-  if (Number.isNaN(date.getTime())) return "";
-
-  const diffMinutes = Math.max(1, Math.floor((Date.now() - date.getTime()) / 60_000));
-  if (diffMinutes < 60) return `Hace ${diffMinutes}m`;
-  const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `Hace ${diffHours}h`;
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 30) return `Hace ${diffDays}d`;
-
-  return date.toLocaleDateString("es-CO", {
-    day: "numeric",
-    month: "short",
-    timeZone: "America/Bogota",
-  });
-}
 
 // Constructor de tarjeta de obra
 export function createWorkCardHtml(work) {
@@ -66,10 +47,7 @@ export function createWorkCardHtml(work) {
   `;
 }
 
-function formatChapterNumber(value) {
-  return String(value ?? "").replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
-}
-
+// Tarjeta de obra reciente (portada 16:10 y último capítulo)
 export function createRecentWorkCardHtml(work) {
   const title = escapeHtml(work.title || "");
   const slug = encodeURIComponent(work.slug);

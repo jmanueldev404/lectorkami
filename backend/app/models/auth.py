@@ -1,7 +1,7 @@
 # Define modelos de base de datos para usuarios, roles y tokens de autenticación.
 from datetime import datetime
+import secrets
 from typing import TYPE_CHECKING
-import uuid
 
 from sqlalchemy import (
     Boolean,
@@ -13,8 +13,9 @@ from sqlalchemy import (
     String,
     Text,
     func,
+    text,
 )
-from sqlalchemy.dialects.postgresql import CITEXT, UUID
+from sqlalchemy.dialects.postgresql import CITEXT
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -47,17 +48,19 @@ class User(Base, TimestampMixin):
     __tablename__ = "users"
     # Limita longitudes máximas de username y email en base de datos.
     __table_args__ = (
+        CheckConstraint("uuid ~ '^[0-9A-F]{16}$'", name="users_uuid_hex_chk"),
         CheckConstraint("char_length(username) <= 50", name="users_username_len"),
         CheckConstraint("char_length(email) <= 255", name="users_email_len"),
     )
 
     # Identificadores y credenciales.
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    uuid: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
+    uuid: Mapped[str] = mapped_column(
+        String(16),
         unique=True,
         nullable=False,
-        server_default=func.gen_random_uuid(),
+        default=lambda: secrets.token_hex(8).upper(),
+        server_default=text("upper(substring(replace(gen_random_uuid()::text, '-', ''), 1, 16))"),
     )
     username: Mapped[str] = mapped_column(CITEXT, unique=True, nullable=False)
     email: Mapped[str] = mapped_column(CITEXT, unique=True, nullable=False)

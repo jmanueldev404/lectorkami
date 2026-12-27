@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/VERSI%C3%93N-0.1.4-C9A45C?style=flat-square" alt="Versión 0.1.4">
+  <img src="https://img.shields.io/badge/VERSI%C3%93N-0.1.5-C9A45C?style=flat-square" alt="Versión 0.1.5">
   <img src="https://img.shields.io/badge/ESTADO-EN%20DESARROLLO-D28B48?style=flat-square" alt="En desarrollo">
 </p>
 

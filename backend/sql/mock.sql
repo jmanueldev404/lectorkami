@@ -24,14 +24,14 @@ INSERT INTO roles (name, display_name, description) VALUES
     ('admin',     'Administrador', 'Control total de la plataforma, usuarios y roles')
 ON CONFLICT (name) DO NOTHING;
 
-INSERT INTO users (id, username, email, hashed_password, is_active, is_verified, email_verified, avatar_url, banner_url)
+INSERT INTO users (id, uuid, username, email, hashed_password, is_active, is_verified, email_verified, avatar_url, banner_url)
 OVERRIDING SYSTEM VALUE VALUES
-    (1, 'manuel7xs', 'manuel7xs@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$PfLZwyoPAv/rl4sDGprmLg$DQiCSysgYFHWdXPCWXUBym9iARCR5yR6mwWOXuQjsKg', true, true, false, 'https://s2.cdnlxd.xyz/avatars/gqjoqnqwzqr3z42t_1787169934547.webp?v=1787169934793', 'https://yumezone.page/assets/images/shop/banner4.webp'),
-    (2, 'scanmaster', 'scan@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
-    (3, 'lector01', 'lector01@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
-    (4, 'lector02', 'lector02@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
-    (5, 'critico', 'critico@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
-    (6, 'admin_test', 'admin@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL)
+    (1, '3F1EBC225197C5CB', 'manuel7xs', 'manuel7xs@gmail.com', '$argon2id$v=19$m=65536,t=3,p=4$PfLZwyoPAv/rl4sDGprmLg$DQiCSysgYFHWdXPCWXUBym9iARCR5yR6mwWOXuQjsKg', true, true, false, 'https://s2.cdnlxd.xyz/avatars/gqjoqnqwzqr3z42t_1787169934547.webp?v=1787169934793', 'https://yumezone.page/assets/images/shop/banner4.webp'),
+    (2, '7A4C90E1D28B5F03', 'scanmaster', 'scan@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (3, '9B2E61C4F03A8D17', 'lector01', 'lector01@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (4, 'C58D04A7B16E29F8', 'lector02', 'lector02@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (5, 'E10F73B9A64C82D5', 'critico', 'critico@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL),
+    (6, '4D92A8F5C30B7E61', 'admin_test', 'admin@test.com', '$argon2id$v=19$m=65536,t=3,p=4$Xw1Vfo7dy4x0rxoycyhRDg$4H966JyOZHWMbzWyM/tWSSyqyZxEgLKVPSkH+b38/ck', TRUE, FALSE, TRUE, NULL, NULL)
 ON CONFLICT (id) DO NOTHING;
 
 -- =============================================================================
@@ -40,6 +40,8 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO user_roles (user_id, role_id)
 SELECT u.id, r.id
 FROM (VALUES
+    (1, 'admin'),
+    (1, 'reader'),
     (2, 'uploader'),
     (2, 'reader'),
     (3, 'reader'),
@@ -62,16 +64,13 @@ ON CONFLICT (name) DO NOTHING;
 -- =============================================================================
 INSERT INTO scan_groups (id, name, slug, description, owner_id, is_verified)
 OVERRIDING SYSTEM VALUE VALUES
-    (1, 'Moonlight Scans', 'moonlight-scans', 'Scan de prueba con obras de acción y fantasía.', 2, TRUE)
+    (1, 'LectorKami', 'lectorkami', 'Equipo oficial de LectorKami.', 1, TRUE)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO scan_members (scan_group_id, user_id, scan_role_id)
-SELECT 1, m.user_id, sr.id
-FROM (VALUES
-    (2, 'leader'),
-    (5, 'proofreader')
-) AS m(user_id, role_name)
-JOIN scan_roles sr ON sr.name = m.role_name
+SELECT 1, 1, sr.id
+FROM scan_roles sr
+WHERE sr.name = 'leader'
 ON CONFLICT DO NOTHING;
 
 -- =============================================================================
@@ -100,62 +99,62 @@ OVERRIDING SYSTEM VALUE VALUES
         'En un mundo donde portales conectan la Tierra con mazmorras llenas de monstruos, Sung Jin-Woo es conocido como el cazador más débil de la humanidad. Tras sobrevivir de milagro a una mazmorra doble mortal, despierta un sistema misterioso que le permite subir de nivel sin límites.',
         'obra/manhwa/solo-leveling/portada/cover.webp','obra/manhwa/solo-leveling/portada/banner.webp',
         'manhwa', 'completed', 'shonen', 'Chugong / Dubu (REDICE Studio)', 2018, FALSE, TRUE, 1280,
-        NOW() - INTERVAL '2 hours', 2),
+        NOW() - INTERVAL '2 hours', 1),
     (2, 'Omniscient Reader', 'omniscient-reader',
         'Kim Dokja es el único lector que terminó una extensa novela web apocalíptica durante diez años. Cuando la ficción se vuelve realidad y la humanidad queda atrapada en escenarios mortales, su conocimiento total de la historia es su mayor ventaja para sobrevivir.',
         NULL, NULL,
         'manhwa', 'ongoing', 'shonen', 'Sing Shong / Sleepy-C', 2020, FALSE, TRUE, 970,
-        NOW() - INTERVAL '7 hours', 2),
+        NOW() - INTERVAL '7 hours', 1),
     (3, 'Tower of God', 'tower-of-god',
         'Bam ha pasado toda su vida atrapado bajo una misteriosa torre junto a Rachel, su única compañía. Cuando ella decide entrar para ver las estrellas, Bam abre las puertas de la Torre por su cuenta y deberá superar pruebas mortales en cada piso para reencontrarse con ella.',
         NULL, NULL,
         'manhwa', 'ongoing', 'shonen', 'SIU', 2010, FALSE, TRUE, 760,
-        NOW() - INTERVAL '13 hours', 2),
+        NOW() - INTERVAL '13 hours', 1),
     (4, 'Bastard', 'bastard',
         'Jin Seon es un estudiante tímido y aislado que vive bajo el mismo techo que un asesino en serie: su propio padre. Cuando su padre fija su atención en una nueva compañera de clase, Jin deberá enfrentarse a él para protegerla.',
         NULL, NULL,
         'manhwa', 'completed', 'seinen', 'Carnby Kim / Youngchan Hwang', 2014, FALSE, TRUE, 620,
-        NOW() - INTERVAL '2 days', 2),
+        NOW() - INTERVAL '2 days', 1),
     (5, 'The Greatest Estate Developer', 'the-greatest-estate-developer',
         'Kim Suho, un estudiante de ingeniería civil, despierta dentro del cuerpo de Lloyd Frontera, un noble perezoso y endeudado en una novela de fantasía. Usando sus conocimientos de construcción y diseño moderno, transforma su territorio mientras intenta evitar su trágico destino.',
         NULL, NULL,
         'manhwa', 'completed', 'shonen', 'BK_Moon / Lee Hyunmin', 2021, FALSE, TRUE, 540,
-        NOW() - INTERVAL '4 days', 2),
+        NOW() - INTERVAL '4 days', 1),
     (6, 'SSS-Class Revival Hunter', 'sss-class-revival-hunter',
         'Kim Gong-ja vive envidiando a los cazadores de élite de la Torre hasta que obtiene una habilidad única: copiar una habilidad de quien lo mate y retroceder 24 horas en el tiempo tras morir. Armado con esta capacidad, escala la Torre enfrentando tragedias piso por piso.',
         NULL, NULL,
         'manhwa', 'ongoing', 'shonen', 'Sinnoa / Bill K', 2020, FALSE, TRUE, 510,
-        NOW() - INTERVAL '6 days', 2),
+        NOW() - INTERVAL '6 days', 1),
     (7, 'Blue Lock', 'blue-lock',
         'Tras la eliminación de Japón en el Mundial de 2018, la Asociación Japonesa de Fútbol crea Blue Lock: un centro de entrenamiento radical donde 300 delanteros juveniles compiten entre sí para forjar al delantero más egoísta y decisivo del mundo.',
         NULL, NULL,
         'manga', 'ongoing', 'shonen', 'Muneyuki Kaneshiro / Yusuke Nomura', NULL, FALSE, TRUE, 450,
-        NOW() - INTERVAL '8 days', 2),
+        NOW() - INTERVAL '8 days', 1),
     (8, 'Lookism', 'lookism',
         'Daniel despierta en un cuerpo diferente y descubre cómo cambian sus oportunidades mientras intenta mantener en secreto su nueva vida.',
         NULL, NULL,
         'webtoon', 'ongoing', NULL, 'Taejun Pak', NULL, FALSE, TRUE, 390,
-        NOW() - INTERVAL '9 days', 2),
+        NOW() - INTERVAL '9 days', 1),
     (9, 'The Boxer', 'the-boxer',
         'Un joven con reflejos extraordinarios llama la atencion de un entrenador y descubre el mundo del boxeo profesional.',
         NULL, NULL,
         'manhwa', 'completed', NULL, 'JH', NULL, FALSE, TRUE, 340,
-        NOW() - INTERVAL '10 days', 2),
+        NOW() - INTERVAL '10 days', 1),
     (10, 'Eleceed', 'eleceed',
         'Jiwoo usa sus reflejos y habilidades electricas para ayudar a otros; junto con Kayden, se enfrenta a usuarios con poderes.',
         NULL, NULL,
         'webtoon', 'ongoing', NULL, 'Jeho Son / ZHENA', NULL, FALSE, TRUE, 290,
-        NOW() - INTERVAL '11 days', 2),
+        NOW() - INTERVAL '11 days', 1),
     (11, 'The Beginning After the End', 'the-beginning-after-the-end',
         'Un rey renace en un mundo de magia y monstruos, donde recibe otra oportunidad para corregir su pasado y proteger a quienes ama.',
         NULL, NULL,
         'webtoon', 'ongoing', NULL, 'TurtleMe / MGK-Story', NULL, FALSE, TRUE, 260,
-        NOW() - INTERVAL '12 days', 2),
+        NOW() - INTERVAL '12 days', 1),
     (12, 'Attack on Titan', 'attack-on-titan',
         'Eren y sus amigos se unen al cuerpo de exploracion para combatir a los titanes y descubrir el origen de las murallas.',
         NULL, NULL,
         'manga', 'completed', 'shonen', 'Hajime Isayama', 2009, FALSE, TRUE, 230,
-        NOW() - INTERVAL '13 days', 2)
+        NOW() - INTERVAL '13 days', 1)
 ON CONFLICT (id) DO NOTHING;
 
 UPDATE works
@@ -227,7 +226,7 @@ INSERT INTO chapters (id, work_id, scan_group_id, uploaded_by, chapter_number, t
 OVERRIDING SYSTEM VALUE
 SELECT
     ROW_NUMBER() OVER (ORDER BY w.id, c.num)::INT,
-    w.id, 1, 2, c.num, c.title, TRUE,
+    w.id, 1, 1, c.num, c.title, TRUE,
     NOW() - (c.days_ago || ' days')::INTERVAL
 FROM works w
 CROSS JOIN (VALUES

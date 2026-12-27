@@ -3,7 +3,8 @@
 import { fetchScanGroups } from "../api/scans-api.js";
 import { initPageShell } from "../components/app-shell.js";
 import { createLoadingBar } from "../components/loading-indicator.js";
-import { createScanSkeletonCardsHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createScanSkeletonCardsHtml } from "../components/skeletons.js";
+import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 // Inicialización
@@ -30,17 +31,20 @@ function renderScanGroup(group) {
     ? `<img class="scan-group-logo" src="${escapeHtml(safeLogo)}" alt="" loading="lazy" decoding="async" />`
     : `<span class="scan-group-logo scan-group-placeholder icon icon--scanlations" aria-hidden="true"></span>`;
   const verifiedLabel = group.is_verified
-    ? '<span class="verified-label">Equipo verificado</span>'
+    ? '<span class="verified-label"><span class="icon icon--check icon--15" aria-hidden="true"></span> Verificado</span>'
     : "";
 
   return `
     <a class="scan-group-card" href="./scan.html?slug=${encodeURIComponent(group.slug)}">
       ${logo}
-      <div>
-        <h2 class="scan-group-name">${name}</h2>
+      <div class="scan-group-copy">
+        <div class="scan-group-title-row">
+          <h2 class="scan-group-name">${name}</h2>
+          ${verifiedLabel}
+        </div>
         <p class="scan-group-description">${escapeHtml(group.description || "Este equipo aún no agregó una descripción.")}</p>
-        ${verifiedLabel}
       </div>
+      <span class="scan-group-visit">Ver equipo <span class="icon icon--arrow-right icon--15" aria-hidden="true"></span></span>
     </a>
   `;
 }

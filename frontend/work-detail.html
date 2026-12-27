@@ -40,7 +40,20 @@
         <main class="app-content interior-page work-detail-page">
           <div id="workContent" aria-live="polite" aria-busy="true">
             <kami-loading-bar class="loading-bar--spaced"></kami-loading-bar>
-            <div class="work-loading-skeleton" aria-hidden="true"><span class="skeleton-heading-line"></span><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div>
+            <div class="work-hero work-hero--skeleton" aria-hidden="true">
+              <div class="work-hero-inner">
+                <div class="work-hero-main">
+                  <div class="work-detail-cover work-skeleton-cover"></div>
+                  <div class="work-hero-copy">
+                    <span class="skeleton-text-line work-skeleton-back"></span>
+                    <span class="skeleton-text-line work-skeleton-tags"></span>
+                    <span class="skeleton-heading-line work-skeleton-title"></span>
+                    <span class="skeleton-text-line is-short"></span>
+                    <span class="skeleton-text-line work-skeleton-cta"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div id="workDetailLayout" class="work-detail-layout" hidden>
