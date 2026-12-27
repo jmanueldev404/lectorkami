@@ -1,4 +1,4 @@
-// Conecta el buscador global de la cabecera, muestra los botones de acceso cuando no hay sesión y gestiona el menú de cuenta + campana de notificaciones cuando la persona está autenticada.
+// Menú desplegable de cuenta: avatar, datos básicos, copia de ID y cierre de sesión.
 
 import { fetchCurrentUser, logoutUser } from "../api/auth-api.js";
 import {
@@ -9,75 +9,8 @@ import {
 } from "../storage/session-store.js";
 import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
-import { initNotificationMenu } from "./notifications-menu.js";
 import "./loading-indicator.js";
 
-// Inicialización de búsqueda y sesión
-export function initHeader() {
-  const actionsContainer = document.getElementById("headerAuthActions");
-  const searchMenu = document.querySelector(".header-search-menu");
-  const searchPopover = document.getElementById("headerSearchPopover");
-  const searchForm = document.getElementById("headerSearchForm");
-  const searchInput = document.getElementById("headerSearchInput");
-  const searchToggle = document.getElementById("headerSearchToggleBtn");
-  const userHasSession = hasSession();
-
-  if (actionsContainer && userHasSession) {
-    initAccountMenu(actionsContainer);
-    initNotificationMenu(actionsContainer);
-  }
-
-  function setSearchOpen(isOpen) {
-    if (!searchPopover || !searchToggle) return;
-    searchPopover.hidden = !isOpen;
-    searchToggle.setAttribute("aria-expanded", String(isOpen));
-    if (isOpen) {
-      window.dispatchEvent(new CustomEvent("lectorkami:close-popovers", { detail: "search" }));
-      window.setTimeout(() => searchInput?.focus(), 30);
-    }
-  }
-
-  searchToggle?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    setSearchOpen(Boolean(searchPopover?.hidden));
-  });
-
-  document.addEventListener("click", (event) => {
-    if (searchMenu && searchPopover && !searchPopover.hidden && !searchMenu.contains(event.target)) {
-      setSearchOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && searchPopover && !searchPopover.hidden) {
-      setSearchOpen(false);
-      searchToggle?.focus();
-    }
-  });
-
-  window.addEventListener("lectorkami:close-popovers", (event) => {
-    if (event.detail !== "search" && searchPopover && !searchPopover.hidden) {
-      setSearchOpen(false);
-    }
-  });
-
-  window.addEventListener("lectorkami:auth-expired", () => {
-    if (!actionsContainer) return;
-    actionsContainer.innerHTML = `
-      <a href="./login.html" class="btn-outline-accent">Iniciar sesión</a>
-      <a href="./register.html" class="btn-solid-accent">Registrarse</a>
-    `;
-  });
-
-  searchForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const query = searchInput?.value.trim();
-    if (!query) return;
-    window.location.href = `./works.html?q=${encodeURIComponent(query)}`;
-  });
-}
-
-// Menú desplegable de cuenta
 async function copyTextToClipboard(value) {
   if (navigator.clipboard?.writeText && window.isSecureContext) {
     await navigator.clipboard.writeText(value);
@@ -96,7 +29,45 @@ async function copyTextToClipboard(value) {
   if (!copied) throw new Error("No se pudo copiar el ID");
 }
 
-function initAccountMenu(container) {
+function buildAvatarHtml(user, initial) {
+  const safeAvatar = safeHttpUrl(user?.avatar_url);
+  return safeAvatar
+    ? `<img class="pm-avatar" src="${escapeHtml(safeAvatar)}" alt="" />`
+    : `<span class="pm-avatar pm-avatar-fallback" aria-hidden="true">${escapeHtml(initial)}</span>`;
+}
+
+function bindCopyAccountId(copyButton, panel) {
+  const status = panel.querySelector(".pm-copy-status");
+  const icon = copyButton.querySelector(".pm-copy-icon");
+
+  return copyTextToClipboard(copyButton.dataset.accountId || "")
+    .then(() => {
+      copyButton.classList.add("is-copied");
+      copyButton.setAttribute("aria-label", "ID de cuenta copiado");
+      copyButton.title = "Copiado";
+      icon?.classList.replace("icon--copy", "icon--check");
+      if (status) {
+        status.textContent = "ID copiado";
+        status.hidden = false;
+      }
+      window.setTimeout(() => {
+        if (!copyButton.isConnected) return;
+        copyButton.classList.remove("is-copied");
+        copyButton.setAttribute("aria-label", "Copiar ID de cuenta");
+        copyButton.title = "Copiar ID de cuenta";
+        icon?.classList.replace("icon--check", "icon--copy");
+        if (status) status.hidden = true;
+      }, 1800);
+    })
+    .catch(() => {
+      if (status) {
+        status.textContent = "No se pudo copiar el ID";
+        status.hidden = false;
+      }
+    });
+}
+
+export function initAccountMenu(container) {
   container.innerHTML = `
     <div class="account-menu">
       <button
@@ -126,20 +97,13 @@ function initAccountMenu(container) {
     button.setAttribute("aria-expanded", String(isOpen));
   }
 
-  window.addEventListener("lectorkami:close-popovers", (event) => {
-    if (event.detail !== "account" && !panel.hidden) setOpen(false);
-  });
-
   function renderAccountMenu(user, statusMessage = "") {
     const username = user?.username || "";
     const initial = (username || user?.email || "?")
       .trim()
       .charAt(0)
       .toLocaleUpperCase("es-CO");
-    const safeAvatar = safeHttpUrl(user?.avatar_url);
-    const avatar = safeAvatar
-      ? `<img class="pm-avatar" src="${escapeHtml(safeAvatar)}" alt="" />`
-      : `<span class="pm-avatar pm-avatar-fallback" aria-hidden="true">${escapeHtml(initial)}</span>`;
+    const avatar = buildAvatarHtml(user, initial);
     const createdAt = user?.created_at ? new Date(user.created_at) : null;
     const memberSince = createdAt && !Number.isNaN(createdAt.getTime())
       ? createdAt.toLocaleDateString("es-CO", { month: "short", year: "numeric" })
@@ -201,8 +165,7 @@ function initAccountMenu(container) {
       ${statusMessage && user ? `<p class="pm-status" role="status">${escapeHtml(statusMessage)}</p>` : ""}
     `;
 
-    const image = button.querySelector(".account-avatar img");
-    image?.addEventListener("error", () => {
+    button.querySelector(".account-avatar img")?.addEventListener("error", () => {
       button.querySelector(".account-avatar").innerHTML =
         `<span class="pm-avatar pm-avatar-fallback" aria-hidden="true">${escapeHtml(initial)}</span>`;
     });
@@ -215,6 +178,10 @@ function initAccountMenu(container) {
   }
 
   renderAccountMenu(cachedUser, cachedUser ? "" : "__loading__");
+
+  window.addEventListener("lectorkami:close-popovers", (event) => {
+    if (event.detail !== "account" && !panel.hidden) setOpen(false);
+  });
 
   button.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -236,33 +203,7 @@ function initAccountMenu(container) {
     const clickedElement = event.target instanceof Element ? event.target : null;
     const copyButton = clickedElement?.closest("[data-copy-account-id]");
     if (copyButton instanceof HTMLButtonElement) {
-      const status = panel.querySelector(".pm-copy-status");
-      const icon = copyButton.querySelector(".pm-copy-icon");
-
-      try {
-        await copyTextToClipboard(copyButton.dataset.accountId || "");
-        copyButton.classList.add("is-copied");
-        copyButton.setAttribute("aria-label", "ID de cuenta copiado");
-        copyButton.title = "Copiado";
-        icon?.classList.replace("icon--copy", "icon--check");
-        if (status) {
-          status.textContent = "ID copiado";
-          status.hidden = false;
-        }
-        window.setTimeout(() => {
-          if (!copyButton.isConnected) return;
-          copyButton.classList.remove("is-copied");
-          copyButton.setAttribute("aria-label", "Copiar ID de cuenta");
-          copyButton.title = "Copiar ID de cuenta";
-          icon?.classList.replace("icon--check", "icon--copy");
-          if (status) status.hidden = true;
-        }, 1800);
-      } catch {
-        if (status) {
-          status.textContent = "No se pudo copiar el ID";
-          status.hidden = false;
-        }
-      }
+      await bindCopyAccountId(copyButton, panel);
       return;
     }
 

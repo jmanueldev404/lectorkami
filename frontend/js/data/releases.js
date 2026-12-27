@@ -2,6 +2,54 @@
 // Para publicar una versión nueva, agrega una entrada al inicio de RELEASES.
 export const RELEASES = [
   {
+    version: "0.1.5",
+    title: "Diseño renovado, lectura cómoda y página legal",
+    date: "2026-12-27",
+    dateLabel: "27 de diciembre de 2026",
+    dateShort: "27 dic 2026",
+    summary: "Diseño más limpio en toda la plataforma, lectura cómoda y carga más fluida.",
+    groups: [
+      {
+        kind: "new",
+        title: "Nuevas funciones",
+        changes: [
+          ["Populares de hoy", "descubre en el inicio las 12 obras más leídas del día."],
+          ["Filtros rápidos", "quita cualquier filtro activo del catálogo con un solo toque."],
+          ["Legal y privacidad", "nueva página con términos, privacidad, cookies y derechos de autor."],
+        ],
+      },
+      {
+        kind: "improved",
+        title: "Mejoras",
+        changes: [
+          ["Capítulos recientes", "tarjetas uniformes con portada limpia, último capítulo, hora y título."],
+          ["Catálogo", "buscador y filtros más ordenados, resultados al instante y portadas uniformes."],
+          ["Top ranking", "panel más limpio y elegante con hasta 30 obras según el periodo."],
+          ["Ficha de obra", "cabecera más amplia, lectura clara y lista de capítulos sin bordes pesados."],
+          ["ID de cuenta", "ahora es más corto, limpio y fácil de compartir."],
+          ["Menú de cuenta", "más compacto y elegante al desplegarlo, con copia rápida de tu ID."],
+          ["Scanlations", "directorio y ficha de equipos más limpios, con enlace directo a cada integrante."],
+          ["Hilo de novedades", "diseño sin tarjetas más claro y fácil de recorrer."],
+          ["Lector", "lee sin el menú principal, ajusta el ancho y oculta la barra superior."],
+          ["Lectura continua", "páginas unidas con una carga centrada y más suave."],
+          ["Ajustes de cuenta", "edición más clara con mejor vista previa del perfil."],
+          ["Pie de página", "diseño renovado con los iconos de comunidad, redes y acceso directo a la sección legal."],
+          ["Carga y fluidez", "páginas, portadas, menús y pantallas de carga más suaves y rápidas."],
+        ],
+      },
+      {
+        kind: "fixed",
+        title: "Correcciones",
+        changes: [
+          ["Portadas y tarjetas", "todas mantienen el mismo tamaño sin deformarse."],
+          ["Números de capítulo", "se muestran limpios, sin ceros innecesarios."],
+          ["Filtros del catálogo", "se ignoran valores inválidos al abrir enlaces compartidos."],
+          ["Nombre de usuario", "ya no queda oculto detrás de la foto de perfil."],
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.4",
     title: "Cuenta más clara y rankings mejorados",
     date: "2026-12-20",
@@ -172,46 +220,8 @@ export const RELEASES = [
 export const CURRENT_RELEASE = RELEASES[0];
 
 export const NEXT_RELEASE_PREVIEW = {
-  version: "0.1.5",
-  status: "Fecha por definir",
-  summary: "Diseño más limpio en toda la plataforma, lectura cómoda y carga más fluida.",
-  groups: [
-    {
-      kind: "new",
-      title: "Nuevas funciones",
-      changes: [
-        ["Populares de hoy", "descubre en el inicio las 12 obras más leídas del día."],
-        ["Filtros rápidos", "quita cualquier filtro activo del catálogo con un solo toque."],
-      ],
-    },
-    {
-      kind: "improved",
-      title: "Mejoras",
-      changes: [
-        ["Capítulos recientes", "tarjetas uniformes con portada limpia, último capítulo, hora y título."],
-        ["Catálogo", "buscador y filtros más ordenados, resultados al instante y portadas uniformes."],
-        ["Top ranking", "panel más limpio y elegante con hasta 30 obras según el periodo."],
-        ["Ficha de obra", "cabecera más amplia, lectura clara y lista de capítulos sin bordes pesados."],
-        ["ID de cuenta", "ahora es más corto, limpio y fácil de compartir."],
-        ["Menú de cuenta", "más compacto y elegante al desplegarlo, con copia rápida de tu ID."],
-        ["Scanlations", "directorio y ficha de equipos más limpios, con enlace directo a cada integrante."],
-        ["Hilo de novedades", "diseño sin tarjetas más claro y fácil de recorrer."],
-        ["Lector", "lee sin el menú principal, ajusta el ancho y oculta la barra superior."],
-        ["Lectura continua", "páginas unidas con una carga centrada y más suave."],
-        ["Ajustes de cuenta", "edición más clara con mejor vista previa del perfil."],
-        ["Pie de página", "diseño renovado con los iconos de comunidad y redes."],
-        ["Carga y fluidez", "páginas, portadas, menús y pantallas de carga más suaves y rápidas."],
-      ],
-    },
-    {
-      kind: "fixed",
-      title: "Correcciones",
-      changes: [
-        ["Portadas y tarjetas", "todas mantienen el mismo tamaño sin deformarse."],
-        ["Números de capítulo", "se muestran limpios, sin ceros innecesarios."],
-        ["Filtros del catálogo", "se ignoran valores inválidos al abrir enlaces compartidos."],
-        ["Nombre de usuario", "ya no queda oculto detrás de la foto de perfil."],
-      ],
-    },
-  ],
+  version: "0.1.6",
+  status: "En desarrollo",
+  summary: "Estamos preparando la siguiente actualización. Compartiremos sus novedades cuando estén definidas.",
+  groups: [],
 };

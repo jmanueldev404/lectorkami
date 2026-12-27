@@ -1,7 +1,8 @@
 // Controla el panel Top ranking accesible desde el botón de trofeo en la cabecera de cualquier página.
 
 import { fetchRankingWorks } from "../api/ranking-api.js";
-import { escapeHtml, createRankingSkeletonHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createRankingSkeletonHtml } from "./skeletons.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 // Inicialización del cajón de ranking

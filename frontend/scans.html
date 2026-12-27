@@ -37,15 +37,28 @@
         <header id="appHeaderMount" class="app-header"></header>
 
         <!-- Directorio de equipos scanlation -->
-        <main class="app-content interior-page">
+        <main class="app-content interior-page scans-page">
           <div class="page-container">
-            <header class="page-heading">
-              <p class="page-kicker">Comunidad</p>
-              <h1 class="page-title">Scanlations</h1>
-              <p class="page-intro">Conoce a los equipos que ayudan a traducir, editar y compartir historias.</p>
+            <header class="page-heading scans-hero">
+              <div class="scans-hero-copy">
+                <p class="page-kicker"><span class="icon icon--scanlations icon--15" aria-hidden="true"></span> Comunidad</p>
+                <h1 class="page-title">Scanlations</h1>
+                <p class="page-intro">Detrás de cada historia hay un equipo. Descubre quiénes traducen, editan y comparten sus obras favoritas.</p>
+              </div>
+              <div class="scans-hero-art" aria-hidden="true">
+                <span class="scans-art-orbit scans-art-orbit--outer"></span>
+                <span class="scans-art-orbit scans-art-orbit--inner"></span>
+                <span class="scans-art-mark icon icon--scanlations"></span>
+                <span class="scans-art-spark scans-art-spark--one">✦</span>
+                <span class="scans-art-spark scans-art-spark--two">✧</span>
+              </div>
             </header>
 
-            <section class="catalog-toolbar" aria-label="Buscador de equipos">
+            <section class="catalog-toolbar scans-toolbar" aria-label="Buscador de equipos">
+              <div class="scans-toolbar-label">
+                <h2>Encuentra tu equipo</h2>
+                <p>Busca por nombre y conoce su trabajo.</p>
+              </div>
               <form id="scanSearchForm" class="catalog-search-form">
                 <div class="catalog-search-row">
                   <div class="catalog-search-field">
@@ -64,7 +77,13 @@
               </form>
             </section>
 
-            <p id="scanStatus" class="page-status" aria-live="polite"></p>
+            <div class="scans-results-heading">
+              <div>
+                <p class="page-kicker">Directorio</p>
+                <h2>Equipos de la comunidad</h2>
+              </div>
+              <p id="scanStatus" class="page-status" aria-live="polite"></p>
+            </div>
             <div id="scansGrid" class="scan-groups-grid" aria-busy="true"><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div><div class="scan-skeleton-card" aria-hidden="true"><span class="scan-skeleton-logo"></span><span class="scan-skeleton-copy"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div></div>
             <button id="loadMoreScans" class="btn-outline-accent page-more-button" type="button" hidden>
               Mostrar más equipos

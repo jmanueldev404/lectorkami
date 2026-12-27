@@ -100,7 +100,9 @@ if (NEXT_RELEASE_PREVIEW) {
   if (upcomingReleaseSummary) upcomingReleaseSummary.textContent = NEXT_RELEASE_PREVIEW.summary;
   if (upcomingReleaseStatus) upcomingReleaseStatus.textContent = NEXT_RELEASE_PREVIEW.status;
   if (upcomingReleaseGroups) {
-    upcomingReleaseGroups.innerHTML = NEXT_RELEASE_PREVIEW.groups
+    const groups = NEXT_RELEASE_PREVIEW.groups || [];
+    upcomingReleaseGroups.hidden = groups.length === 0;
+    upcomingReleaseGroups.innerHTML = groups
       .map((group, index) => {
         const headingId = `upcoming-release-group-${index + 1}`;
         const changes = group.changes

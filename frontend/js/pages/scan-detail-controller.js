@@ -3,7 +3,8 @@
 import { fetchScanGroupBySlug } from "../api/scans-api.js";
 import { initPageShell } from "../components/app-shell.js";
 import { createLoadingBar } from "../components/loading-indicator.js";
-import { createLinesSkeletonHtml, escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
+import { createLinesSkeletonHtml } from "../components/skeletons.js";
+import { escapeHtml, safeHttpUrl } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 // Inicialización y enlaces seguros
@@ -27,6 +28,17 @@ function externalLink(url, label) {
   `;
 }
 
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("es-CO", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
 // Renderizado y consulta por slug
 function renderScanGroup(group) {
   const safeBanner = safeHttpUrl(group.banner_url);
@@ -38,7 +50,7 @@ function renderScanGroup(group) {
     ? `<img class="scan-group-logo" src="${escapeHtml(safeLogo)}" alt="" />`
     : "";
   const verified = group.is_verified
-    ? '<p class="verified-label">Equipo verificado</p>'
+    ? '<p class="verified-label"><span class="icon icon--check icon--15" aria-hidden="true"></span> Equipo verificado</p>'
     : "";
 
   const memberList = group.members?.length
@@ -47,10 +59,25 @@ function renderScanGroup(group) {
           ${group.members
             .map((member) => {
               const username = member.user?.username || "Integrante";
-              const role = member.scan_role?.display_name || "";
+              const role = member.scan_role?.display_name || "Integrante";
+              const safeAvatar = safeHttpUrl(member.user?.avatar_url);
+              const avatar = safeAvatar
+                ? `<img class="scan-member-avatar" src="${escapeHtml(safeAvatar)}" alt="" loading="lazy" decoding="async" />`
+                : '<span class="scan-member-avatar scan-member-avatar-placeholder icon icon--profile" aria-hidden="true"></span>';
+              const memberVerified = member.user?.is_verified
+                ? '<span class="scan-member-verified"><span class="icon icon--check icon--15" aria-hidden="true"></span> Verificado</span>'
+                : "";
+              const joinedDate = formatDate(member.joined_at);
               const inner = `
-                <span class="scan-member-name">${escapeHtml(username)}</span>
-                <span class="scan-member-role">${escapeHtml(role)}</span>
+                ${avatar}
+                <span class="scan-member-copy">
+                  <span class="scan-member-name">${escapeHtml(username)} ${memberVerified}</span>
+                  <span class="scan-member-meta">
+                    <span class="scan-member-role">${escapeHtml(role)}</span>
+                    ${joinedDate ? `<span class="scan-member-joined">Desde ${escapeHtml(joinedDate)}</span>` : ""}
+                  </span>
+                </span>
+                <span class="scan-member-arrow icon icon--arrow-right icon--15" aria-hidden="true"></span>
               `;
               return member.user?.username
                 ? `<li><a class="scan-member-link" href="./profile.html?username=${encodeURIComponent(member.user.username)}">${inner}</a></li>`
@@ -68,6 +95,14 @@ function renderScanGroup(group) {
   ]
     .filter(Boolean)
     .join("");
+  const createdDate = formatDate(group.created_at);
+  const updatedDate = formatDate(group.updated_at);
+  const groupDates = [
+    createdDate ? `<span>En LectorKami desde ${escapeHtml(createdDate)}</span>` : "",
+    updatedDate && updatedDate !== createdDate ? `<span>Actualizado ${escapeHtml(updatedDate)}</span>` : "",
+  ]
+    .filter(Boolean)
+    .join('<span class="scan-detail-meta-separator" aria-hidden="true">·</span>');
 
   container.innerHTML = `
     <article class="scan-group-detail">
@@ -77,12 +112,14 @@ function renderScanGroup(group) {
         <div class="scan-group-detail-title">
           <h1 class="page-title">${escapeHtml(group.name)}</h1>
           ${verified}
+          <p class="scan-group-slug">@${escapeHtml(group.slug)}</p>
         </div>
       </div>
       <p class="scan-group-detail-description">${escapeHtml(group.description || "Este equipo aún no agregó una descripción.")}</p>
+      ${groupDates ? `<p class="scan-group-dates">${groupDates}</p>` : ""}
       ${linksHtml ? `<div class="scan-group-links">${linksHtml}</div>` : ""}
       <section class="scan-members-section">
-        <h2 class="scan-members-title">Integrantes</h2>
+        <h2 class="scan-members-title">Integrantes <span>${group.members?.length || 0}</span></h2>
         ${memberList}
       </section>
     </article>

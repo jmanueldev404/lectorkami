@@ -4,7 +4,8 @@ import { fetchGenres, fetchWorks } from "../api/works-api.js";
 import { initPageShell } from "../components/app-shell.js";
 import { createLoadingBar } from "../components/loading-indicator.js";
 import { createWorkCardHtml } from "../components/work-card.js";
-import { createSkeletonCardsHtml, escapeHtml } from "../utils/html-url-helpers.js";
+import { createSkeletonCardsHtml } from "../components/skeletons.js";
+import { escapeHtml } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
 
 const WORKS_PAGE_SIZE = 16;

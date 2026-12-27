@@ -1,4 +1,4 @@
-// Renderiza la campana de notificaciones, sus pestañas (Sistema y Actividad), conteo en vivo y acciones de lectura o borrado.
+// Controlador del menú de notificaciones: estado, consultas periódicas y acciones.
 
 import {
   deleteAllNotifications,
@@ -8,53 +8,15 @@ import {
   markAllNotificationsRead,
   markNotificationRead,
 } from "../api/notifications-api.js";
-import { escapeHtml } from "../utils/html-url-helpers.js";
 import { getFriendlyErrorMessage } from "../utils/error-messages.js";
+import {
+  buildNotificationListHtml,
+  buildNotificationMenuHtml,
+  getNotificationCategory,
+} from "./notifications-view.js";
 
-// Montaje del botón y panel
 export function initNotificationMenu(container) {
-  container.insertAdjacentHTML(
-    "afterbegin",
-    `
-      <div class="notification-menu">
-        <button
-          type="button"
-          id="notificationMenuButton"
-          class="header-icon-btn notification-menu-button"
-          aria-label="Abrir notificaciones"
-          aria-controls="notificationPanel"
-          aria-expanded="false"
-        >
-          <span class="icon icon--bell icon--18" aria-hidden="true"></span>
-          <span id="notificationUnreadBadge" class="notification-unread-badge" hidden></span>
-        </button>
-
-        <section id="notificationPanel" class="notification-panel" aria-label="Notificaciones" hidden>
-          <header class="notification-panel-header">
-            <div class="notification-panel-title">
-              <span class="icon icon--bell notification-panel-icon" aria-hidden="true"></span>
-              <h2>Notificaciones</h2>
-            </div>
-            <div class="notification-panel-actions">
-              <button type="button" data-mark-all-read>Marcar todo leído</button>
-              <button type="button" class="is-destructive" data-delete-all>Eliminar todo</button>
-            </div>
-          </header>
-
-          <div class="notification-tabs" role="tablist" aria-label="Tipo de notificación">
-            <button type="button" role="tab" data-notification-tab="system" aria-selected="false">
-              Sistema <span data-unread-category="system" hidden></span>
-            </button>
-            <button type="button" role="tab" data-notification-tab="activity" aria-selected="true">
-              Actividad <span data-unread-category="activity" hidden></span>
-            </button>
-          </div>
-
-          <div id="notificationList" class="notification-list" role="tabpanel" aria-live="polite"></div>
-        </section>
-      </div>
-    `,
-  );
+  container.insertAdjacentHTML("afterbegin", buildNotificationMenuHtml());
 
   const menu = container.querySelector(".notification-menu");
   const button = container.querySelector("#notificationMenuButton");
@@ -72,17 +34,9 @@ export function initNotificationMenu(container) {
   let isLoading = false;
   let errorMessage = "";
 
-  // Clasificación, fechas y renderizado
-  function getCategory(notification) {
-    if (notification.category === "system" || notification.category === "activity") {
-      return notification.category;
-    }
-    return ["system", "report_resolved"].includes(notification.type) ? "system" : "activity";
-  }
-
   function getCategoryUnreadCount(category) {
     return notifications.filter(
-      (notification) => !notification.is_read && getCategory(notification) === category,
+      (notification) => !notification.is_read && getNotificationCategory(notification) === category,
     ).length;
   }
 
@@ -95,9 +49,8 @@ export function initNotificationMenu(container) {
     );
 
     for (const tab of tabs) {
-      const category = tab.dataset.notificationTab;
       const count = tab.querySelector("[data-unread-category]");
-      const unread = getCategoryUnreadCount(category);
+      const unread = getCategoryUnreadCount(tab.dataset.notificationTab);
       count.hidden = unread < 1;
       count.textContent = String(unread);
     }
@@ -106,106 +59,19 @@ export function initNotificationMenu(container) {
     deleteAllButton.disabled = totalCount < 1;
   }
 
-  function getNotificationHref(linkUrl) {
-    if (!linkUrl) return "";
-    try {
-      const url = new URL(linkUrl, window.location.origin);
-      if (url.origin !== window.location.origin) return "";
-
-      const chapterLink = url.pathname.match(/^\/works\/([^/]+)\/chapters\/(\d+)\/?$/);
-      if (chapterLink) {
-        return `./reader.html?chapter=${encodeURIComponent(chapterLink[2])}&work=${encodeURIComponent(chapterLink[1])}`;
-      }
-
-      const workLink = url.pathname.match(/^\/works\/([^/]+)\/?$/);
-      if (workLink) return `./work-detail.html?slug=${encodeURIComponent(workLink[1])}`;
-
-      return `${url.pathname}${url.search}${url.hash}`;
-    } catch {
-      return "";
-    }
-  }
-
-  function formatNotificationDate(value) {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleString("es-CO", {
-      day: "numeric",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "America/Bogota",
-    });
-  }
-
   function renderNotifications() {
     updateUnreadBadge();
     tabs.forEach((tab) => {
       tab.setAttribute("aria-selected", String(tab.dataset.notificationTab === selectedCategory));
     });
-
-    if (isLoading) {
-      list.innerHTML = `<div class="notification-skeleton-list" aria-hidden="true">${Array.from({ length: 4 }, () => '<div class="notification-skeleton-row"><span></span><span><i></i><i></i></span></div>').join("")}</div>`;
-      return;
-    }
-
-    if (errorMessage) {
-      list.innerHTML = `<p class="notification-empty-state is-error" role="alert">${escapeHtml(errorMessage)}</p>`;
-      return;
-    }
-
-    const visibleNotifications = notifications.filter(
-      (notification) => getCategory(notification) === selectedCategory,
-    );
-
-    if (!visibleNotifications.length) {
-      const emptyMessage =
-        selectedCategory === "system"
-          ? "Todavía no hay notificaciones del sistema."
-          : "Todavía no hay actividad.";
-      list.innerHTML = `<p class="notification-empty-state"><span class="icon icon--bell" aria-hidden="true"></span>${emptyMessage}</p>`;
-      return;
-    }
-
-    list.innerHTML = visibleNotifications
-      .map((notification) => {
-        const href = getNotificationHref(notification.link_url);
-        const tagName = href ? "a" : "div";
-        const destination = href ? `href="${escapeHtml(href)}"` : "";
-        const typeMark =
-          notification.type === "new_chapter"
-            ? '<span class="icon icon--catalog" aria-hidden="true"></span>'
-            : notification.type === "system"
-              ? '<span class="icon icon--bell" aria-hidden="true"></span>'
-              : notification.type === "mention"
-                ? "@"
-                : '<span class="icon icon--updates" aria-hidden="true"></span>';
-        const unreadClass = notification.is_read ? "" : " is-unread";
-
-        return `
-          <article class="notification-item${unreadClass}" data-notification-id="${notification.id}">
-            <${tagName} class="notification-item-main" ${destination}>
-              <span class="notification-item-mark" aria-hidden="true">${typeMark}</span>
-              <span class="notification-item-copy">
-                <strong>${escapeHtml(notification.title)}</strong>
-                ${notification.message ? `<span>${escapeHtml(notification.message)}</span>` : ""}
-                <time datetime="${escapeHtml(notification.created_at)}">${escapeHtml(formatNotificationDate(notification.created_at))}</time>
-              </span>
-            </${tagName}>
-            <span class="notification-item-actions">
-              ${notification.is_read
-                ? '<span class="notification-read-label">Leída</span>'
-                : `<button type="button" class="notification-mark-read" data-mark-notification-read aria-label="Marcar como leída" title="Marcar como leída"><span class="icon icon--check" aria-hidden="true"></span></button>`}
-              <button type="button" class="notification-delete-one" data-delete-notification aria-label="Eliminar notificación" title="Eliminar notificación"><span class="icon icon--trash" aria-hidden="true"></span></button>
-            </span>
-            ${notification.is_read ? "" : '<span class="notification-unread-dot" aria-label="Sin leer"></span>'}
-          </article>
-        `;
-      })
-      .join("");
+    list.innerHTML = buildNotificationListHtml({
+      notifications,
+      selectedCategory,
+      isLoading,
+      errorMessage,
+    });
   }
 
-  // Carga periódica y eventos
   async function refreshNotifications() {
     if (isLoading) return;
     isLoading = true;
@@ -226,6 +92,20 @@ export function initNotificationMenu(container) {
       isLoading = false;
       renderNotifications();
     }
+  }
+
+  async function markOneRead(notification) {
+    try {
+      await markNotificationRead(notification.id);
+      notifications = notifications.map((entry) =>
+        entry.id === notification.id ? { ...entry, is_read: true } : entry,
+      );
+      unreadCount = Math.max(unreadCount - 1, 0);
+      errorMessage = "";
+    } catch (error) {
+      errorMessage = getFriendlyErrorMessage(error);
+    }
+    renderNotifications();
   }
 
   function setOpen(isOpen) {
@@ -278,26 +158,13 @@ export function initNotificationMenu(container) {
       event.preventDefault();
       event.stopPropagation();
       if (notification.is_read || markReadButton.disabled) return;
-
       markReadButton.disabled = true;
-      try {
-        await markNotificationRead(notification.id);
-        notifications = notifications.map((entry) =>
-          entry.id === notification.id ? { ...entry, is_read: true } : entry,
-        );
-        unreadCount = Math.max(unreadCount - 1, 0);
-        errorMessage = "";
-      } catch (error) {
-        errorMessage = getFriendlyErrorMessage(error);
-      }
-      renderNotifications();
+      await markOneRead(notification);
       return;
     }
 
-    if (deleteButton) event.preventDefault();
-    if (href) event.preventDefault();
-
     if (deleteButton) {
+      event.preventDefault();
       try {
         await deleteNotification(notification.id);
         notifications = notifications.filter((entry) => entry.id !== notification.id);
@@ -312,22 +179,9 @@ export function initNotificationMenu(container) {
     }
 
     if (!href) return;
-
-    if (!notification.is_read) {
-      try {
-        await markNotificationRead(notification.id);
-        notifications = notifications.map((entry) =>
-          entry.id === notification.id ? { ...entry, is_read: true } : entry,
-        );
-        unreadCount = Math.max(unreadCount - 1, 0);
-        errorMessage = "";
-      } catch (error) {
-        errorMessage = getFriendlyErrorMessage(error);
-      }
-      renderNotifications();
-    }
-
-    if (href) window.location.assign(href);
+    event.preventDefault();
+    if (!notification.is_read) await markOneRead(notification);
+    window.location.assign(href);
   });
 
   markAllButton.addEventListener("click", async () => {
