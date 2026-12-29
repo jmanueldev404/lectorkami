@@ -1,0 +1,24 @@
+<!-- Panel lateral Top ranking -->
+<div id="rankingDrawerBackdrop" class="ranking-drawer-backdrop" hidden aria-hidden="true"></div>
+  <aside id="rankingDrawer" role="dialog" aria-modal="true" aria-labelledby="rankingDrawerTitle" class="ranking-drawer" hidden>
+    <header class="ranking-drawer-header"><div class="ranking-drawer-title-group"><span class="icon icon--flame ranking-drawer-trophy" aria-hidden="true"></span><div><h2 id="rankingDrawerTitle">Top ranking</h2><p id="rankingDrawerSubtitle">TOP 30 POPULARES · HOY</p></div></div><button id="rankingDrawerCloseBtn" type="button" class="header-icon-btn" aria-label="Cerrar Top ranking"><span class="icon icon--close ranking-drawer-close-icon" aria-hidden="true"></span></button></header>
+    <div class="ranking-drawer-tabs" role="tablist" aria-label="Periodo del ranking"><button type="button" class="ranking-drawer-tab is-active" role="tab" data-ranking-period="day" aria-selected="true">Hoy</button><button type="button" class="ranking-drawer-tab" role="tab" data-ranking-period="week" aria-selected="false">Semana</button><button type="button" class="ranking-drawer-tab" role="tab" data-ranking-period="month" aria-selected="false">Mes</button></div>
+    <div id="rankingDrawerList" class="ranking-drawer-list" aria-live="polite"></div>
+    <footer class="ranking-drawer-footer" aria-label="Métricas mostradas"><span><span class="icon icon--eye" aria-hidden="true"></span>Leídas</span><span><span class="icon icon--bookmark" aria-hidden="true"></span>Guardadas</span></footer>
+  </aside>
+<!-- Plantillas: fila y esqueleto de carga -->
+<template id="templateRankingRow">
+    <a href="" class="ranking-drawer-row">
+      <span class="ranking-drawer-pos"></span>
+      <span class="ranking-drawer-cover ranking-drawer-cover--empty"><span class="ranking-drawer-cover-fallback">Sin portada</span><img alt="" loading="lazy" decoding="async" hidden /></span>
+      <div class="ranking-drawer-info">
+        <strong data-work-title></strong>
+        <div class="ranking-drawer-metrics">
+          <span class="ranking-drawer-views"><span class="icon icon--eye" aria-hidden="true"></span><span data-view-count></span></span>
+          <span class="ranking-drawer-bookmarks"><span class="icon icon--bookmark" aria-hidden="true"></span><span data-bookmark-count></span></span>
+        </div>
+      </div>
+    </a>
+  </template>
+<template id="templateRankingLoading"><div class="skeleton-ranking-list" aria-hidden="true"></div></template>
+<template id="templateRankingRowSkeleton"><div class="skeleton-ranking-row"><div class="skeleton-ranking-pos"></div><div class="skeleton-ranking-thumb"></div><div class="skeleton-ranking-lines"><span></span><span></span></div></div></template>

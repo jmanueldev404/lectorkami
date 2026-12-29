@@ -1,4 +1,4 @@
-/* Define los marcadores de carga sutiles (skeleton) con la paleta Obsidiana y Surface Container mientras llegan datos de la API. */
+/* Esqueletos de carga y animaciones de entrada (scroll-driven). */
 
 /* Tarjeta esqueleto de obra */
 .skeleton-card {
@@ -14,7 +14,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 12px;
-  background-color: var(--surface-container-high);
+  background-color: var(--bg-3);
 }
 
 .skeleton-cover::after,
@@ -51,7 +51,7 @@
   );
   content: "";
   transform: translateX(-100%);
-  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+  animation: skeleton-shimmer 2.2s ease-in-out infinite;
 }
 
 .skeleton-cover::after {
@@ -101,7 +101,7 @@
 .hero-skeleton-btn,
 .recent-skeleton-line,
 .recent-skeleton-chapter {
-  background: var(--surface-container-high);
+  background: var(--bg-3);
 }
 
 /* El brillo se mueve dentro de cada forma; las tarjetas y filas permanecen quietas. */
@@ -114,9 +114,9 @@
   position: absolute;
   z-index: 1;
   height: 18px;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-sm);
-  background-color: var(--obsidian);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-1);
+  background-color: var(--bg-1);
 }
 
 .skeleton-cover-badge-type {
@@ -142,8 +142,8 @@
   display: block;
   width: 78%;
   height: 1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-container-high);
+  border-radius: var(--r-1);
+  background-color: var(--bg-3);
 }
 
 .skeleton-chapter {
@@ -156,12 +156,12 @@
 .skeleton-chapter span {
   width: 34%;
   height: 0.75rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-container-high);
+  border-radius: var(--r-1);
+  background-color: var(--bg-3);
 }
 
 .skeleton-chapter span:first-child {
-  background-color: var(--turquoise-container);
+  background-color: var(--teal-900);
 }
 
 /* Esqueleto del ranking */
@@ -177,16 +177,16 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface-container-high);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-3);
+  background-color: var(--bg-3);
 }
 
 .skeleton-ranking-thumb {
   width: 2.25rem;
   height: 1.15rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--outline-variant);
+  border-radius: var(--r-1);
+  background-color: var(--bd-1);
 }
 
 .skeleton-ranking-lines {
@@ -198,8 +198,8 @@
 .skeleton-ranking-lines span {
   display: block;
   height: 0.7rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--outline-variant);
+  border-radius: var(--r-1);
+  background-color: var(--bd-1);
 }
 
 .skeleton-ranking-lines span:last-child {
@@ -216,7 +216,7 @@
   display: block;
   width: 100%;
   height: 0.85rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-1);
 }
 
 .skeleton-text-line:first-child { width: 88%; }
@@ -226,7 +226,7 @@
   display: block;
   width: min(18rem, 70%);
   height: 2rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-1);
 }
 
 .scan-skeleton-card {
@@ -234,9 +234,9 @@
   gap: 1rem;
   min-height: 6rem;
   padding: 1.25rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  background: var(--surface-container);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-3);
+  background: var(--bg-2);
 }
 
 .scan-skeleton-logo {
@@ -245,8 +245,8 @@
   width: 52px;
   height: 52px;
   flex: 0 0 52px;
-  border-radius: var(--radius-md);
-  background: var(--surface-container-high);
+  border-radius: var(--r-2);
+  background: var(--bg-3);
 }
 
 .scan-skeleton-copy { display: grid; flex: 1; align-content: center; gap: 0.65rem; }
@@ -269,9 +269,9 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  background: var(--surface-container);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-2);
+  background: var(--bg-2);
 }
 
 .notification-skeleton-row > span:first-child {
@@ -281,11 +281,11 @@
   height: 2rem;
   flex: 0 0 2rem;
   border-radius: 50%;
-  background: var(--surface-container-high);
+  background: var(--bg-3);
 }
 
 .notification-skeleton-row > span:last-child { display: grid; flex: 1; gap: 0.45rem; }
-.notification-skeleton-row i { position: relative; display: block; width: 86%; height: 0.65rem; overflow: hidden; border-radius: var(--radius-sm); background: var(--surface-container-high); }
+.notification-skeleton-row i { position: relative; display: block; width: 86%; height: 0.65rem; overflow: hidden; border-radius: var(--r-1); background: var(--bg-3); }
 .notification-skeleton-row i:last-child { width: 54%; }
 
 .skeleton-chapter-row {
@@ -295,16 +295,64 @@
   gap: 1rem;
   min-height: 3.5rem;
   padding: 0.9rem 1rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .skeleton-chapter-row .skeleton-text-line { width: 36%; }
 .skeleton-chapter-row .skeleton-text-line.is-short { width: 16%; }
 
+/* Animaciones suaves ligadas al scroll (solo CSS) */
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-recent-section,
+    .changelog-version,
+    .legal-section {
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
 /* Animación shimmer */
 @keyframes skeleton-shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
+}
+
+/* Revelación ligada al scroll, con mejora progresiva en navegadores compatibles. */
+@keyframes scroll-reveal {
+  from { opacity: 0.48; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .recent-work-card,
+  .legal-section,
+  .changelog-version {
+    animation: scroll-reveal 1s cubic-bezier(0.2, 0, 0, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-work-card,
+  .legal-section,
+  .changelog-version {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

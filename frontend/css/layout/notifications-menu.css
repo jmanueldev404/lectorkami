@@ -16,10 +16,10 @@
   align-items: center;
   justify-content: center;
   padding: 0 3px;
-  border-radius: var(--radius-full);
-  background-color: var(--ruby);
-  color: var(--on-ruby);
-  font-family: var(--font-mono);
+  border-radius: var(--r-full);
+  background-color: var(--ruby-500);
+  color: var(--ruby-on);
+  font-family: var(--font);
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
@@ -33,12 +33,12 @@
   z-index: 45;
   display: flex;
   width: min(380px, calc(100vw - 1.5rem));
-  max-height: min(650px, calc(100dvh - var(--header-height) - 1.2rem));
+  max-height: min(650px, calc(100dvh - var(--head-h) - 1.2rem));
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-lg);
-  background-color: var(--surface-container);
+  border-radius: var(--r-3);
+  background-color: var(--bg-2);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
 }
 
@@ -49,7 +49,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.9rem 1rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .notification-panel-title {
@@ -63,12 +63,12 @@
   width: 17px;
   height: 17px;
   flex: 0 0 17px;
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .notification-panel-header h2 {
   margin: 0;
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-size: 16px;
   font-weight: 600;
 }
@@ -91,32 +91,32 @@
 .notification-panel-actions button {
   padding: 0.25rem 0.35rem;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-1);
   background: transparent;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font: inherit;
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--transition-state), color var(--transition-state);
+  transition: background-color var(--tr-1), color var(--tr-1);
 }
 
 .notification-panel-actions button:hover:not(:disabled),
 .notification-panel-actions button:focus-visible {
   outline: none;
   background-color: transparent;
-  color: var(--on-surface);
+  color: var(--fg-1);
 }
 
 .notification-panel-actions button.is-destructive {
-  color: var(--ruby);
+  color: var(--ruby-500);
 }
 
 .notification-panel-actions button.is-destructive:hover:not(:disabled),
 .notification-panel-actions button.is-destructive:focus-visible {
   background-color: transparent;
-  color: var(--ruby);
+  color: var(--ruby-500);
 }
 
 .notification-panel-actions button:disabled {
@@ -130,7 +130,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   padding: 0 1rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .notification-tabs button {
@@ -145,16 +145,16 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: color var(--transition-state);
+  transition: color var(--tr-1);
 }
 
 .notification-tabs button[aria-selected="true"] {
-  color: var(--on-surface);
+  color: var(--fg-1);
 }
 
 .notification-tabs button[aria-selected="true"]::after {
@@ -163,14 +163,14 @@
   bottom: -1px;
   left: 0;
   height: 2px;
-  background-color: var(--turquoise);
+  background-color: var(--teal-500);
   content: "";
 }
 
 .notification-tabs button:hover,
 .notification-tabs button:focus-visible {
   outline: none;
-  color: var(--on-surface);
+  color: var(--fg-1);
   background-color: transparent;
 }
 
@@ -181,10 +181,10 @@
   align-items: center;
   justify-content: center;
   padding: 0 4px;
-  border-radius: var(--radius-full);
+  border-radius: var(--r-full);
   background-color: rgba(255, 255, 255, 0.07);
-  color: var(--on-surface);
-  font-family: var(--font-mono);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 600;
 }
@@ -214,7 +214,7 @@
   font: inherit;
   text-align: left;
   text-decoration: none;
-  transition: background-color var(--transition-state), border-color var(--transition-state);
+  transition: background-color var(--tr-1), border-color var(--tr-1);
 }
 
 .notification-item:hover {
@@ -224,7 +224,7 @@
 .notification-item:focus-visible {
   position: relative;
   z-index: 1;
-  outline: 2px solid var(--turquoise);
+  outline: 2px solid var(--teal-500);
   outline-offset: -2px;
 }
 
@@ -248,7 +248,7 @@
 }
 
 .notification-item-main:focus-visible {
-  outline: 2px solid var(--turquoise);
+  outline: 2px solid var(--teal-500);
   outline-offset: 2px;
 }
 
@@ -261,8 +261,8 @@
   border: 0;
   border-radius: 0;
   background-color: transparent;
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 700;
 }
@@ -289,10 +289,10 @@
   border: 0;
   border-radius: 50%;
   background-color: transparent;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font: inherit;
   cursor: pointer;
-  transition: color var(--transition-state), background-color var(--transition-state);
+  transition: color var(--tr-1), background-color var(--tr-1);
 }
 
 .notification-mark-read .icon,
@@ -305,7 +305,7 @@
 .notification-mark-read:focus-visible {
   outline: none;
   background-color: rgba(255, 255, 255, 0.05);
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .notification-item-actions {
@@ -319,8 +319,8 @@
   padding: 0;
   border-radius: 0;
   background-color: transparent;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 9px;
   letter-spacing: 0.2px;
 }
@@ -335,35 +335,35 @@
   border: 0;
   border-radius: 50%;
   background-color: transparent;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font: inherit;
   cursor: pointer;
-  transition: color var(--transition-state), background-color var(--transition-state);
+  transition: color var(--tr-1), background-color var(--tr-1);
 }
 
 .notification-delete-one:hover,
 .notification-delete-one:focus-visible {
   outline: none;
   background-color: rgba(244, 63, 94, 0.06);
-  color: var(--ruby);
+  color: var(--ruby-500);
 }
 
 .notification-item-copy strong {
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-size: 14px;
   line-height: 1.35;
   font-weight: 600;
 }
 
 .notification-item-copy > span {
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 12.5px;
   line-height: 1.45;
 }
 
 .notification-item-copy time {
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 11px;
   opacity: 0.8;
 }
@@ -373,7 +373,7 @@
   height: 5px;
   flex: 0 0 5px;
   border-radius: 50%;
-  background-color: var(--turquoise);
+  background-color: var(--teal-500);
 }
 
 /* Estado vacío */
@@ -386,7 +386,7 @@
   gap: 0.5rem;
   margin: 0;
   padding: 1.25rem 1rem;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 12.5px;
   text-align: center;
 }
@@ -398,18 +398,18 @@
 }
 
 .notification-empty-state.is-error {
-  color: var(--ruby);
+  color: var(--ruby-500);
 }
 
 /* Ajuste responsivo */
 @media (max-width: 640px) {
   .notification-panel {
     position: fixed;
-    top: calc(var(--header-height) + 0.5rem);
+    top: calc(var(--head-h) + 0.5rem);
     right: 0.75rem;
     left: 0.75rem;
     width: auto;
-    max-height: calc(100dvh - var(--header-height) - 1rem);
+    max-height: calc(100dvh - var(--head-h) - 1rem);
   }
 
   .notification-panel-header {

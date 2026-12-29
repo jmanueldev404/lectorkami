@@ -1,4 +1,4 @@
-/* Define los controles reutilizables con estilo sobrio y limpio: botones Turquesa/Superficie, encabezados de página, campos de texto y mensajes de estado. */
+/* Controles reutilizables: botones, inputs y estados de foco. */
 
 /* Botones principales, secundarios e iconográficos */
 .btn-solid-accent,
@@ -9,8 +9,8 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0 1.25rem;
-  border-radius: var(--radius-md);
-  font-family: var(--font-label);
+  border-radius: var(--r-2);
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.1px;
@@ -18,16 +18,16 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    opacity var(--transition-state),
-    border-color var(--transition-state),
-    color var(--transition-state),
-    background-color var(--transition-state);
+    opacity var(--tr-1),
+    border-color var(--tr-1),
+    color var(--tr-1),
+    background-color var(--tr-1);
 }
 
 .btn-solid-accent {
-  border: 1px solid var(--turquoise);
-  background-color: var(--turquoise);
-  color: var(--on-turquoise);
+  border: 1px solid var(--teal-500);
+  background-color: var(--teal-500);
+  color: var(--teal-on);
 }
 
 .btn-solid-accent:hover:not(:disabled) {
@@ -35,14 +35,14 @@
 }
 
 .btn-outline-accent {
-  border: 1px solid var(--outline-variant);
-  background-color: var(--surface-container-high);
-  color: var(--on-surface-container-high);
+  border: 1px solid var(--bd-1);
+  background-color: var(--bg-3);
+  color: var(--fg-1);
 }
 
 .btn-outline-accent:hover:not(:disabled) {
-  border-color: var(--turquoise);
-  color: var(--on-surface);
+  border-color: var(--teal-500);
+  color: var(--fg-1);
 }
 
 .btn-solid-accent:disabled,
@@ -59,8 +59,8 @@
 
 .page-kicker {
   margin: 0 0 0.4rem;
-  color: var(--turquoise);
-  font-family: var(--font-label);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -69,8 +69,8 @@
 
 .page-title {
   margin: 0;
-  color: var(--on-surface);
-  font-family: var(--font-display);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: clamp(26px, 3.6vw, 34px);
   font-weight: 700;
   line-height: 1.2;
@@ -79,7 +79,7 @@
 
 .page-intro {
   margin: 0.65rem 0 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -90,8 +90,8 @@
 
 .page-section > .section-title {
   margin: 0;
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 20px;
   font-weight: 600;
 }
@@ -101,8 +101,8 @@
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 1.25rem;
-  color: var(--turquoise);
-  font-family: var(--font-label);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -126,8 +126,8 @@
 .page-form label {
   display: block;
   margin-bottom: 0.4rem;
-  color: var(--on-surface);
-  font-family: var(--font-label);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 600;
 }
@@ -142,14 +142,14 @@
 .page-form textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-2);
   outline: none;
-  background-color: var(--obsidian);
-  color: var(--on-surface);
+  background-color: var(--bg-1);
+  color: var(--fg-1);
   font: inherit;
   font-size: 14px;
-  transition: border-color var(--transition-state);
+  transition: border-color var(--tr-1);
 }
 
 .page-search-row input,
@@ -167,13 +167,13 @@
 .page-search-row input::placeholder,
 .page-form input::placeholder,
 .page-form textarea::placeholder {
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
 }
 
 .page-search-row input:focus,
 .page-form input:focus,
 .page-form textarea:focus {
-  border-color: var(--turquoise);
+  border-color: var(--teal-500);
 }
 
 .page-search-row .btn-solid-accent {
@@ -183,13 +183,13 @@
 .page-status {
   min-height: 1.25rem;
   margin: 0.75rem 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 14px;
 }
 
 .form-help {
   margin: 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -197,18 +197,18 @@
 .form-message {
   min-height: 1.25rem;
   margin: 0.25rem 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 14px;
 }
 
 .page-status.is-error,
 .form-message.is-error {
-  color: var(--ruby);
+  color: var(--ruby-500);
 }
 
 .page-status.is-success,
 .form-message.is-success {
-  color: var(--on-turquoise-container);
+  color: var(--teal-200);
 }
 
 /* Adaptación responsiva */

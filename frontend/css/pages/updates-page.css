@@ -10,7 +10,7 @@
   max-width: 720px;
   margin-bottom: 1.85rem;
   padding-bottom: 1.4rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .changelog-overview {
@@ -18,7 +18,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   padding-bottom: 1.35rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .changelog-stat-card {
@@ -31,8 +31,8 @@
 .changelog-stat-card > span {
   display: block;
   margin-bottom: 0.5rem;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.7px;
@@ -46,8 +46,8 @@
 }
 
 .changelog-stat-card strong {
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.3px;
@@ -58,11 +58,11 @@
   display: inline-flex;
   align-items: center;
   padding: 0.22rem 0.62rem;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-full);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-full);
   background: rgba(10, 14, 23, 0.45);
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -71,8 +71,14 @@
 
 .changelog-pill.is-current {
   border-color: rgba(20, 184, 166, 0.32);
-  background-color: var(--turquoise-container);
-  color: var(--on-turquoise-container);
+  background-color: var(--teal-900);
+  color: var(--teal-200);
+}
+
+.changelog-pill.is-history {
+  border-color: var(--bd-1);
+  background-color: var(--bg-3);
+  color: var(--fg-3);
 }
 
 /* Índice lateral e hilo */
@@ -92,7 +98,7 @@
 
 .changelog-history-heading h2 {
   margin: 0;
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-size: clamp(22px, 2.8vw, 26px);
   letter-spacing: -0.3px;
 }
@@ -106,9 +112,9 @@
 
 .changelog-version-nav {
   position: sticky;
-  top: calc(var(--header-height) + 1.25rem);
+  top: calc(var(--head-h) + 1.25rem);
   display: grid;
-  max-height: calc(100dvh - var(--header-height) - 2.5rem);
+  max-height: calc(100dvh - var(--head-h) - 2.5rem);
   gap: 0.25rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -117,8 +123,8 @@
 
 .changelog-version-nav-title {
   margin: 0 0 0.45rem 0.35rem;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.75px;
@@ -133,20 +139,20 @@
   padding: 0.5rem 0.6rem;
   border: 1px solid transparent;
   border-radius: 10px;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   text-decoration: none;
-  transition: background-color var(--transition-state), border-color var(--transition-state), color var(--transition-state);
+  transition: background-color var(--tr-1), border-color var(--tr-1), color var(--tr-1);
 }
 
 .changelog-version-nav a:hover {
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
+  background-color: var(--bg-3);
+  color: var(--fg-1);
 }
 
 .changelog-version-nav a.is-active {
   border-color: rgba(20, 184, 166, 0.28);
   background-color: rgba(0, 55, 49, 0.48);
-  color: var(--on-surface);
+  color: var(--fg-1);
 }
 
 .changelog-version-nav a > span:last-child {
@@ -155,13 +161,13 @@
 }
 
 .changelog-version-nav strong {
-  font-family: var(--font-mono);
+  font-family: var(--font);
   font-size: 12.5px;
   font-weight: 700;
 }
 
 .changelog-version-nav small {
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 10.5px;
 }
 
@@ -172,40 +178,49 @@
   height: 1.65rem;
   place-items: center;
   border-radius: 50%;
-  background-color: var(--surface-container-high);
-  color: var(--turquoise);
+  background-color: var(--bg-3);
+  color: var(--fg-3);
 }
 
-.changelog-version-nav a.is-active .changelog-nav-marker {
-  background-color: var(--turquoise);
-  color: var(--on-turquoise);
+.changelog-nav-marker.is-current {
+  background-color: var(--teal-500);
+  color: var(--teal-on);
+}
+
+.changelog-nav-marker.is-history {
+  background-color: var(--bg-3);
+  color: var(--teal-500);
 }
 
 .changelog-nav-marker .icon {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .changelog-nav-marker.is-upcoming {
-  background-color: var(--gold-container);
-  color: var(--gold);
+  background-color: var(--gold-900);
+  color: var(--gold-500);
 }
 
 /* Próxima versión y acordeones */
 .changelog-thread {
+  --thread-axis: 0.95rem;
+  --thread-inset: 2.85rem;
+  --thread-node-size: 2.2rem;
+  --thread-node-half: 1.1rem;
   position: relative;
   display: grid;
   gap: 1.15rem;
-  padding-left: 2.85rem;
+  padding-left: var(--thread-inset);
 }
 
 .changelog-thread::before {
   position: absolute;
   top: 1.4rem;
   bottom: 1.4rem;
-  left: 0.95rem;
-  width: 2px;
-  background: linear-gradient(180deg, var(--gold) 0%, var(--outline-variant) 18%, var(--outline-variant) 88%, transparent 100%);
+  left: calc(var(--thread-axis) - 1.5px);
+  width: 3px;
+  background: rgba(20, 184, 166, 0.3);
   content: "";
 }
 
@@ -217,37 +232,26 @@
   padding: 0.4rem 0 0.6rem;
 }
 
-.changelog-upcoming-card::before {
-  position: absolute;
-  top: 1.05rem;
-  left: -2.26rem;
-  width: 11px;
-  height: 11px;
-  border: 2px solid var(--obsidian);
-  border-radius: 50%;
-  background-color: var(--gold);
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
-  content: "";
-}
-
 .changelog-upcoming-indicator {
+  position: absolute;
+  top: 0.475rem;
+  left: calc(var(--thread-axis) - var(--thread-inset) - var(--thread-node-half));
   display: grid;
-  flex: 0 0 2.35rem;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: var(--thread-node-size);
+  height: var(--thread-node-size);
   place-items: center;
-  border: 1px solid rgba(251, 191, 36, 0.28);
-  border-radius: 10px;
-  background-color: var(--gold-container);
-  color: var(--gold);
+  border: 3px solid var(--bg-1);
+  border-radius: 50%;
+  background-color: var(--gold-900);
+  color: var(--gold-500);
 }
 
 .changelog-upcoming-indicator .icon { width: 1.05rem; height: 1.05rem; }
 .changelog-upcoming-card > div { flex: 1; min-width: 0; }
 
 .changelog-version-label {
-  color: var(--gold);
-  font-family: var(--font-label);
+  color: var(--gold-500);
+  font-family: var(--font);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.7px;
@@ -255,7 +259,7 @@
 
 .changelog-upcoming-card p {
   margin: 0.22rem 0 0;
-  color: var(--text-soft);
+  color: var(--fg-2);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -263,7 +267,7 @@
 .changelog-preview-groups {
   margin-top: -0.75rem;
   padding: 0 0 1.6rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .changelog-version-list {
@@ -275,8 +279,13 @@
 .changelog-version {
   position: relative;
   padding: 1.15rem 0;
-  border-bottom: 1px solid var(--outline-variant);
-  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+  border-bottom: 1px solid var(--bd-1);
+  scroll-margin-top: calc(var(--head-h) + 1.25rem);
+}
+
+.changelog-version.is-current {
+  position: relative;
+  border-bottom-color: var(--teal-bd);
 }
 
 .changelog-version:last-child {
@@ -300,36 +309,45 @@
 
 .changelog-node-marker {
   position: absolute;
-  top: 0.2rem;
-  left: -2.85rem;
+  top: 0.05rem;
+  left: calc(var(--thread-axis) - var(--thread-inset) - var(--thread-node-half));
   display: grid;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: var(--thread-node-size);
+  height: var(--thread-node-size);
   place-items: center;
-  border: 3px solid var(--obsidian);
+  border: 3px solid var(--bg-1);
   border-radius: 50%;
-  background-color: var(--surface-container-high);
-  color: var(--turquoise);
+  background-color: var(--bg-3);
+  color: var(--fg-3);
 }
 
 .changelog-node-marker .icon {
-  width: 0.85rem;
-  height: 0.85rem;
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .changelog-node-marker .node-current-icon { display: none; }
+.changelog-node-marker.is-history {
+  background-color: var(--bg-3);
+  color: var(--teal-500);
+}
 .changelog-version.is-current .changelog-node-marker {
-  background-color: var(--turquoise);
-  color: var(--on-turquoise);
-  box-shadow: 0 0 12px rgba(20, 184, 166, 0.45);
+  background-color: var(--teal-500);
+  color: var(--teal-on);
+  animation: changelog-current-pulse 2.4s ease-in-out infinite;
 }
 .changelog-version.is-current .node-current-icon { display: block; }
 .changelog-version.is-current .node-history-icon { display: none; }
 
+@keyframes changelog-current-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.3); }
+  50% { box-shadow: 0 0 0 7px rgba(20, 184, 166, 0); }
+}
+
 .changelog-release-title {
   grid-column: 1 / -1;
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: clamp(17px, 2.3vw, 20px);
   font-weight: 600;
   letter-spacing: -0.2px;
@@ -346,27 +364,27 @@
 .changelog-version-badge {
   padding: 0.2rem 0.52rem;
   border-radius: 6px;
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
-  font-family: var(--font-mono);
+  background-color: var(--bg-3);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 11.5px;
   font-weight: 700;
 }
 
 .changelog-version.is-current .changelog-version-badge {
-  background-color: var(--turquoise-container);
-  color: var(--on-turquoise-container);
+  background-color: var(--teal-900);
+  color: var(--teal-200);
 }
 
 .changelog-release-meta time {
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 12.5px;
 }
 
 .changelog-release-lead {
   grid-column: 1 / -1;
   margin-top: 0.15rem;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 13.5px;
   line-height: 1.5;
 }
@@ -375,8 +393,8 @@
   grid-column: 1 / -1;
   justify-self: start;
   margin-top: 0.25rem;
-  color: var(--turquoise);
-  font-family: var(--font-label);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 12px;
   font-weight: 600;
 }
@@ -395,15 +413,15 @@
 }
 
 .changelog-change-group.is-new {
-  --change-accent: var(--gold);
+  --change-accent: var(--gold-500);
   --change-bg: rgba(64, 45, 0, 0.35);
 }
 .changelog-change-group.is-improved {
-  --change-accent: var(--turquoise);
+  --change-accent: var(--teal-500);
   --change-bg: rgba(0, 55, 49, 0.35);
 }
 .changelog-change-group.is-fixed {
-  --change-accent: var(--ruby);
+  --change-accent: var(--ruby-500);
   --change-bg: rgba(64, 0, 13, 0.35);
 }
 
@@ -412,10 +430,10 @@
   align-items: center;
   margin: 0.85rem 0 0.65rem;
   padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-full);
-  background-color: var(--change-bg, var(--surface-container-high));
-  color: var(--change-accent, var(--on-surface));
-  font-family: var(--font-label);
+  border-radius: var(--r-full);
+  background-color: var(--change-bg, var(--bg-3));
+  color: var(--change-accent, var(--fg-1));
+  font-family: var(--font);
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.55px;
@@ -427,7 +445,7 @@
   gap: 0.5rem;
   margin: 0;
   padding: 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 13.5px;
   line-height: 1.5;
   list-style: none;
@@ -445,12 +463,12 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: var(--change-accent, var(--gold));
+  background-color: var(--change-accent, var(--gold-500));
   content: "";
 }
 
 .changelog-feature-list strong {
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-weight: 600;
 }
 
@@ -488,15 +506,8 @@
   }
 
   .changelog-thread {
-    padding-left: 2.25rem;
-  }
-
-  .changelog-thread::before {
-    left: 0.75rem;
-  }
-
-  .changelog-upcoming-card::before {
-    left: -1.86rem;
+    --thread-axis: 0.75rem;
+    --thread-inset: 2.25rem;
   }
 
   .changelog-upcoming-card {
@@ -504,7 +515,4 @@
     align-items: flex-start;
   }
 
-  .changelog-node-marker {
-    left: -2.42rem;
-  }
 }

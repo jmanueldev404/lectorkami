@@ -1,4 +1,4 @@
-/* Da estilo limpio y sobrio a las pantallas de acceso, registro y recuperación de contraseña sobre superficies sólidas #111827. */
+/* Estilos de formularios de acceso, registro y recuperación. */
 
 /* Contenedor centrado y tarjeta */
 .auth-standalone-page {
@@ -6,15 +6,45 @@
   min-height: 100dvh;
   place-items: center;
   padding: 1.5rem 1rem;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(20, 184, 166, 0.1), transparent 42%),
+    var(--bg-1);
 }
 
 .auth-container {
   width: min(460px, 100%);
   margin: clamp(1rem, 4vh, 3rem) auto;
   padding: clamp(1.5rem, 4vw, 2.25rem);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-xl);
-  background-color: var(--surface-container);
+  border: 1px solid var(--bd-1);
+  border-radius: var(--r-4);
+  background-color: var(--bg-2);
+}
+
+.auth-form-layout {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-recovery-layout {
+  width: min(620px, 100%);
+  margin-block: 0;
+}
+
+.auth-recovery-layout .auth-brand-bar {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.auth-recovery-layout .page-heading {
+  max-width: 38rem;
+  margin-bottom: 2rem;
+}
+
+.auth-recovery-layout .page-form {
+  max-width: 36rem;
 }
 
 .auth-container .page-heading {
@@ -27,15 +57,15 @@
   justify-content: space-between;
   padding-bottom: 1.25rem;
   margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .auth-brand-link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
@@ -72,16 +102,16 @@
   padding: 0;
   transform: translateY(-50%);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-1);
   background: transparent;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   cursor: pointer;
-  transition: background-color var(--transition-state), color var(--transition-state);
+  transition: background-color var(--tr-1), color var(--tr-1);
 }
 
 .password-toggle:hover {
-  background-color: var(--surface-container-high);
-  color: var(--on-surface);
+  background-color: var(--bg-3);
+  color: var(--fg-1);
 }
 
 .password-toggle .icon {
@@ -104,8 +134,8 @@
 
 .auth-inline-row a,
 .auth-switch a {
-  color: var(--turquoise);
-  font-family: var(--font-label);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -118,7 +148,7 @@
 
 .auth-switch {
   margin: 1.25rem 0 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 14px;
   text-align: center;
 }

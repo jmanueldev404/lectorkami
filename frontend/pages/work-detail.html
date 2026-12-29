@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Metadatos y fuentes -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Detalle de obra — LectorKami</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+
+    <!-- Estilos base, estructura y detalle de obra -->
+    <link rel="stylesheet" href="../css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="../css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="../css/components/loading-indicator.css" />
+    <link rel="stylesheet" href="../css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="../css/layout/layout-and-header.css" />
+    <link rel="stylesheet" href="../css/layout/notifications-menu.css" />
+    <link rel="stylesheet" href="../css/layout/account-menu.css" />
+    <link rel="stylesheet" href="../css/layout/ranking-drawer.css" />
+    <link rel="stylesheet" href="../css/layout/footer.css" />
+    <link rel="stylesheet" href="../css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="../css/pages/work-detail-page.css" />
+  </head>
+  <body>
+    <!-- Marco compartido de la aplicación -->
+    <div id="appLayout" class="app-shell sidebar-collapsed">
+      <div data-template="sidebar"></div>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
+      <div class="app-main-wrapper">
+        <div data-template="header"></div>
+
+        <!-- Contenido de detalle y capítulos -->
+        <main class="app-content interior-page work-detail-page">
+          <div id="workContent" aria-live="polite" aria-busy="true">
+            <kami-loading-bar class="loading-bar--spaced"></kami-loading-bar>
+            <div class="work-hero work-hero--skeleton" aria-hidden="true">
+              <div class="work-hero-inner">
+                <div class="work-hero-main">
+                  <div class="work-detail-cover work-skeleton-cover"></div>
+                  <div class="work-hero-copy">
+                    <span class="skeleton-text-line work-skeleton-back"></span>
+                    <span class="skeleton-text-line work-skeleton-tags"></span>
+                    <span class="skeleton-heading-line work-skeleton-title"></span>
+                    <span class="skeleton-text-line is-short"></span>
+                    <span class="skeleton-text-line work-skeleton-cta"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="workDetailLayout" class="work-detail-layout" hidden>
+            <div class="work-detail-main-column">
+              <section id="workSynopsisPanel" class="work-panel" aria-labelledby="workSynopsisTitle"></section>
+
+              <section class="work-panel work-chapters-section" aria-labelledby="chaptersTitle">
+                <div class="work-panel-heading chapter-panel-heading">
+                  <div class="work-panel-title-group">
+                    <span class="icon icon--catalog" aria-hidden="true"></span>
+                    <h2 id="chaptersTitle">Capítulos</h2>
+                    <span id="chapterCount" class="chapter-count-badge" aria-label="Cargando capítulos"><span class="skeleton-text-line" aria-hidden="true"></span></span>
+                  </div>
+                  <button id="chapterSortToggle" class="chapter-sort-toggle" type="button" aria-label="Ordenar capítulos más antiguos primero">
+                    <span class="icon icon--chevron-down" aria-hidden="true"></span>
+                    <span>Más recientes</span>
+                  </button>
+                </div>
+                <div id="chapterList" class="chapter-list" aria-live="polite"></div>
+                <button id="loadMoreChapters" class="btn-outline-accent page-more-button" type="button" hidden>
+                  Mostrar más capítulos
+                </button>
+              </section>
+            </div>
+
+            <aside id="workInfoSidebar" class="work-detail-sidebar" aria-label="Estadísticas y ficha de la obra"></aside>
+          </div>
+          <template id="templateWorkHero">
+            <section class="work-hero"><div class="work-detail-backdrop" aria-hidden="true"></div><div class="work-hero-overlay" aria-hidden="true"></div><div class="work-hero-inner"><div class="work-hero-main"><div class="work-detail-art"><div class="work-detail-cover work-detail-cover-fallback">Sin portada</div><img class="work-detail-cover" alt="" fetchpriority="high" hidden /></div><div class="work-hero-copy"><a class="work-detail-back-link" href="../pages/works.html"><span aria-hidden="true">←</span><span>Volver al catálogo</span></a><div class="work-detail-tags"><span class="work-type-badge" data-work-type hidden></span><span class="work-status-badge" data-work-status hidden></span><span class="work-demographic-badge" data-demographic hidden></span><span data-genres></span></div><h1 class="work-detail-title" data-title></h1><p class="work-alternative-title" data-alternative-titles hidden></p><div class="work-credits" data-credits hidden></div><div id="workQuickActions" class="work-detail-actions"></div></div></div></div></section>
+          </template>
+          <template id="templateWorkGenre"><span class="work-hero-genre"></span></template>
+          <template id="templateReadAction"><a class="btn-solid-accent work-read-button" href=""><span class="icon icon--catalog" aria-hidden="true"></span><span data-action-label></span><span class="icon icon--arrow-right icon--15" aria-hidden="true"></span></a></template>
+          <template id="templateWorkSynopsis"><div class="work-panel-heading"><div class="work-panel-title-group"><span class="icon icon--updates" aria-hidden="true"></span><h2 id="workSynopsisTitle">Sinopsis</h2></div></div><p class="work-synopsis" data-synopsis></p></template>
+          <template id="templateSidebarFacts"><section class="work-panel work-stats-panel" aria-labelledby="workStatsTitle"><div class="work-panel-heading"><div class="work-panel-title-group"><span class="icon icon--trophy" aria-hidden="true"></span><h2 id="workStatsTitle">Estadísticas</h2></div><span class="work-rating-count" data-rating-count></span></div><div class="work-stats-grid"><div class="work-stat-card is-rating"><span>Valoración</span><strong><span class="icon icon--star" aria-hidden="true"></span><span data-rating></span></strong></div><div class="work-stat-card"><span>Lecturas</span><strong data-views></strong></div><div class="work-stat-card is-library"><span>En biblioteca</span><strong data-bookmarks></strong></div><div class="work-stat-card"><span>Capítulos</span><strong id="workChapterStat">—</strong></div></div></section><section class="work-panel work-facts-panel" aria-labelledby="workFactsTitle"><div class="work-panel-heading"><h2 id="workFactsTitle">Ficha de la obra</h2></div><dl class="work-facts" data-facts></dl></section><section id="relatedWorksPanel" class="work-panel work-related-panel" aria-labelledby="relatedWorksTitle" hidden><div class="work-panel-heading"><h2 id="relatedWorksTitle">También te puede gustar</h2></div><div id="relatedWorksList" class="related-works-list"></div></section></template>
+          <template id="templateFactItem"><div class="work-fact"><dt data-label></dt><dd data-value></dd></div></template>
+          <template id="templateChapterRow"><a class="chapter-row" href=""><div class="chapter-row-main"><span class="chapter-number" data-number></span><div class="chapter-row-copy"><h3 class="chapter-name" data-title></h3><p class="chapter-meta" data-pages></p></div></div><div class="chapter-row-details"><span class="chapter-views-pill"><span class="icon icon--eye" aria-hidden="true"></span><span data-views></span></span><time data-published hidden></time></div></a></template>
+          <template id="templateRelatedWork"><a class="related-work-card" href=""><span class="related-work-cover"><span class="related-work-fallback">Sin portada</span><img alt="" loading="lazy" decoding="async" hidden /></span><span class="related-work-copy"><strong data-title></strong><span data-type></span><small data-rating></small></span></a></template>
+          <template id="templateChapterSkeleton"><div class="skeleton-chapter-row" aria-hidden="true"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></div></template>
+        </main>
+
+        <div data-template="footer"></div>
+      </div>
+    </div>
+
+    <!-- Controlador de la página -->
+    <script type="module" src="../js/pages/work-detail.js"></script>
+  <div data-template="ranking"></div>
+  </body>
+</html>
