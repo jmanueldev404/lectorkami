@@ -1,0 +1,32 @@
+<!-- Barra lateral compartida: marca, navegación y reloj -->
+<aside id="sidebarPanel" class="app-sidebar" aria-label="Menú lateral">
+        <div class="sidebar-top-block">
+            <div class="sidebar-brand" id="sidebarHeaderSlot">
+              <a href="./index.html" class="sidebar-brand-link" aria-label="LectorKami, santuario de la lectura" title="LectorKami · Santuario de la lectura">
+                <img class="sidebar-brand-logo" src="./assets/logo.svg" width="26" height="26" alt="" aria-hidden="true" />
+                <span class="sidebar-brand-wordmark">
+                  <span class="sidebar-brand-title">Lector<span class="brand-title-accent">Kami</span></span>
+                  <span class="sidebar-brand-subtitle">SANTUARIO</span>
+                </span>
+              </a>
+              <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" aria-label="Expandir o contraer menú" title="Expandir / Colapsar menú" aria-controls="appSidebar" aria-expanded="false">
+                <span class="ui-icon icon icon--menu" aria-hidden="true"></span>
+              </button>
+            </div>
+            <!-- Navegación principal -->
+            <nav id="appSidebar" class="sidebar-nav" aria-label="Navegación principal">
+              <a href="./index.html" class="sidebar-link" title="Inicio"><span class="sidebar-icon icon icon--home" aria-hidden="true"></span><span class="sidebar-label">Inicio</span></a>
+              <a href="./pages/works.html" class="sidebar-link" title="Catálogo"><span class="sidebar-icon icon icon--catalog" aria-hidden="true"></span><span class="sidebar-label">Catálogo</span></a>
+              <a href="./pages/scans.html" class="sidebar-link" title="Scanlations"><span class="sidebar-icon icon icon--scanlations" aria-hidden="true"></span><span class="sidebar-label">Scanlations</span></a>
+              <a href="./pages/updates.html" class="sidebar-link" title="Novedades"><span class="sidebar-icon icon icon--updates" aria-hidden="true"></span><span class="sidebar-label">Novedades</span></a>
+            </nav>
+          </div>
+          <!-- Reloj local -->
+          <div class="sidebar-footer">
+            <div class="sidebar-clock-card" title="Hora actual en Colombia (America/Bogota)" aria-label="Reloj del santuario">
+              <span class="sidebar-clock-icon icon icon--clock" aria-hidden="true"></span>
+              <time id="colombiaClock" class="sidebar-clock-time"><span data-clock-part="hour">--</span>:<span data-clock-part="minute">--</span><span class="sidebar-clock-seconds">:<span data-clock-part="second">--</span></span><span data-clock-part="dayPeriod">AM</span></time>
+              <span class="sidebar-label sidebar-clock-zone">Hora local</span>
+            </div>
+          </div>
+      </aside>

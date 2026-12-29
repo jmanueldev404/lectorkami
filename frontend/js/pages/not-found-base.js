@@ -1,3 +1,4 @@
+// Ajusta la etiqueta <base> para resolver rutas en URLs anidadas (404).
 const pathParts = window.location.pathname.split("/").filter(Boolean);
 const frontendIndex = pathParts.lastIndexOf("frontend");
 let appRoot;

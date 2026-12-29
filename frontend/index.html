@@ -1,98 +1,183 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <!-- Metadatos y fuente única (space grotesk) -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0e17" />
-    <title>LectorKami — El Santuario de la Lectura</title>
-    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    />
 
-    <!-- Estilos base, estructura y portada -->
-    <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
-    <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
-    <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
-    <link rel="stylesheet" href="./css/components/loading-indicator.css" />
-    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
-    <link rel="stylesheet" href="./css/layout/notifications-menu.css" />
-    <link rel="stylesheet" href="./css/layout/account-menu.css" />
-    <link rel="stylesheet" href="./css/layout/ranking-drawer.css" />
-    <link rel="stylesheet" href="./css/layout/footer.css" />
-    <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
-    <link rel="stylesheet" href="./css/components/work-cards.css" />
-    <link rel="stylesheet" href="./css/pages/home-page.css" />
-  </head>
-  <body>
-    <!-- Marco compartido de la aplicación -->
-    <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside id="appSidebarMount" class="app-sidebar" aria-label="Menú lateral"></aside>
-      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+<head>
+  <!-- Metadatos y fuente única (space grotesk) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0e17" />
+  <title>LectorKami — El Santuario de la Lectura</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
 
-      <div class="app-main-wrapper">
-        <header id="appHeaderMount" class="app-header"></header>
+  <!-- Estilos base, estructura y portada -->
+  <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
+  <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
+  <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
+  <link rel="stylesheet" href="./css/components/loading-indicator.css" />
+  <link rel="stylesheet" href="./css/layout/layout-and-header.css" />
+  <link rel="stylesheet" href="./css/layout/notifications-menu.css" />
+  <link rel="stylesheet" href="./css/layout/account-menu.css" />
+  <link rel="stylesheet" href="./css/layout/ranking-drawer.css" />
+  <link rel="stylesheet" href="./css/layout/footer.css" />
+  <link rel="stylesheet" href="./css/components/buttons-and-fields.css" />
+  <link rel="stylesheet" href="./css/components/work-cards.css" />
+  <link rel="stylesheet" href="./css/pages/home-page.css" />
+</head>
 
-        <!-- Portada hero y capítulos recientes -->
-        <main id="appContent" class="app-content home-page">
-          <div class="home-container">
-            <section
-              id="popularWorksCarousel"
-              class="popular-works-carousel"
-              aria-label="Carrusel de obras destacadas"
-              aria-roledescription="carrusel"
-            >
-              <div id="popularWorksSlide" class="popular-works-slide-host" aria-live="off"></div>
+<body>
+  <!-- Marco compartido de la aplicación -->
+  <div id="appLayout" class="app-shell sidebar-collapsed">
+    <div data-template="sidebar"></div>
+    <div id="mobileOverlay" class="mobile-overlay" hidden></div>
 
-              <div class="popular-works-controls">
-                <div
-                  id="popularWorksDots"
-                  class="popular-works-dots"
-                  role="tablist"
-                  aria-label="Elegir obra destacada"
-                ></div>
+    <div class="app-main-wrapper">
+      <div data-template="header"></div>
 
+      <!-- Portada hero y capítulos recientes -->
+      <main id="appContent" class="app-content home-page">
+        <div class="home-container">
+          <section id="featuredCarousel" class="popular-works-carousel" aria-label="Carrusel de obras destacadas"
+            aria-roledescription="carrusel">
+            <div id="featuredSlide" class="popular-works-slide-host" aria-live="off"></div>
+
+            <div class="popular-works-controls">
+              <div id="featuredDots" class="popular-works-dots" role="tablist" aria-label="Elegir obra destacada">
               </div>
-            </section>
 
-            <section class="home-recent-section home-popular-section" aria-labelledby="popularWorksTitle">
-              <header class="home-section-header">
-                <div class="home-section-title-group home-popular-title-group">
-                  <h2 id="popularWorksTitle" class="home-section-title">Populares de hoy</h2>
-                  <span class="home-popular-badge"><span class="icon icon--flame" aria-hidden="true"></span>Top del día</span>
+            </div>
+          </section>
+
+          <section class="home-recent-section home-popular-section" aria-labelledby="popularWorksTitle">
+            <header class="home-section-header">
+              <div class="home-section-title-group home-popular-title-group">
+                <h2 id="popularWorksTitle" class="home-section-title">Populares de hoy</h2>
+                <span class="home-popular-badge"><span class="icon icon--flame" aria-hidden="true"></span>Top del
+                  día</span>
+              </div>
+            </header>
+
+            <div id="popularWorksTrack" class="home-popular-track" role="list" aria-label="Obras más populares de hoy"
+              tabindex="0"></div>
+          </section>
+
+          <section class="home-recent-section" aria-labelledby="recentUpdatesTitle">
+            <header class="home-section-header">
+              <div class="home-section-title-group">
+                <span class="icon icon--catalog icon--22 icon--accent" aria-hidden="true"></span>
+                <h2 id="recentUpdatesTitle" class="home-section-title">Capítulos Recientes</h2>
+              </div>
+              <a href="./pages/works.html?sort=latest" class="section-link">
+                <span>Ver catálogo</span>
+                <span class="icon icon--arrow-right icon--15" aria-hidden="true"></span>
+              </a>
+            </header>
+
+            <div id="recentWorksGrid" class="recent-works-grid"></div>
+          </section>
+
+        </div>
+        <template id="templateRecentWorkCard">
+          <article class="recent-work-card">
+            <div class="recent-work-media">
+              <a class="recent-work-cover" href="">
+                <span class="recent-work-cover-fallback">Sin portada</span>
+                <img alt="" loading="lazy" decoding="async" hidden />
+                <span class="recent-work-type-badge" hidden></span>
+                <span class="recent-work-time" hidden></span>
+              </a>
+              <a class="recent-work-chapter-cutout" href="" hidden><span class="recent-work-chapter-pill">Capítulo
+                  <strong></strong></span></a>
+            </div>
+            <a class="recent-work-title" href=""></a>
+          </article>
+        </template>
+        <template id="templatePopularWork">
+          <article class="home-popular-card" role="listitem">
+            <span class="home-popular-cover-fallback">Sin portada</span>
+            <img class="home-popular-cover" alt="" loading="lazy" decoding="async" hidden />
+            <span class="home-popular-rank"></span>
+            <span class="home-popular-copy"><a href="" class="home-popular-title-link"><strong
+                  class="home-popular-title"></strong></a><span class="home-popular-meta"><span
+                  data-work-type></span><span data-genre hidden></span></span></span>
+          </article>
+        </template>
+        <template id="templateFeaturedLoading">
+          <div class="popular-works-slide-wrap" aria-hidden="true">
+            <div class="popular-works-image-fallback"></div>
+            <div class="popular-works-scrim"></div>
+            <div class="popular-works-copy-container">
+              <div class="popular-works-copy is-loading">
+                <div class="popular-works-badges">
+                  <div class="hero-skeleton-pill"></div>
+                  <div class="hero-skeleton-pill is-narrow"></div>
+                  <div class="hero-skeleton-pill is-narrow"></div>
+                  <div class="hero-skeleton-pill is-medium"></div>
                 </div>
-              </header>
-
-              <div id="popularWorksTrack" class="home-popular-track" role="list" aria-label="Obras más populares de hoy" tabindex="0"></div>
-            </section>
-
-            <section class="home-recent-section" aria-labelledby="recentUpdatesTitle">
-              <header class="home-section-header">
-                <div class="home-section-title-group">
-                  <span class="icon icon--catalog icon--22 icon--accent" aria-hidden="true"></span>
-                  <h2 id="recentUpdatesTitle" class="home-section-title">Capítulos Recientes</h2>
+                <div class="hero-skeleton-title"></div>
+                <div class="hero-skeleton-synopsis">
+                  <div class="hero-skeleton-text"></div>
+                  <div class="hero-skeleton-text"></div>
+                  <div class="hero-skeleton-text is-short"></div>
                 </div>
-                <a href="./works.html?sort=latest" class="section-link">
-                  <span>Ver catálogo</span>
-                  <span class="icon icon--arrow-right icon--15" aria-hidden="true"></span>
-                </a>
-              </header>
-
-              <div id="worksContainer" class="recent-works-grid"></div>
-            </section>
-
+                <div class="hero-skeleton-credits"></div>
+                <div class="popular-works-stats">
+                  <div class="hero-skeleton-stat"></div>
+                  <div class="hero-skeleton-stat is-wide"></div>
+                  <div class="hero-skeleton-stat is-wide"></div>
+                </div>
+                <div class="popular-works-actions">
+                  <div class="hero-skeleton-btn"></div>
+                  <div class="hero-skeleton-btn is-secondary"></div>
+                </div>
+              </div>
+            </div>
           </div>
-        </main>
+        </template>
+        <template id="templateFeaturedSlide">
+          <div class="popular-works-slide-wrap">
+            <div class="popular-works-image-fallback"></div><img class="popular-works-image" alt="" fetchpriority="high"
+              hidden />
+            <div class="popular-works-scrim" aria-hidden="true"></div>
+            <div class="popular-works-copy-container">
+              <div class="popular-works-copy">
+                <div class="popular-works-badges"><span class="hero-badge" data-category></span><span
+                    class="hero-badge hero-badge--type" data-work-type hidden></span><span data-genres></span><span
+                    data-status></span></div>
+                <h1 class="popular-works-title" data-title></h1>
+                <p class="popular-works-synopsis" data-synopsis hidden></p>
+                <p class="popular-works-credits" data-credits hidden></p>
+                <div class="popular-works-stats" aria-label="Estadísticas de la obra" data-stats hidden></div>
+                <div class="popular-works-actions"><a data-work-link class="btn-solid-accent" href=""><span
+                      class="icon icon--catalog icon--17" aria-hidden="true"></span><span>Ver obra</span></a><a
+                    href="./pages/works.html" class="btn-outline-accent">Explorar catálogo</a></div>
+              </div>
+            </div>
+          </div>
+        </template>
+        <template id="templateFeaturedTag"><span class="hero-badge hero-badge--neutral"></span></template>
+        <template id="templateFeaturedStat"><span><span class="icon icon--star" aria-hidden="true" hidden></span><span
+              data-value></span></span></template>
+        <template id="templateCarouselDot"><button type="button" class="popular-works-dot" data-popular-slide
+            aria-label="" aria-pressed="false"></button></template>
+        <template id="templateLoadingDot"><span class="hero-skeleton-dot" aria-hidden="true"></span></template>
+        <template id="templatePopularWorkSkeleton"><span class="home-popular-card-skeleton"
+            aria-hidden="true"></span></template>
+        <template id="templateRecentWorkSkeleton">
+          <div class="recent-work-skeleton" aria-hidden="true">
+            <div class="recent-skeleton-media"><span class="recent-skeleton-cover"></span><span
+                class="recent-skeleton-cutout"><span class="recent-skeleton-pill"></span></span></div><span
+              class="recent-skeleton-line"></span>
+          </div>
+        </template>
+      </main>
 
-        <footer id="appFooterMount" class="app-footer"></footer>
-      </div>
+      <div data-template="footer"></div>
     </div>
+  </div>
 
-    <!-- Controlador de la página -->
-    <script type="module" src="./js/pages/home-controller.js"></script>
-  </body>
+  <!-- Controlador de la página -->
+  <script type="module" src="./js/pages/home.js"></script>
+  <div data-template="ranking"></div>
+</body>
+
 </html>

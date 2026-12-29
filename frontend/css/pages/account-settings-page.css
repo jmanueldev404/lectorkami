@@ -1,3 +1,5 @@
+/* Estilos de la página de ajustes de cuenta y vista previa del perfil. */
+
 .account-settings-page {
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2.25rem) !important;
@@ -16,12 +18,12 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding-bottom: 1.35rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
 }
 
 .account-settings-heading h1 {
   margin: 0.25rem 0 0;
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-size: clamp(1.6rem, 2.6vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -31,7 +33,7 @@
 .account-settings-heading > div > p:last-child,
 .account-panel-heading > p:last-child {
   margin: 0.4rem 0 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 0.875rem;
   line-height: 1.55;
 }
@@ -63,9 +65,9 @@
 .account-preview-panel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--bd-1);
   border-radius: 14px;
-  background: var(--surface-container);
+  background: var(--bg-2);
 }
 
 .account-preview-cover {
@@ -74,7 +76,7 @@
   overflow: hidden;
   background:
     radial-gradient(ellipse at 78% 14%, rgba(20, 184, 166, 0.18), transparent 40%),
-    linear-gradient(135deg, var(--surface-container-high), var(--surface-container));
+    linear-gradient(135deg, var(--bg-3), var(--bg-2));
 }
 
 .account-preview-banner {
@@ -89,7 +91,7 @@
 .account-preview-cover::after {
   position: absolute;
   inset: 25% 0 0;
-  background: linear-gradient(transparent, var(--surface-container));
+  background: linear-gradient(transparent, var(--bg-2));
   content: "";
   pointer-events: none;
 }
@@ -100,10 +102,10 @@
   top: 0.7rem;
   left: 0.75rem;
   padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--r-full);
   background: rgba(10, 14, 23, 0.74);
-  color: var(--text-soft);
-  font-family: var(--font-label);
+  color: var(--fg-2);
+  font-family: var(--font);
   font-size: 0.66rem;
   font-weight: 600;
   backdrop-filter: blur(4px);
@@ -145,10 +147,10 @@
   flex: 0 0 4.1rem;
   place-items: center;
   overflow: hidden;
-  border: 2px solid var(--turquoise);
+  border: 2px solid var(--teal-500);
   border-radius: 50%;
-  background: var(--surface-container-high);
-  color: var(--on-surface);
+  background: var(--bg-3);
+  color: var(--fg-1);
   object-fit: cover;
 }
 
@@ -157,14 +159,14 @@
   max-width: 12rem;
   height: 1rem;
   margin-bottom: 0.15rem;
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-weight: 600;
 }
 
 .account-preview-handle {
   overflow: hidden;
-  color: var(--turquoise);
-  font-family: var(--font-mono);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 0.72rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -174,8 +176,8 @@
   min-height: 2rem;
   margin: 0;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--outline-variant);
-  color: var(--on-surface-variant);
+  border-top: 1px solid var(--bd-1);
+  color: var(--fg-3);
   font-size: 0.8rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -187,7 +189,7 @@
   min-width: 0;
   padding: 0 0 1.85rem;
   border: 0;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
   border-radius: 0;
   background: transparent;
 }
@@ -205,7 +207,7 @@
   display: grid;
   gap: 0.7rem;
   padding-top: 1.35rem;
-  border-top: 1px solid var(--outline-variant);
+  border-top: 1px solid var(--bd-1);
   border-bottom: 0;
 }
 
@@ -216,13 +218,13 @@
 }
 
 .account-security-heading > .icon {
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .account-section-index {
   margin: 0;
-  color: var(--turquoise);
-  font-family: var(--font-label);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -234,7 +236,7 @@
 .account-panel-heading label {
   display: block;
   margin: 0.2rem 0 0;
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -247,8 +249,8 @@
 }
 
 .account-email-value:not(.skeleton-lines) {
-  color: var(--on-surface);
-  font-family: var(--font-mono);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 0.82rem;
 }
 
@@ -260,7 +262,7 @@
 .account-verification-state p,
 .account-verification-complete {
   margin: 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 0.8rem;
   line-height: 1.5;
 }
@@ -269,7 +271,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .account-verification-complete[hidden] {
@@ -295,7 +297,7 @@
   gap: 1.1rem;
   padding: 1rem 0 0;
   border: 0;
-  border-top: 1px solid var(--outline-variant);
+  border-top: 1px solid var(--bd-1);
   border-radius: 0;
   background: transparent;
 }
@@ -309,15 +311,15 @@
 }
 
 .account-asset-meta > span {
-  color: var(--turquoise);
-  font-family: var(--font-mono);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
 .account-asset-meta small {
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 0.68rem;
 }
 
@@ -331,14 +333,14 @@
 
 .account-asset-preview-row h3 {
   margin: 0;
-  color: var(--on-surface);
+  color: var(--fg-1);
   font-size: 0.94rem;
   font-weight: 600;
 }
 
 .account-asset-preview-row p {
   margin: 0.25rem 0 0;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 0.76rem;
   line-height: 1.45;
 }
@@ -348,15 +350,19 @@
 .account-asset-banner-fallback,
 .account-asset-banner {
   flex: 0 0 auto;
-  background: var(--surface-container-high);
   object-fit: cover;
+}
+
+img.account-asset-avatar,
+img.account-asset-banner {
+  background: var(--bg-3);
 }
 
 .account-asset-avatar-fallback,
 .account-asset-avatar {
   width: 3.75rem;
   height: 3.75rem;
-  border: 1.5px solid var(--turquoise);
+  border: 1.5px solid var(--teal-500);
   border-radius: 50%;
 }
 
@@ -364,16 +370,8 @@
 .account-asset-banner {
   width: 5.5rem;
   height: 3.75rem;
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--bd-1);
   border-radius: 8px;
-}
-
-.account-asset-banner-fallback {
-  background: linear-gradient(135deg, var(--surface-container), var(--turquoise-container));
-}
-
-.account-asset-avatar-fallback {
-  background: var(--surface-container-high);
 }
 
 .account-asset-actions {
@@ -383,8 +381,8 @@
 
 .account-asset-actions p {
   margin: 0;
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 0.67rem;
   line-height: 1.4;
 }
@@ -404,18 +402,18 @@
   min-height: 8.5rem;
   resize: vertical;
   padding: 0.9rem 1rem;
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--bd-1);
   border-radius: 10px;
-  background: var(--surface-container);
-  color: var(--on-surface);
+  background: var(--bg-2);
+  color: var(--fg-1);
   font: inherit;
   line-height: 1.55;
-  transition: border-color var(--transition-state), box-shadow var(--transition-state);
+  transition: border-color var(--tr-1), box-shadow var(--tr-1);
 }
 
 .account-bio-panel textarea:focus {
   outline: none;
-  border-color: var(--turquoise);
+  border-color: var(--teal-500);
   box-shadow: 0 0 0 1px rgba(20, 184, 166, 0.35);
 }
 

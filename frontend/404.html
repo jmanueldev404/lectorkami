@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Metadatos y estilos -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0e17" />
@@ -9,17 +10,11 @@
     <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
     <base id="appBase" href="./" />
     <script src="./js/pages/not-found-base.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    />
     <link rel="stylesheet" href="./css/base/variables-and-palette.css" />
     <link rel="stylesheet" href="./css/base/animations-and-skeletons.css" />
     <link rel="stylesheet" href="./css/components/loading-indicator.css" />
     <link rel="stylesheet" href="./css/base/reset-and-icons.css" />
-    <link rel="stylesheet" href="./css/layout/app-shell-and-header.css" />
+    <link rel="stylesheet" href="./css/layout/layout-and-header.css" />
     <link rel="stylesheet" href="./css/layout/notifications-menu.css" />
     <link rel="stylesheet" href="./css/layout/account-menu.css" />
     <link rel="stylesheet" href="./css/layout/ranking-drawer.css" />
@@ -28,13 +23,15 @@
     <link rel="stylesheet" href="./css/pages/error-page.css" />
   </head>
   <body>
-    <div id="appShell" class="app-shell sidebar-collapsed">
-      <aside id="appSidebarMount" class="app-sidebar" aria-label="Menú lateral"></aside>
+    <!-- Marco compartido -->
+    <div id="appLayout" class="app-shell sidebar-collapsed">
+      <div data-template="sidebar"></div>
       <div id="mobileOverlay" class="mobile-overlay" hidden></div>
 
       <div class="app-main-wrapper">
-        <header id="appHeaderMount" class="app-header"></header>
+        <div data-template="header"></div>
 
+        <!-- Contenido principal: error 404 -->
         <main class="app-content error-page-content">
           <section class="error-page" aria-labelledby="errorTitle">
             <div class="error-code" aria-hidden="true">404</div>
@@ -46,16 +43,17 @@
             </p>
             <div class="error-page-actions">
               <a class="btn-solid-accent" href="./index.html">Ir al inicio</a>
-              <a class="btn-outline-accent" href="./works.html">Explorar el catálogo</a>
+              <a class="btn-outline-accent" href="./pages/works.html">Explorar el catálogo</a>
               <button id="goBackButton" class="error-back-button" type="button">Volver a la página anterior</button>
             </div>
           </section>
         </main>
 
-        <footer id="appFooterMount" class="app-footer"></footer>
+        <div data-template="footer"></div>
       </div>
     </div>
 
-    <script type="module" src="./js/pages/not-found-controller.js"></script>
+    <script type="module" src="./js/pages/not-found.js"></script>
+  <div data-template="ranking"></div>
   </body>
 </html>

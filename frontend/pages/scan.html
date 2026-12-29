@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Metadatos y fuentes -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Equipo — LectorKami</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+
+    <!-- Estilos base, estructura y scan -->
+    <link rel="stylesheet" href="../css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="../css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="../css/components/loading-indicator.css" />
+    <link rel="stylesheet" href="../css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="../css/layout/layout-and-header.css" />
+    <link rel="stylesheet" href="../css/layout/notifications-menu.css" />
+    <link rel="stylesheet" href="../css/layout/account-menu.css" />
+    <link rel="stylesheet" href="../css/layout/ranking-drawer.css" />
+    <link rel="stylesheet" href="../css/layout/footer.css" />
+    <link rel="stylesheet" href="../css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="../css/pages/catalog-and-scans-page.css" />
+  </head>
+  <body>
+    <!-- Marco compartido de la aplicación -->
+    <div id="appLayout" class="app-shell sidebar-collapsed">
+      <div data-template="sidebar"></div>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
+      <div class="app-main-wrapper">
+        <div data-template="header"></div>
+
+        <!-- Detalle del equipo scanlation -->
+        <main class="app-content interior-page">
+          <div class="page-container">
+            <a class="page-back-link" href="../pages/scans.html">← Volver a Scanlations</a>
+            <div id="scanGroupContent" aria-live="polite" aria-busy="true">
+              <kami-loading-bar class="loading-bar--spaced"></kami-loading-bar>
+              <div class="scan-detail-skeleton" aria-hidden="true"><span class="skeleton-heading-line"></span><span class="skeleton-lines"><span class="skeleton-text-line"></span><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div>
+            </div>
+          </div>
+          <template id="templateScanTeamDetail">
+            <article class="scan-group-detail">
+              <div class="scan-group-banner scan-group-banner-placeholder"><span class="scan-banner-fallback">Sin imagen</span><img alt="" hidden /></div>
+              <div class="scan-group-detail-heading"><span class="scan-group-logo scan-group-placeholder"><span class="scan-logo-fallback">Sin imagen</span><img alt="" hidden /></span><div class="scan-group-detail-title"><h1 class="page-title" data-name></h1><p class="verified-label" data-verified hidden><span class="icon icon--check icon--15" aria-hidden="true"></span> Equipo verificado</p><p class="scan-group-slug" data-slug></p></div></div>
+              <p class="scan-group-detail-description" data-description></p>
+              <p class="scan-group-dates" data-dates hidden><span data-created></span><span class="scan-detail-meta-separator" data-date-separator aria-hidden="true">·</span><span data-updated></span></p>
+              <div class="scan-group-links" data-links hidden></div>
+              <section class="scan-members-section"><h2 class="scan-members-title">Integrantes <span data-member-count></span></h2><ul class="scan-member-list" data-members></ul><p class="page-status" data-empty-members hidden>Este equipo aún no ha presentado a sus integrantes.</p></section>
+            </article>
+          </template>
+          <template id="templateScanMember"><li><a class="scan-member-link" data-profile-link><span class="scan-member-avatar scan-member-avatar-placeholder"><span class="scan-avatar-fallback">Sin imagen</span><img alt="" loading="lazy" decoding="async" hidden /></span><span class="scan-member-copy"><span class="scan-member-name"><span data-name></span><span class="scan-member-verified" data-verified hidden><span class="icon icon--check icon--15" aria-hidden="true"></span> Verificado</span></span><span class="scan-member-meta"><span class="scan-member-role" data-role></span><span class="scan-member-joined" data-joined hidden></span></span></span><span class="scan-member-arrow icon icon--arrow-right icon--15" aria-hidden="true"></span></a><div class="scan-member-link" data-static-profile hidden><span class="scan-member-avatar scan-member-avatar-placeholder"><span class="scan-avatar-fallback">Sin imagen</span><img alt="" loading="lazy" decoding="async" hidden /></span><span class="scan-member-copy"><span class="scan-member-name"><span data-name></span><span class="scan-member-verified" data-verified hidden><span class="icon icon--check icon--15" aria-hidden="true"></span> Verificado</span></span><span class="scan-member-meta"><span class="scan-member-role" data-role></span><span class="scan-member-joined" data-joined hidden></span></span></span><span class="scan-member-arrow icon icon--arrow-right icon--15" aria-hidden="true"></span></div></li></template>
+          <template id="templateTeamLink"><a class="btn-outline-accent" target="_blank" rel="noopener noreferrer"></a></template>
+        </main>
+
+        <div data-template="footer"></div>
+      </div>
+    </div>
+
+    <!-- Controlador de la página -->
+    <script type="module" src="../js/pages/scan-detail.js"></script>
+  <div data-template="ranking"></div>
+  </body>
+</html>

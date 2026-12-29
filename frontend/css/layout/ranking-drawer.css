@@ -15,10 +15,10 @@
   width: min(26rem, 100vw);
   flex-direction: column;
   overflow: hidden;
-  border-left: 1px solid var(--outline-variant);
-  background: var(--obsidian);
-  color: var(--on-surface);
-  box-shadow: var(--shadow-lg);
+  border-left: 1px solid var(--bd-1);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  box-shadow: var(--sh-3);
 }
 
 .ranking-drawer-header {
@@ -29,7 +29,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0 1.25rem;
-  background: var(--obsidian);
+  background: var(--bg-1);
 }
 
 .ranking-drawer-title-group {
@@ -42,13 +42,13 @@
 .ranking-drawer-trophy {
   width: 20px;
   height: 20px;
-  color: var(--gold);
+  color: var(--gold-500);
 }
 
 .ranking-drawer-title-group h2 {
   margin: 0;
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -56,8 +56,8 @@
 
 .ranking-drawer-title-group p {
   margin: 0.15rem 0 0;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -73,8 +73,8 @@
   flex-shrink: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 0 1.25rem;
-  border-bottom: 1px solid var(--outline-variant);
-  background: var(--obsidian);
+  border-bottom: 1px solid var(--bd-1);
+  background: var(--bg-1);
 }
 
 .ranking-drawer-tab {
@@ -84,21 +84,21 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: color var(--transition-state), border-color var(--transition-state);
+  transition: color var(--tr-1), border-color var(--tr-1);
 }
 
 .ranking-drawer-tab:hover {
-  color: var(--on-surface);
+  color: var(--fg-1);
 }
 
 .ranking-drawer-tab.is-active {
-  border-bottom-color: var(--turquoise);
-  color: var(--on-surface);
+  border-bottom-color: var(--teal-500);
+  color: var(--fg-1);
 }
 
 .ranking-drawer-list {
@@ -108,7 +108,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.35rem 1.25rem 0.75rem;
-  scrollbar-color: color-mix(in srgb, var(--outline) 70%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, var(--bd-2) 70%, transparent) transparent;
   scrollbar-width: thin;
 }
 
@@ -119,10 +119,10 @@
   align-items: center;
   gap: 0.85rem;
   padding: 0.78rem 0.35rem;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
   color: inherit;
   text-decoration: none;
-  transition: background-color var(--transition-state), padding-inline var(--transition-state);
+  transition: background-color var(--tr-1), padding-inline var(--tr-1);
 }
 
 .ranking-drawer-row:last-child {
@@ -138,13 +138,13 @@
 
 .ranking-drawer-row:focus-visible {
   border-radius: 10px;
-  outline: 2px solid var(--turquoise);
+  outline: 2px solid var(--teal-500);
   outline-offset: -2px;
 }
 
 .ranking-drawer-pos {
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 0.92rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -153,19 +153,19 @@
 }
 
 .ranking-drawer-pos.is-first {
-  color: var(--gold);
+  color: var(--gold-500);
   font-size: 1.05rem;
   opacity: 1;
 }
 
 .ranking-drawer-pos.is-second {
-  color: var(--text-soft);
+  color: var(--fg-2);
   font-size: 1rem;
   opacity: 0.95;
 }
 
 .ranking-drawer-pos.is-third {
-  color: var(--turquoise);
+  color: var(--teal-500);
   font-size: 0.98rem;
   opacity: 1;
 }
@@ -175,24 +175,43 @@
   width: 3.1rem;
   height: 4.15rem;
   border-radius: 7px;
-  background: var(--surface-container-high);
+  background: var(--bg-3);
   object-fit: cover;
   transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.ranking-drawer-row:hover .ranking-drawer-cover {
-  transform: scale(1.04);
 }
 
 .ranking-drawer-cover--empty {
   display: grid;
   place-items: center;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
 }
 
 .ranking-drawer-cover--empty .icon {
   width: 18px;
   height: 18px;
+}
+
+.ranking-drawer-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.ranking-drawer-cover-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--fg-3);
+  font-size: 0.55rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.ranking-drawer-row:hover .ranking-drawer-cover {
+  transform: scale(1.04);
 }
 
 .ranking-drawer-info {
@@ -205,19 +224,19 @@
 .ranking-drawer-info > strong {
   display: -webkit-box;
   overflow: hidden;
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.3;
   text-overflow: ellipsis;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  transition: color var(--transition-state);
+  transition: color var(--tr-1);
 }
 
 .ranking-drawer-row:hover .ranking-drawer-info > strong {
-  color: var(--on-turquoise-container);
+  color: var(--teal-200);
 }
 
 .ranking-drawer-metrics {
@@ -225,8 +244,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.8rem;
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 0.69rem;
   font-variant-numeric: tabular-nums;
 }
@@ -241,11 +260,11 @@
 .ranking-drawer-metrics .icon {
   width: 13px;
   height: 13px;
-  color: var(--gold);
+  color: var(--gold-500);
 }
 
 .ranking-drawer-bookmarks .icon {
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .ranking-drawer-footer {
@@ -256,20 +275,20 @@
   gap: 1.35rem;
   min-height: 40px;
   padding: 0.45rem 1.25rem;
-  border-top: 1px solid var(--outline-variant);
-  background: var(--obsidian);
-  color: var(--on-surface-variant);
+  border-top: 1px solid var(--bd-1);
+  background: var(--bg-1);
+  color: var(--fg-3);
   font-size: 0.68rem;
 }
 
 .ranking-drawer-footer .icon {
   width: 13px;
   height: 13px;
-  color: var(--gold);
+  color: var(--gold-500);
 }
 
 .ranking-drawer-footer span + span .icon {
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .ranking-drawer-list > .skeleton-ranking-list {
@@ -284,7 +303,7 @@
   gap: 0.85rem;
   padding: 0.78rem 0.35rem;
   border: 0;
-  border-bottom: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--bd-1);
   border-radius: 0;
   background: transparent;
 }
@@ -293,8 +312,8 @@
   width: 1.35rem;
   height: 1rem;
   justify-self: center;
-  border-radius: var(--radius-sm);
-  background: var(--surface-container-high);
+  border-radius: var(--r-1);
+  background: var(--bg-3);
 }
 
 .ranking-drawer-list .skeleton-ranking-row:last-child {

@@ -14,7 +14,7 @@
 
 .error-code {
   color: rgba(20, 184, 166, 0.14);
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(112px, 28vw, 220px);
   font-weight: 700;
   letter-spacing: -0.09em;
@@ -49,19 +49,19 @@
   padding: 0.5rem 0.75rem;
   border: 0;
   background: transparent;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font: inherit;
   cursor: pointer;
-  transition: color var(--transition-state);
+  transition: color var(--tr-1);
 }
 
 .error-back-button:hover {
-  color: var(--on-surface);
+  color: var(--fg-1);
 }
 
 .error-back-button:focus-visible {
-  border-radius: var(--radius-sm);
-  outline: 2px solid var(--turquoise);
+  border-radius: var(--r-1);
+  outline: 2px solid var(--teal-500);
   outline-offset: 2px;
 }
 

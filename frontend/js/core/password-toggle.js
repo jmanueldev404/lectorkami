@@ -1,0 +1,23 @@
+// Activa los botones para mostrar u ocultar contraseñas.
+
+// Alternador de visibilidad de contraseña
+export function initPasswordToggles(root = document) {
+  root.querySelectorAll("[data-password-toggle]").forEach((button) => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    const icon = button.querySelector(".icon");
+    if (!input || !icon) return;
+
+    button.addEventListener("click", () => {
+      const shouldReveal = input.type === "password";
+      input.type = shouldReveal ? "text" : "password";
+
+      const label = shouldReveal ? "Ocultar contraseña" : "Mostrar contraseña";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      button.setAttribute("aria-pressed", String(shouldReveal));
+
+      icon.classList.toggle("icon--eye", !shouldReveal);
+      icon.classList.toggle("icon--eye-off", shouldReveal);
+    });
+  });
+}

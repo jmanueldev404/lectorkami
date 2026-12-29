@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Metadatos y fuentes -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Novedades — LectorKami</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+
+    <!-- Estilos base, estructura y novedades -->
+    <link rel="stylesheet" href="../css/base/variables-and-palette.css" />
+    <link rel="stylesheet" href="../css/base/animations-and-skeletons.css" />
+    <link rel="stylesheet" href="../css/components/loading-indicator.css" />
+    <link rel="stylesheet" href="../css/base/reset-and-icons.css" />
+    <link rel="stylesheet" href="../css/layout/layout-and-header.css" />
+    <link rel="stylesheet" href="../css/layout/notifications-menu.css" />
+    <link rel="stylesheet" href="../css/layout/account-menu.css" />
+    <link rel="stylesheet" href="../css/layout/ranking-drawer.css" />
+    <link rel="stylesheet" href="../css/layout/footer.css" />
+    <link rel="stylesheet" href="../css/components/buttons-and-fields.css" />
+    <link rel="stylesheet" href="../css/pages/updates-page.css" />
+  </head>
+  <body>
+    <!-- Marco compartido de la aplicación -->
+    <div id="appLayout" class="app-shell sidebar-collapsed">
+      <div data-template="sidebar"></div>
+      <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+
+      <div class="app-main-wrapper">
+        <div data-template="header"></div>
+
+        <!-- Hilo de actualizaciones y versiones -->
+        <main class="app-content interior-page">
+          <div class="page-container updates-container changelog-page">
+            <header class="page-heading updates-page-heading">
+              <p class="page-kicker">LectorKami · blog del sistema</p>
+              <h1 class="page-title">Hilo de actualizaciones</h1>
+              <p class="page-intro">
+                Consulta las mejoras y correcciones incluidas en cada versión.
+              </p>
+            </header>
+
+            <section class="changelog-overview" aria-label="Resumen de versiones">
+              <article class="changelog-stat-card">
+                <span>VERSIÓN ACTUAL</span>
+                <div><strong id="currentReleaseVersion">0.1.5</strong><small class="changelog-pill is-current">Versión actual</small></div>
+              </article>
+              <article class="changelog-stat-card">
+                <span>TRAYECTORIA</span>
+                <div><strong id="releaseCount">6 versiones</strong><small id="releaseStartYear" class="changelog-pill">Desde 2026</small></div>
+              </article>
+              <article class="changelog-stat-card">
+                <span>PUBLICADA</span>
+                <div><strong id="currentReleaseDate">27 dic 2026</strong></div>
+              </article>
+            </section>
+
+            <section class="changelog-history" aria-labelledby="changelogHistoryTitle">
+              <header class="changelog-history-heading">
+                <div>
+                  <p class="page-kicker">Registro completo</p>
+                  <h2 id="changelogHistoryTitle">Versiones y novedades</h2>
+                </div>
+              </header>
+
+              <div class="changelog-history-layout">
+                <nav id="changelogVersionNav" class="changelog-version-nav" aria-label="Saltar a una versión">
+                  <span class="changelog-version-nav-title">EN ESTE HILO</span>
+                  <a id="upcomingReleaseLink" href="#upcoming-update">
+                    <span class="changelog-nav-marker is-upcoming" aria-hidden="true">
+                      <span class="icon icon--updates" aria-hidden="true"></span>
+                    </span>
+                    <span><strong id="upcomingNavVersion">v0.1.6</strong><small id="upcomingNavStatus">En desarrollo</small></span>
+                  </a>
+                </nav>
+
+                <div class="changelog-thread" aria-label="Hilo cronológico de versiones">
+                  <aside id="upcoming-update" class="changelog-upcoming-card" aria-label="Próxima versión">
+                    <span class="changelog-upcoming-indicator" aria-hidden="true"><span class="icon icon--updates" aria-hidden="true"></span></span>
+                    <div>
+                      <span id="upcomingReleaseLabel" class="changelog-version-label">PRÓXIMA VERSIÓN · v0.1.6</span>
+                      <p id="upcomingReleaseSummary">Estamos preparando la siguiente actualización. Compartiremos sus novedades cuando estén definidas.</p>
+                    </div>
+                    <span id="upcomingReleaseStatus" class="changelog-pill">En desarrollo</span>
+                  </aside>
+                  <div id="upcomingReleaseGroups" class="changelog-preview-groups" aria-label="Cambios previstos" hidden></div>
+                  <div id="changelogVersionList" class="changelog-version-list" aria-label="Historial de versiones"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <template id="templateReleaseLink"><a href="#"><span class="changelog-nav-marker"><span class="icon" aria-hidden="true"></span></span><span><strong></strong><small></small></span></a></template>
+          <template id="templateRelease"><details class="changelog-version"><summary><span class="changelog-node-marker" aria-hidden="true"><span class="icon icon--rocket node-current-icon" aria-hidden="true"></span><span class="icon icon--check node-history-icon" aria-hidden="true"></span></span><span class="changelog-release-title"></span><span class="changelog-release-meta"><span class="changelog-version-badge"></span><small class="changelog-pill"></small><time></time></span><span class="changelog-release-lead"></span><span class="changelog-toggle-label"><span class="when-closed">Ver cambios</span><span class="when-open">Ocultar</span></span></summary><div class="changelog-version-content" data-groups></div></details></template>
+          <template id="templateReleaseGroup"><section class="changelog-change-group"><h3></h3><ul class="changelog-feature-list"></ul></section></template>
+          <template id="templateReleaseChange"><li><strong data-name></strong><span data-description></span></li></template>
+        </main>
+
+        <div data-template="footer"></div>
+      </div>
+    </div>
+
+    <!-- Controlador de la página -->
+    <script type="module" src="../js/pages/updates.js"></script>
+  <div data-template="ranking"></div>
+  </body>
+</html>

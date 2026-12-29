@@ -9,7 +9,7 @@ from app.core.config import settings
 
 # Envía un enlace de un solo uso para verificar el correo.
 async def send_verification_email(email: str, username: str, token: str) -> None:
-    link = f"{settings.FRONTEND_URL.rstrip('/')}/verify-email.html?token={token}"
+    link = f"{settings.FRONTEND_URL.rstrip('/')}/pages/auth/verify-email.html?token={token}"
     safe_user = html.escape(username)
     safe_link = html.escape(link, quote=True)
 
@@ -54,7 +54,7 @@ async def send_verification_email(email: str, username: str, token: str) -> None
 
 # Envía el enlace de restablecimiento de contraseña con diseño sobrio y enlace de respaldo.
 async def send_password_reset_email(email: str, username: str, token: str) -> None:
-    link = f"{settings.FRONTEND_URL.rstrip('/')}/reset-password.html?token={token}"
+    link = f"{settings.FRONTEND_URL.rstrip('/')}/pages/auth/reset-password.html?token={token}"
     safe_user = html.escape(username)
     safe_link = html.escape(link, quote=True)
 

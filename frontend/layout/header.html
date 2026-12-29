@@ -1,0 +1,62 @@
+<!-- Cabecera compartida: marca, buscador, ranking y acceso -->
+<header id="appHeader" class="app-header" >
+          <div class="app-header-inner">
+              <div class="header-brand-group">
+                <button type="button" id="mobileSidebarToggleBtn" class="mobile-sidebar-toggle" aria-label="Abrir o cerrar menú lateral" aria-controls="appSidebar" aria-expanded="false"><span class="ui-icon icon icon--menu" aria-hidden="true"></span></button>
+                <a href="./index.html" class="brand-home-link"><span class="brand-wordmark"><span class="brand-title">Lector<span class="brand-title-accent">Kami</span></span><span class="brand-subtitle">SANTUARIO</span></span></a>
+              </div>
+              <div class="header-right">
+                <div class="header-search-menu">
+                  <button id="headerSearchToggleBtn" type="button" class="header-icon-btn" aria-label="Buscar títulos o autores" aria-controls="headerSearchPopover" aria-expanded="false" title="Buscar"><span class="icon icon--search icon--18" aria-hidden="true"></span></button>
+                  <div id="headerSearchPopover" class="header-search-popover" hidden>
+                    <form id="headerSearchForm" role="search" class="header-search-form">
+                      <span class="header-search-leading icon icon--search" aria-hidden="true"></span>
+                      <input type="search" id="headerSearchInput" class="header-search" placeholder="Buscar títulos, autores..." aria-label="Buscar títulos o autores" />
+                      <button type="submit" class="header-search-btn" aria-label="Buscar"><span class="icon icon--arrow-right icon--15" aria-hidden="true"></span></button>
+                    </form>
+                  </div>
+                </div>
+                <button id="rankingDrawerOpenBtn" type="button" class="header-icon-btn is-gold" aria-label="Abrir Top ranking" aria-controls="rankingDrawer" aria-expanded="false" title="Top ranking"><span class="icon icon--trophy icon--18" aria-hidden="true"></span></button>
+                <div id="headerAuthActions" class="header-auth-buttons">
+                  <div data-guest-actions>
+                    <a href="./pages/auth/login.html" class="btn-outline-accent">Iniciar sesión</a>
+                    <a href="./pages/auth/register.html" class="btn-solid-accent">Registrarse</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </header>
+<!-- Plantilla: menú desplegable de cuenta -->
+<template id="templateAccountMenu">
+    <div class="account-menu">
+      <button type="button" id="accountMenuButton" class="account-menu-button" aria-label="Abrir menú de cuenta" aria-controls="accountMenuPanel" aria-expanded="false"><span class="account-avatar" aria-hidden="true"><span class="account-menu-avatar account-menu-avatar-fallback">Sin imagen</span><img class="account-menu-avatar" alt="" hidden /></span></button>
+      <div id="accountMenuPanel" class="account-menu-panel" aria-label="Opciones de cuenta" hidden>
+        <div class="account-menu-loading" data-account-loading aria-busy="true" hidden><kami-loading-bar></kami-loading-bar><span class="skeleton-lines" aria-hidden="true"><span class="skeleton-text-line"></span><span class="skeleton-text-line is-short"></span></span></div>
+        <div data-account-content hidden>
+          <div class="account-menu-body">
+            <div class="account-menu-header"><div class="account-menu-avatar-wrap"><span class="account-menu-avatar account-menu-avatar-fallback">Sin imagen</span><img class="account-menu-avatar" alt="" hidden /></div><div class="account-menu-identity"><div class="account-menu-name-row"><span class="account-menu-username" data-account-username></span><span class="icon icon--verified verified-badge-icon account-menu-verified" role="img" aria-label="Creador verificado" hidden></span></div><span class="account-menu-email" data-account-email hidden></span><span class="account-menu-since" data-account-since hidden><span class="icon icon--calendar" aria-hidden="true"></span><span data-account-since-label></span></span></div></div>
+            <button class="account-menu-id-box" type="button" data-copy-account-id title="Copiar ID de cuenta" aria-label="Copiar ID de cuenta" hidden><span class="account-menu-label">ID</span><code data-account-id></code><span class="icon icon--copy account-menu-copy-icon" aria-hidden="true"></span></button><span class="account-menu-copy-status" role="status" aria-live="polite" hidden></span><p class="account-menu-bio" data-account-bio hidden></p>
+          </div>
+          <div class="account-menu-divider" aria-hidden="true"></div>
+          <div class="account-menu-actions"><a href="./pages/account/profile.html" class="account-menu-action" data-public-profile><span class="icon icon--profile account-menu-action-icon" aria-hidden="true"></span><span>Mi perfil</span></a><a href="./pages/account/account-settings.html" class="account-menu-action"><span class="icon icon--edit account-menu-action-icon" aria-hidden="true"></span><span>Ajustes de cuenta</span></a><button type="button" id="accountLogoutButton" class="account-menu-action account-menu-logout"><span class="icon icon--logout account-menu-action-icon" aria-hidden="true"></span><span>Cerrar sesión</span></button></div>
+          <p class="account-menu-status" data-account-status role="status" hidden></p>
+        </div>
+        <div data-account-error hidden><p class="account-menu-status" data-account-error-message role="status"></p><div class="account-menu-actions"><a class="account-menu-action" href="./pages/auth/login.html">Iniciar sesión</a></div></div>
+      </div>
+    </div>
+  </template>
+<!-- Plantilla: panel y filas de notificaciones -->
+<template id="templateNotificationsMenu">
+    <div class="notification-menu">
+      <button type="button" id="notificationMenuButton" class="header-icon-btn notification-menu-button" aria-label="Abrir notificaciones" aria-controls="notificationPanel" aria-expanded="false"><span class="icon icon--bell icon--18" aria-hidden="true"></span><span id="notificationUnreadBadge" class="notification-unread-badge" hidden></span></button>
+      <section id="notificationPanel" class="notification-panel" aria-label="Notificaciones" hidden>
+        <header class="notification-panel-header"><div class="notification-panel-title"><span class="icon icon--bell notification-panel-icon" aria-hidden="true"></span><h2>Notificaciones</h2></div><div class="notification-panel-actions"><button type="button" data-mark-all-read>Marcar todo leído</button><button type="button" class="is-destructive" data-delete-all>Eliminar todo</button></div></header>
+        <div class="notification-tabs" role="tablist" aria-label="Tipo de notificación"><button type="button" role="tab" data-notification-tab="system" aria-selected="false">Sistema <span data-unread-category="system" hidden></span></button><button type="button" role="tab" data-notification-tab="activity" aria-selected="true">Actividad <span data-unread-category="activity" hidden></span></button></div>
+        <div id="notificationList" class="notification-list" role="tabpanel" aria-live="polite"></div>
+      </section>
+    </div>
+  </template>
+<template id="templateNotificationRow">
+    <article class="notification-item"><a class="notification-item-main" data-notification-link><span class="notification-item-mark" aria-hidden="true"><span class="icon icon--catalog" data-mark-chapter></span><span class="icon icon--bell" data-mark-system hidden></span><span class="icon icon--updates" data-mark-update hidden></span><span data-mark-mention hidden>@</span></span><span class="notification-item-copy"><strong data-notification-title></strong><span data-notification-message hidden></span><time data-notification-date></time></span></a><div class="notification-item-main" data-notification-static hidden><span class="notification-item-mark" aria-hidden="true"><span class="icon icon--catalog" data-mark-chapter></span><span class="icon icon--bell" data-mark-system hidden></span><span class="icon icon--updates" data-mark-update hidden></span><span data-mark-mention hidden>@</span></span><span class="notification-item-copy"><strong data-notification-title></strong><span data-notification-message hidden></span><time data-notification-date></time></span></div><span class="notification-item-actions"><span class="notification-read-label" data-read-label hidden>Leída</span><button type="button" class="notification-mark-read" data-mark-notification-read aria-label="Marcar como leída" title="Marcar como leída"><span class="icon icon--check" aria-hidden="true"></span></button><button type="button" class="notification-delete-one" data-delete-notification aria-label="Eliminar notificación" title="Eliminar notificación"><span class="icon icon--trash" aria-hidden="true"></span></button></span><span class="notification-unread-dot" aria-label="Sin leer"></span></article>
+  </template>
+<template id="templateNotificationsLoading"><div class="notification-skeleton-list" aria-hidden="true"><div class="notification-skeleton-row"><span></span><span><i></i><i></i></span></div><div class="notification-skeleton-row"><span></span><span><i></i><i></i></span></div><div class="notification-skeleton-row"><span></span><span><i></i><i></i></span></div><div class="notification-skeleton-row"><span></span><span><i></i><i></i></span></div></div></template>

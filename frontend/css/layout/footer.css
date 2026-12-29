@@ -3,14 +3,14 @@
 /* Contenedor y grilla principal */
 .app-footer {
   margin-top: auto;
-  border-top: 1px solid var(--outline-variant);
-  background-color: var(--obsidian);
+  border-top: 1px solid var(--bd-1);
+  background-color: var(--bg-1);
 }
 
 .app-footer-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(120px, 0.65fr) minmax(130px, 0.7fr) minmax(210px, 0.95fr);
-  max-width: var(--content-max-width);
+  max-width: var(--max-w);
   gap: 2.25rem;
   margin: 0 auto;
   padding: 2.75rem clamp(1rem, 3vw, 2rem) 2.25rem;
@@ -35,9 +35,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-1);
   text-decoration: none;
-  transition: opacity var(--transition-state);
+  transition: opacity var(--tr-1);
 }
 
 .app-footer-brand-mark:hover {
@@ -57,8 +57,8 @@
 }
 
 .app-footer-wordmark {
-  color: var(--on-surface);
-  font-family: var(--font-headline);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -67,13 +67,13 @@
 }
 
 .app-footer-wordmark span {
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .app-footer-subtitle {
   margin-top: 3px;
-  color: var(--turquoise);
-  font-family: var(--font-label);
+  color: var(--teal-500);
+  font-family: var(--font);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -84,9 +84,9 @@
   align-items: center;
   gap: 0.4rem;
   padding-left: 0.9rem;
-  border-left: 1px solid var(--outline-variant);
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  border-left: 2px solid var(--bd-1);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -98,14 +98,14 @@
 }
 
 .app-footer-creator-name {
-  color: var(--text-soft);
+  color: var(--fg-2);
   font-weight: 600;
   text-decoration: none;
-  transition: color var(--transition-state);
+  transition: color var(--tr-1);
 }
 
 .app-footer-creator-name:hover {
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .app-footer-creator-logo {
@@ -119,7 +119,7 @@
 .app-footer-brand p {
   margin: 0;
   max-width: 34ch;
-  color: var(--on-surface-variant);
+  color: var(--fg-3);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -136,8 +136,8 @@
 .app-footer-links strong,
 .app-footer-community > strong {
   margin-bottom: 0.3rem;
-  color: var(--on-surface);
-  font-family: var(--font-label);
+  color: var(--fg-1);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -155,21 +155,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
+  color: var(--fg-3);
+  font-family: var(--font);
   font-size: 13px;
   text-decoration: none;
-  transition: color var(--transition-state);
+  transition: color var(--tr-1);
 }
 
 .app-footer-links a:hover,
 .app-footer-community a:hover {
-  color: var(--turquoise);
+  color: var(--teal-500);
 }
 
 .app-footer-link-item .icon {
   opacity: 0.85;
-  transition: opacity var(--transition-state);
+  transition: opacity var(--tr-1);
 }
 
 .app-footer-link-item:hover .icon {
@@ -178,15 +178,15 @@
 
 .app-footer-bottom {
   display: flex;
-  max-width: var(--content-max-width);
+  max-width: var(--max-w);
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.25rem 0.55rem;
   margin: 0 auto;
   padding: 1rem clamp(1rem, 3vw, 2rem) 1.35rem;
-  border-top: 1px solid var(--outline-variant);
-  color: var(--on-surface-variant);
+  border-top: 1px solid var(--bd-1);
+  color: var(--fg-3);
   font-size: 11.5px;
   opacity: 0.82;
   text-align: center;
